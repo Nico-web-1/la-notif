@@ -63,5 +63,13 @@ def kokoro(spoken, cfg):  # voix gratuite locale, pour les essais uniquement
         spans.append((u, u + d * w / sum(weights))); u += d * w / sum(weights)
     return audio, spans
 
+def essai(spoken, cfg):  # TTS=essai : bip minuté sur la longueur du texte, pour tester la chaîne sans crédits
+    weights = [len(s) for s in spoken]
+    t = np.arange(int(sum(weights) / 17 * SR)) / SR
+    spans, u = [], 0.0
+    for w in weights:
+        spans.append((u, u + w / 17)); u += w / 17
+    return (0.1 * np.sin(2 * np.pi * 220 * t)).astype(np.float32), spans
+
 def synth(spoken, cfg):
-    return {"elevenlabs": elevenlabs, "kokoro": kokoro}[cfg["tts"]](spoken, cfg)
+    return {"elevenlabs": elevenlabs, "kokoro": kokoro, "essai": essai}[cfg["tts"]](spoken, cfg)
