@@ -4,9 +4,11 @@ Tu fabriques UNE vidéo et tu la programmes sur TikTok et YouTube Shorts. Person
 Le créneau est donné par la tâche qui te lance : « midi » (publication 12h30) ou « soir » (18h30), heure de Paris.
 
 ## 0. Préparer
-1. Cloner le dépôt `la-notif` avec droit de pousser s'il n'est pas déjà là (`add_repo`), puis `sh setup.sh`.
-2. Lire `historique.md` et `episodes/geminides/` (modèle de référence).
-3. Buffer `list_posts` : si une vidéo est déjà programmée ou publiée pour ce créneau aujourd'hui, arrête-toi.
+1. Le dépôt `la-notif` est normalement déjà cloné ; sinon le cloner avec droit de pousser.
+   Se mettre sur `main` à jour (`git checkout main && git pull`), puis `sh setup.sh`.
+2. Lire `historique.md` et `episodes/geminides/` (modèle de référence). Date et heure de Paris : `TZ=Europe/Paris date`.
+3. Buffer `get_account` puis `list_posts` : s'il existe déjà un post programmé ou publié dont l'heure tombe
+   aujourd'hui entre 11h et 15h (créneau midi) ou entre 17h et 21h (créneau soir), heure de Paris, arrête-toi.
 
 ## 1. Choisir le sujet : le plus accrocheur possible
 - Thème : tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
@@ -62,7 +64,8 @@ Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refact
 3. Buffer `get_post` : vérifie que les deux sont programmés, sans erreur.
 
 ## 7. Garder la trace
-Ajoute une ligne à `historique.md`, puis commit et push sur `main` (episodes/ et historique.md).
+Ajoute une ligne à `historique.md`, puis commit (episodes/ et historique.md), `git pull --rebase`, `git push origin main`.
+Toujours sur `main`, jamais sur une autre branche : l'exécution suivante ne lit que `main`.
 
 ## En cas de problème
 Deux tentatives de correction au maximum. Si ça échoue encore (voix, quota, rendu, contrôle, publication) :

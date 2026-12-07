@@ -6,7 +6,13 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 remote=$(git -C "$root" remote get-url origin)
 repo=$(echo "$remote" | sed -E 's#\.git$##; s#.*[/:]([^/]+/[^/]+)$#\1#')
 tmp=$(mktemp -d)
-git clone -q --depth 1 --branch media "$remote" "$tmp" 2>/dev/null || { git -C "$tmp" init -q; git -C "$tmp" remote add origin "$remote"; }
+# Ne repartir de zéro que si la branche n'existe pas : une panne de lecture ne doit pas effacer les vidéos programmées.
+rc=0; git ls-remote --exit-code --heads "$remote" media >/dev/null || rc=$?
+case $rc in
+  0) git clone -q --depth 1 --branch media "$remote" "$tmp" ;;
+  2) git -C "$tmp" init -q; git -C "$tmp" remote add origin "$remote" ;;
+  *) echo "branche media illisible (code $rc), rien n'est publié" >&2; exit 1 ;;
+esac
 cp "$root/out/$ep/la-notif-$ep.mp4" "$tmp/$ep.mp4"
 cd "$tmp"
 ls -1 *.mp4 | sort -r | tail -n +21 | xargs -r rm -f
