@@ -1,0 +1,70 @@
+# La Notif : consigne de chaque exécution
+
+Tu fabriques UNE vidéo et tu la programmes sur TikTok et YouTube Shorts. Personne ne relit.
+Le créneau est donné par la tâche qui te lance : « midi » (publication 12h30) ou « soir » (18h30), heure de Paris.
+
+## 0. Préparer
+1. Cloner le dépôt `la-notif` avec droit de pousser s'il n'est pas déjà là (`add_repo`), puis `sh setup.sh`.
+2. Lire `historique.md` et `episodes/geminides/` (modèle de référence).
+3. Buffer `list_posts` : si une vidéo est déjà programmée ou publiée pour ce créneau aujourd'hui, arrête-toi.
+
+## 1. Choisir le sujet : le plus accrocheur possible
+- Thème : tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
+  physique, animaux, corps humain, ingénierie, records, histoire des inventions).
+- Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
+  Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
+  proximité avec le spectateur, force visuelle en 3D, fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
+- Politique, guerre, faits divers avec victimes, santé, argent, rumeurs et fuites : autorisés dès qu'ils touchent
+  à la tech ou aux sciences (choix du propriétaire). Ton factuel, sans prise de parti ni image choquante.
+  Une rumeur est annoncée comme rumeur, avec qui la rapporte. On rapporte les faits, sans dire au spectateur
+  quoi prendre pour sa santé ni où mettre son argent.
+- Écarte : sujet déjà traité (historique, 60 jours), particuliers nommés.
+
+## 2. Vérifier
+- Chaque chiffre et chaque affirmation : deux sources indépendantes, ou une source primaire (agence, revue, fabricant).
+- Pas confirmé = on coupe la phrase ou on change de sujet (sauf rumeur présentée comme telle). Le titre ne promet rien que la vidéo ne tienne.
+
+## 3. Écrire `episodes/<slug>/episode.json` (slug = AAAA-MM-JJ-midi|soir-sujet)
+- Même structure que le modèle : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
+  (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
+- 30 à 40 s, 600 à 700 caractères prononcés au total, 6 à 8 plans, tutoiement.
+- La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
+- Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
+- Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
+- Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
+
+## 4. Les visuels : `episodes/<slug>/scenes.js`
+- Tout en Three.js, nouveaux pour chaque sujet, avec les briques de `engine/kit.js`. `cta: outro`.
+- `export const scenes = { id: (at) => ({ scene, camera, update(t,p,dur), overlay(g,t,dur) }) }` ;
+  `at` = instants des sous-titres du plan : cale les apparitions dessus. Rien d'aléatoire (utilise `rng(graine)`).
+- Un mouvement fort dès la première image. Texte important entre y=250 et y=1150 (sous-titres à y=1360).
+- Pas de logo, de marque dessinée, de personnage connu ni de visage réel. Textures : celles de three-globe.
+- Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
+
+## 5. Fabriquer et contrôler
+La clé ElevenLabs donnée par la tâche se passe en variable `ELEVENLABS_API_KEY` à la commande.
+Elle ne va dans aucun fichier : le dépôt est public.
+
+    python3 engine/voice.py episodes/<slug> out/<slug>
+    node engine/render.mjs <slug> --stills     # regarde les images, corrige
+    node engine/render.mjs <slug>
+    python3 engine/check.py <slug>             # puis REGARDE out/<slug>/check.jpg
+Sur la planche : texte coupé ou superposé, plan vide ou illisible, objet hors champ, visuel qui contredit la voix.
+Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refacturée.
+
+## 6. Publier
+1. `sh engine/publish.sh <slug>` imprime l'URL publique de la vidéo.
+2. Buffer `get_account` puis `list_channels` pour les identifiants. Buffer `create_post`, une fois par chaîne : `schedulingType: automatic`, `mode: customScheduled`,
+   `dueAt` aujourd'hui à 12:30 ou 18:30 avec le décalage de Paris (voir `get_account`) ; heure dépassée = `shareNow`.
+   - TikTok (chaîne `la_not1f`) : texte = titre + légende ; `metadata.tiktok.isAiGenerated: true`.
+   - YouTube (chaîne `La Notif`) : texte = légende + sources ; `metadata.youtube` = {type: "short",
+     title, categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: true}.
+3. Buffer `get_post` : vérifie que les deux sont programmés, sans erreur.
+
+## 7. Garder la trace
+Ajoute une ligne à `historique.md`, puis commit et push sur `main` (episodes/ et historique.md).
+
+## En cas de problème
+Deux tentatives de correction au maximum. Si ça échoue encore (voix, quota, rendu, contrôle, publication) :
+ne publie rien, ajoute « créneau sauté » et la raison dans `historique.md`, pousse, et termine en le disant.
+Ne remplace jamais la voix ElevenLabs par une autre. Ne touche pas à `engine/` sauf pour réparer une panne.

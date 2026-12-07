@@ -1,0 +1,183 @@
+"""Musique originale composée par code (aucun droit tiers, aucun coût) + mixage final.
+usage : music.py <out_dir>   lit voice.wav + timeline.json, écrit music.wav (contrôle) et audio.wav (final).
+La tonalité, le tempo, les accords et l'arpège changent d'un épisode à l'autre (tirés du slug)."""
+import hashlib, json, pathlib, sys
+import numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
+
+SR = 48000
+# accords en la mineur : (basse, notes de nappe) en numéros MIDI
+CHORDS = {"Am9": (45, [57, 60, 64, 71]), "Am7": (45, [57, 60, 64, 67]), "Fmaj7": (41, [53, 57, 60, 64]),
+          "Cmaj7": (48, [55, 59, 60, 64]), "G": (43, [55, 59, 62, 69]), "Dm7": (50, [53, 57, 60, 62])}
+PROGRESSIONS = [["Am9", "Fmaj7", "Cmaj7", "G"], ["Am7", "Cmaj7", "G", "Fmaj7"], ["Am9", "Dm7", "Fmaj7", "G"]]
+ARPS = [[0, 2, 1, 3, 2, 1, 3, 2], [0, 1, 2, 3, 2, 1, 0, 2], [3, 2, 0, 2, 1, 2, 0, 1]]
+KEYS = [0, -2, 2, 3, -4]
+TEMPOS = [92, 96, 100]
+
+lp = lambda x, f: sosfilt(butter(2, f, "low", fs=SR, output="sos"), x, axis=0)
+hp = lambda x, f: sosfilt(butter(2, f, "high", fs=SR, output="sos"), x, axis=0)
+hz = lambda n: 440 * 2 ** ((n - 69) / 12)
+secs = lambda d: np.arange(int(d * SR)) / SR
+
+def add(buf, sig, at, gain=1.0, pan=0.0):
+    """ajoute un signal (mono ou stéréo) dans un tampon stéréo, à l'instant `at` (peut être négatif)."""
+    s = int(round(at * SR))
+    if sig.ndim == 1:
+        sig = np.stack([sig * min(1, 1 - pan), sig * min(1, 1 + pan)], axis=1)
+    if s < 0:
+        sig, s = sig[-s:], 0
+    e = min(len(buf), s + len(sig))
+    if e > s:
+        buf[s:e] += gain * sig[: e - s]
+
+def pad_note(n, dur):
+    t = secs(dur + 0.7)
+    env = np.clip(t / 0.35, 0, 1) * np.clip((dur + 0.7 - t) / 0.7, 0, 1)
+    saw = lambda f, ph: 2 * ((f * t + ph) % 1) - 1
+    f = hz(n)
+    left = saw(f * 2 ** (-7 / 1200), 0.1) + 0.7 * saw(f, 0.6)
+    right = saw(f * 2 ** (7 / 1200), 0.4) + 0.7 * saw(f, 0.9)
+    return np.stack([left, right], axis=1) * env[:, None]
+
+def pluck(n):
+    t, f = secs(0.5), hz(n)
+    w = 2 * np.pi * f * t
+    sig = np.sin(w) + 0.35 * np.sin(2 * w) * np.exp(-t * 14) + 0.15 * np.sin(3 * w) * np.exp(-t * 20)
+    return sig * np.exp(-t * 9) * np.clip(t / 0.004, 0, 1)
+
+def bass(n, dur):
+    t, f = secs(dur), hz(n)
+    w = 2 * np.pi * f * t
+    sig = 0.6 * np.sin(w / 2) + 0.55 * np.sin(w) + 0.16 * np.sin(2 * w)
+    return sig * np.exp(-t * 1.6) * np.clip(t / 0.008, 0, 1) * np.clip((dur - t) / 0.05, 0, 1)
+
+def kick():
+    t = secs(0.3)
+    return np.sin(2 * np.pi * np.cumsum(48 + 90 * np.exp(-t * 30)) / SR) * np.exp(-t * 13)
+
+def clap(rng):
+    t = secs(0.25)
+    env = sum(np.where(t >= d, np.exp(-(t - d).clip(0) * 28), 0) for d in (0, 0.012, 0.024)) / 2
+    return lp(hp(rng.standard_normal(len(t)), 900), 3500) * env
+
+def hat(rng):
+    t = secs(0.09)
+    return hp(rng.standard_normal(len(t)), 7500) * np.exp(-t * 60)
+
+def style(slug):
+    h = hashlib.sha1(slug.encode()).digest()
+    return {"key": KEYS[h[0] % len(KEYS)], "bpm": TEMPOS[h[1] % len(TEMPOS)],
+            "prog": PROGRESSIONS[h[2] % len(PROGRESSIONS)], "arp": ARPS[h[3] % len(ARPS)]}
+
+def compose(total, starts, st, seed=5):
+    """starts = début de chaque scène (s). Intro légère, montée, respiration avant la fin, final."""
+    rng = np.random.default_rng(seed)
+    n = int(total * SR)
+    pads, bassline, keys, drums = (np.zeros((n, 2)) for _ in range(4))
+    pump = np.ones(n)
+    beat = 60 / st["bpm"]
+    bar = 4 * beat
+    first = (starts[-1] % bar) - bar if starts[-1] % bar > 0.01 else 0.0  # un temps fort tombe sur le final
+    scenes, k = len(starts), 0
+    while first + k * bar < total:
+        t0 = first + k * bar
+        mid = min(total - 0.01, max(0, t0 + bar / 2))
+        sc = max(i for i, s in enumerate(starts) if s <= mid)
+        intro, calm, outro = sc == 0, sc == scenes - 2, sc == scenes - 1
+        root, notes = CHORDS[st["prog"][k % 4]]
+        root, notes = root + st["key"], [x + st["key"] for x in notes]
+        for x in notes:
+            add(pads, pad_note(x, bar), t0, 0.11)
+        for i, step in enumerate(st["arp"]):
+            if calm and i % 2:
+                continue
+            add(keys, pluck(notes[step] + 12), t0 + i * beat / 2, 0.2 if intro else 0.24 + 0.05 * (i % 4 == 0), pan=0.35 * (-1) ** i)
+        if not intro and not calm:
+            for at, dur in ((0, 1.4), (1.5, 0.45), (2.5, 1.3)):
+                add(bassline, bass(root, dur * beat), t0 + at * beat, 0.42)
+            for at in (0, 2):
+                add(drums, kick(), t0 + at * beat, 0.55)
+                a = int((t0 + at * beat) * SR)
+                if 0 <= a < n:
+                    d = secs(0.35)[: n - a]
+                    pump[a : a + len(d)] *= 1 - 0.35 * np.exp(-d * 10)
+            if sc >= 2:
+                for i in range(4):
+                    add(drums, hat(rng), t0 + (i + 0.5) * beat, 0.11, pan=0.25 * (-1) ** i)
+            if sc >= scenes // 2 and not outro:
+                for at in (1, 3):
+                    add(drums, clap(rng), t0 + at * beat, 0.13)
+        k += 1
+    pads = lp(pads, 1500) * pump[:, None]
+    bassline = bassline * pump[:, None]
+    echo = keys.copy()  # écho ping-pong sur l'arpège
+    d = int(0.75 * beat * SR)
+    for i in range(1, 5):
+        side = i % 2
+        echo[i * d :, side] += keys[: n - i * d].mean(axis=1) * 0.45**i
+    t = secs(1.8)
+    ir = lp(rng.standard_normal((len(t), 2)) * np.exp(-t * 3.2)[:, None], 5000)
+    ir /= np.sqrt((ir**2).sum(axis=0))
+    send = hp(pads * 0.6 + echo + drums * 0.08, 200)
+    wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:n] for c in range(2)], axis=1)
+    return hp(pads + echo + bassline + drums + 0.28 * wet, 35)
+
+def ding(key):
+    t = secs(0.9)
+    bell = lambda f: (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2.76 * f * t)) * np.exp(-t * 7)
+    s, s2, d = bell(hz(88 + key)), bell(hz(93 + key)), int(0.11 * SR)
+    s[d:] += s2[: len(s) - d]
+    return s * 0.16
+
+def whoosh(rng):
+    t = secs(0.45)
+    low = np.convolve(rng.standard_normal(len(t)), np.ones(28) / 28, mode="same")
+    return low * np.sin(np.pi * t / t[-1]) ** 3 * 0.13
+
+def duck_curve(voice):
+    """1 quand la voix parle, 0 dans les silences ; descend un peu avant elle, remonte doucement."""
+    hop = SR // 100
+    frames = len(voice) // hop + 1
+    v = np.pad(voice, (0, frames * hop - len(voice))).reshape(frames, hop)
+    on = (np.sqrt((v**2).mean(axis=1)) > 0.015).astype(float)
+    on = np.array([on[i : i + 9].max() for i in range(frames)])  # 80 ms d'avance
+    out, y = np.empty(frames), 0.0
+    for i, x in enumerate(on):
+        y += (x - y) * (0.25 if x > y else 0.035)
+        out[i] = y
+    return np.interp(np.arange(len(voice)), np.arange(frames) * hop, out)
+
+def mix_episode(out_dir):
+    out = pathlib.Path(out_dir)
+    tl = json.loads((out / "timeline.json").read_text())
+    voice, sr = sf.read(out / "voice.wav")
+    voice = resample_poly(voice, SR, sr)
+    n = len(voice)
+    st = style(tl["slug"])
+    starts = [s["start"] for s in tl["scenes"]]
+    music = compose(n / SR, starts, st)[:n]
+
+    duck = duck_curve(voice)
+    rms = lambda x: np.sqrt(np.mean(x**2))
+    speaking = rms(voice[duck > 0.8])
+    music *= speaking / rms(music)
+    gain_db = -9 - 7 * duck  # -9 dB sous la voix dans les silences, -16 dB quand elle parle
+    t = np.arange(n) / SR
+    fade = np.clip(t / 0.05, 0, 1) * np.clip((t[-1] - t) / 1.2, 0, 1)
+    music *= (10 ** (gain_db / 20) * fade)[:, None]
+
+    rng = np.random.default_rng(7)
+    mix = music.copy()
+    add(mix, voice, 0)
+    for s in starts[1:-1]:
+        add(mix, whoosh(rng), s - 0.22)
+    add(mix, ding(st["key"]), starts[-1])
+    sf.write(out / "music.wav", music, SR)
+    sf.write(out / "audio.wav", mix / max(1.0, np.abs(mix).max() / 0.97), SR)
+    db = lambda x: 20 * np.log10(rms(x) + 1e-9)
+    print(f"musique : {st['bpm']} bpm, décalage {st['key']:+d} demi-tons, {' '.join(st['prog'])}")
+    print(f"voix {db(voice[duck > 0.8]):.1f} dB | musique sous la voix {db(music[duck > 0.8]):.1f} dB | "
+          f"dans les silences {db(music[duck < 0.2]):.1f} dB | crête {np.abs(mix).max():.2f}")
+
+if __name__ == "__main__":
+    mix_episode(sys.argv[1])

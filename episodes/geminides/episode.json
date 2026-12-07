@@ -1,0 +1,21 @@
+{
+  "slug": "geminides-2026",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",     "say": [["*Dimanche soir*,", "le ciel va s'*allumer*."], ["Et ces étoiles filantes", "sont vraiment *bizarres*."]]},
+    {"id": "comete",   "say": [["D'habitude,", "une pluie d'étoiles filantes", "vient de la poussière", "d'une *comète*."]]},
+    {"id": "phaeton",  "say": [["Les *Géminides*, elles,", "viennent d'un *astéroïde* :"], ["*Phaéton*,", ["repéré en *1983*.", "repéré en mille neuf cent quatre-vingt-trois."]]]},
+    {"id": "orbite",   "say": [["Chaque *mi-décembre*,", "la Terre traverse", "les *débris*", "qu'il a semés sur sa route."]]},
+    {"id": "vitesse",  "say": [["Ces grains", "foncent dans l'atmosphère", ["à environ *35 km* par seconde,", "à environ trente-cinq kilomètres par seconde,"], "et se *consument*."]]},
+    {"id": "compte",   "say": [["En théorie,", ["jusqu'à *150* par heure.", "jusqu'à cent cinquante par heure."]], ["En vrai,", "*beaucoup moins*,", "surtout en ville."]]},
+    {"id": "observer", "say": [["Pour en profiter :", "*loin des lumières*,", "pas besoin de jumelles,"], ["et laisse", "un *quart d'heure*", "à tes yeux."]]},
+    {"id": "cta",      "say": [["Abonne-toi à *La Notif* :", "on te prévient", "*avant* que ça arrive."]]}
+  ],
+  "title": "Dimanche soir, regarde le ciel ☄️",
+  "caption": "Les Géminides atteignent leur pic dans la nuit du 13 au 14 décembre. Et elles viennent d'un astéroïde. #science #astronomie #geminides #etoilesfilantes",
+  "sources": [
+    "https://www.cite-espace.com/actualites-spatiales/pluie-de-meteores-des-geminides-nos-conseils-dobservation-pour-2026/",
+    "https://en.wikipedia.org/wiki/Geminids"
+  ]
+}
