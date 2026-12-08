@@ -1,0 +1,29 @@
+{
+  "slug": "2026-12-08-test-lisnard-second-tour",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",  "say": [["Un *sondage* place", "*David Lisnard*", "au *second tour*", "de la présidentielle."]]},
+    {"id": "ifop",  "say": [["Dans le sondage *Ifop*,", "avec *un seul candidat*", "à droite et au centre :"],
+                            [["*Le Pen* à *34 %*,", "Le Pen à trente-quatre pour cent,"], ["*Lisnard* à *22 %*,", "Lisnard à vingt-deux pour cent,"], ["*Mélenchon* à *20 %*.", "Mélenchon à vingt pour cent."]]]},
+    {"id": "duel",  "say": [["Au second tour,", "*Le Pen* l'emporte", "face à *Lisnard* :"],
+                            [["*53* contre *47*.", "cinquante-trois contre quarante-sept."], "*Six points* d'écart."]]},
+    {"id": "trois", "say": [["Mais dans *trois* sondages récents,", "*Ifop*,", "*Harris*", "et *Ipsos*,"],
+                            ["il arrive *troisième*,", "derrière *Le Pen* et *Mélenchon*."]]},
+    {"id": "hausse", "say": [["En *octobre*, il tournait", ["entre *6,5* et *9 %*.", "entre six virgule cinq et neuf pour cent."]],
+                             ["Début décembre,", ["entre *13,5* et *16 %*.", "entre treize virgule cinq et seize pour cent."]]]},
+    {"id": "vote",  "say": [["Un sondage n'est pas un *vote*."], ["Reste à voir", "si cette *progression* tient."]]},
+    {"id": "cta",   "say": [["Abonne-toi pour suivre", "la *présidentielle*,", "sondage après sondage."]]}
+  ],
+  "title": "Un sondage place Lisnard au second tour 🗳️",
+  "caption": "Sondage Ifop-Fiducial (27-30 novembre, 1 694 personnes) : avec un seul candidat à droite et au centre, Le Pen 34 %, Lisnard 22 %, Mélenchon 20 %. Au second tour : Le Pen 53 %, Lisnard 47 %. Chez Ipsos (terrain du 26 nov. au 3 déc.), Lisnard est troisième à 13,5 %. #présidentielle2027 #sondage #lisnard #politique",
+  "credits": "Photos : David Lisnard : Grégor Sauvagère, CC BY-SA 4.0, via Wikimedia Commons ; Jean-Luc Mélenchon : jlm2017.fr, CC BY 4.0, via Wikimedia Commons ; Raphaël Glucksmann : Parlement européen ; Gabriel Attal : Ismail Aissoub, CC BY 4.0, via Wikimedia Commons.",
+  "sources": [
+    "https://fr.euronews.com/2026/12/02/presidentielle-david-lisnard-donne-au-second-tour-selon-un-sondage",
+    "https://www.letribunaldunet.fr/politique/david-lisnard-sondage-ifop-depasse-melenchon-second-tour.html",
+    "https://stephanelarue.com/sondage-presidentielle-lisnard-monte-jusqua-17-chez-ipsos-le-pen-perd-3-5-points/",
+    "https://sondage-presidentielle.fr/dernier-sondage",
+    "https://votons-2027.fr/sondages",
+    "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete"
+  ]
+}
