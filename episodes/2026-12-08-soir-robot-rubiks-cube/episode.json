@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-08-soir-robot-rubiks-cube",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",    "say": [["Ce robot finit un *Rubik's Cube*", "avant que tu aies", "*cligné des yeux*."]]},
+    {"id": "temps",   "say": [["Son temps :", ["*81 millièmes* de seconde.", "quatre-vingt-un millièmes de seconde."]], ["Dans cette vidéo,", "ça ne fait même pas", "*trois images*."]]},
+    {"id": "quart",   "say": [["Pour tourner une face", "d'un quart de tour,", "il lui faut", ["*4 millièmes* de seconde.", "quatre millièmes de seconde."]]]},
+    {"id": "humain",  "say": [["Le record *humain* ?", ["*2,51 secondes*.", "deux secondes cinquante et une."]], ["La machine est environ", ["*30 fois* plus rapide.", "trente fois plus rapide."]]]},
+    {"id": "record",  "say": [["Signée *Mitsubishi Electric*,", "au Japon,", "elle a réussi", "au *premier essai*."], ["Ce record *Guinness*,", "elle le reprend", "à des étudiants américains."]]},
+    {"id": "usine",   "say": [["Et ses moteurs ?", "Ce sont ceux", "que la marque vend", "aux *usines*."]]},
+    {"id": "cta",     "say": [["Abonne-toi à *La Notif* :", "les robots n'ont pas fini", "de nous *doubler*."]]}
+  ],
+  "title": "Ce robot finit un Rubik's Cube en 0,081 seconde 🤯",
+  "caption": "Le robot de Mitsubishi Electric a bouclé le cube en 0,081 seconde, record Guinness établi le 26 novembre 2026 à Nagoya. Environ 30 fois plus vite que le record humain de 2,51 secondes. #rubikscube #robot #tech #record",
+  "sources": [
+    "https://www.guinnessworldrecords.com/world-records/fastest-robot-to-solve-a-rubiks-cube",
+    "https://finance.yahoo.com/technology/articles/mitsubishi-electric-reclaims-guinness-world-024100144.html",
+    "https://www.euronews.com/video/2026/12/03/japanese-robot-solves-rubiks-cube-in-0081-seconds-setting-new-world-record"
+  ]
+}

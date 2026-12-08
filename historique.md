@@ -3,3 +3,4 @@
 | Date | Créneau | Dossier | Sujet | Statut |
 |---|---|---|---|---|
 | 2026-12-07 | essai | geminides | Pluie d'étoiles filantes des Géminides (nuit du 13 au 14) | programmée le 2026-12-08 à 12h30 (TikTok et YouTube) |
+| 2026-12-08 | soir | 2026-12-08-soir-robot-rubiks-cube | Robot de Mitsubishi Electric : Rubik's Cube résolu en 0,081 s (record Guinness) | programmée le 2026-12-08 à 18h30 (TikTok et YouTube) |
