@@ -8,6 +8,8 @@ ep_dir, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(pa
 ep = json.loads((ep_dir / "episode.json").read_text())
 cfg = json.loads((ROOT / "config.json").read_text())
 cfg["tts"] = os.environ.get("TTS", cfg["tts"])  # TTS=kokoro pour un essai gratuit
+# un épisode peut imposer sa voix et son modèle (compte politique : Guillaume, Eleven v4)
+cfg.update({k: ep[k] for k in ("elevenlabs_voice_id", "elevenlabs_model", "elevenlabs_voice_name") if k in ep})
 FPS = 30
 
 def pair(c):  # texte affiché, texte prononcé
