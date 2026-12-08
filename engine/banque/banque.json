@@ -1,0 +1,9 @@
+{
+  "macron": {
+    "fichier": "macron.png",
+    "personne": "Emmanuel Macron",
+    "credit": "Photo : Simon Dawson · CC BY 2.0 · Wikimedia Commons · détourée",
+    "legende": "Photo : Simon Dawson, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons, « Emmanuel Macron August 2024.jpg ». Image détourée.",
+    "visage": [0.52, 0.62, 0.25, 0.21]
+  }
+}

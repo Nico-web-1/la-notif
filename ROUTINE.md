@@ -43,6 +43,19 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Pas de logo, de marque dessinée, de personnage connu ni de visage réel. Textures : celles de three-globe.
 - Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
 
+## Effet « papier froissé » (au besoin)
+`engine/papier.js` : une boule de papier se déplie, saccadée, et reste froissée. À utiliser quand un plan s'y prête
+(une révélation, un chiffre, un objet), pas à chaque vidéo. C'est un plan complet :
+
+    import { froisse } from '/engine/papier.js';
+    // dans scenes : revelation: (at) => froisse(monCanvas, { width: 800, top: 300 })
+
+`monCanvas` est un `<canvas>` à fond transparent que tu dessines (avec un contour blanc, comme un autocollant).
+`engine/banque/` contient des photos détourées de personnalités, avec crédit et licence (`banque.json`).
+Elles ne servent PAS dans La Notif (la règle « pas de visage réel » reste). Pour un compte qui les autorise :
+uniquement les photos de la banque (ne jamais en télécharger), `credit` affiché à l'écran, `legende` recopiée
+dans la description, aucune mise en scène trompeuse ou dégradante.
+
 ## 5. Fabriquer et contrôler
 La clé ElevenLabs donnée par la tâche se passe en variable `ELEVENLABS_API_KEY` à la commande.
 Elle ne va dans aucun fichier : le dépôt est public.
