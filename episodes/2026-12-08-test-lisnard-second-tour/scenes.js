@@ -169,7 +169,6 @@ function cta() {
       const k = back(t / 0.55), ring = Math.sin(t * 18) * 0.22 * clamp(1.2 - t);
       g.save(); g.translate(W / 2, 560); g.rotate(ring); g.scale(k, k); bell(g, 0, 0, 280); g.restore();
       text(g, '@la.motion1', W / 2, 830, { size: 100, weight: 900, alpha: clamp((t - 0.25) / 0.3) });
-      text(g, 'politique FR & US', W / 2, 930, { size: 50, weight: 600, color: C.grey, alpha: clamp((t - 0.45) / 0.3) });
     },
   };
 }
