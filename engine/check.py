@@ -20,7 +20,7 @@ def run(*cmd):
     return r.stdout + r.stderr
 
 # zones masquées par l'interface TikTok (voir SAFE dans engine/kit.js) : teintées en rouge sur la planche à regarder
-UNSAFE = ",".join(f"drawbox=x={x}:y={y}:w={w}:h={h}:color=red@0.3:t=fill" for x, y, w, h in
+UNSAFE = ",".join(f"drawbox=x={x}:y={y}:w={w}:h={h}:color=red@0.2:t=fill" for x, y, w, h in
                   [(0, 0, 1080, 250), (0, 1260, 1080, 660), (0, 250, 120, 1010), (900, 250, 180, 1010)])
 
 need(video.exists(), "vidéo absente")
@@ -52,8 +52,9 @@ for s in tl["scenes"]:
         need(sub["t1"] - sub["t0"] >= 0.2, f"sous-titre trop bref : {sub['text']}")
 need(0 < len(meta.get("title", "")) <= 90, "titre absent ou de plus de 90 caractères")
 need(meta.get("caption", "").count("#") >= 3, "légende sans au moins 3 mots-dièse")
-domains = {urlparse(u).netloc for u in meta.get("sources", [])}
-need(len(domains) >= 2, "moins de 2 sources de sites différents")
+if not meta.get("fiction"):  # histoire inventée (Les Épaves) : pas de sources à recouper
+    domains = {urlparse(u).netloc for u in meta.get("sources", [])}
+    need(len(domains) >= 2, "moins de 2 sources de sites différents")
 
 if errors:
     print("REFUSÉ :\n- " + "\n- ".join(errors))

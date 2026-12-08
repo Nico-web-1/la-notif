@@ -1,0 +1,34 @@
+{
+  "slug": "2026-12-08-test-epaves-gerard",
+  "voice": "ff_siwis",
+  "speed": 1.08,
+  "elevenlabs_voice_id": "UBXZKOKbt62aLQHhc1Jm",
+  "elevenlabs_voice_name": "François Louis - Deep, Warm and Poised",
+  "elevenlabs_model": "eleven_v4",
+  "fiction": true,
+  "personnages": ["gerard", "patrick", "josiane"],
+  "scenes": [
+    { "id": "hook", "say": [
+      ["*Gérard* était", "*complètement bourré*."],
+      ["Trois heures du matin,", "il monte l'escalier", "à *quatre pattes*."] ] },
+    { "id": "porte", "say": [
+      ["Au *troisième*,", "sa clé ne rentre pas."],
+      ["Alors il *défonce* la porte", "à l'épaule."] ] },
+    { "id": "salon", "say": [
+      ["Dans le salon,", "*Patrick*, en caleçon,", "l'attend avec une *poêle*."],
+      ["Gérard lui dit :", "« *Qu'est-ce que tu fous chez moi ?* »"] ] },
+    { "id": "etage", "say": [
+      ["Patrick répond :", "« Gérard,", "tu habites au *quatrième*."],
+      ["*Depuis douze ans.* »"] ] },
+    { "id": "josiane", "say": [
+      ["Gérard réfléchit", "*très longtemps*."],
+      ["Puis il demande :", "« *Et Josiane ?* »"],
+      ["Patrick montre le canapé."] ] },
+    { "id": "fin", "say": [
+      ["*Josiane* lève un œil :", "« T'as *mis le temps*. »"],
+      ["Il l'avait *oubliée* chez Patrick", "à l'apéro de *dix-neuf heures*."] ] }
+  ],
+  "title": "Gérard rentre chez lui à 3 h du matin 🍾",
+  "caption": "Histoire inventée. Gérard, Patrick et Josiane sont des personnages de fiction. #histoirewtf #gérard #lesépaves #humour #trash",
+  "sources": []
+}
