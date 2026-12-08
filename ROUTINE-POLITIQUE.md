@@ -29,6 +29,8 @@ Ne touche jamais au compte `les_epaves` ni aux chaînes Buffer de La Notif.
   (« mis en examen », « renvoyé devant le tribunal », « condamné en première instance »), jamais « coupable » avant jugement définitif.
   Sondage : nomme l'institut, le commanditaire, les dates de terrain, l'hypothèse testée ; ne compare pas des hypothèses différentes
   comme si c'étaient les mêmes.
+- Accroche : la première phrase doit donner envie de rester. Test : si on la lit seule, on veut savoir la suite. Évite les
+  titres plats (« le gouvernement annonce… ») ; vise l'écart, le chiffre qui surprend, la contradiction, l'enjeu concret.
 - Les personnes montrées sont celles de la banque `engine/banque/politiques/`. Si le sujet n'a pas de portrait disponible,
   choisis un autre sujet ou fais un plan sans portrait (chiffres, barres, textes). Ne télécharge jamais de photo.
 
@@ -51,9 +53,18 @@ Ne touche jamais au compte `les_epaves` ni aux chaînes Buffer de La Notif.
 - AUCUN crédit photo dans la vidéo.
 
 ## 4. Les visuels : `episodes/<slug>/scenes.js`
-- Pars du `scenes.js` du modèle (portraits détourés en caméra orthographique, barres, `froisse` pour l'accroche),
-  copie ses fonctions utiles (`portrait`, `place`, `base`, `backdrop`) et écris les plans propres au sujet.
-  Pas de scène `cta` : exporte uniquement tes plans.
+- Le `scenes.js` du modèle sert de boîte à outils (fonctions `portrait`, `place`, `base`, `backdrop`, effet `froisse`), PAS de gabarit.
+  Chaque vidéo doit avoir sa propre mise en scène, pensée pour son sujet. Ne reproduis pas la structure du modèle
+  (accroche en papier froissé, puis barres de chiffres, puis duel, puis grille de portraits) sauf si le sujet est vraiment un sondage.
+- Avant de dessiner, regarde la colonne « Mise en page » de `historique-politique.md` : ta vidéo ne doit pas reprendre
+  la mise en page principale des 3 dernières. Écris la tienne dans la nouvelle ligne.
+- Idées de mises en scène à choisir selon le sujet (non exhaustif, invente mieux si le sujet s'y prête) : face-à-face de deux
+  portraits avec citations ; frise chronologique de dates ; compteur qui monte ; carte ou hémicycle de l'Assemblée ; vote en direct
+  (pour / contre) ; portrait qui apparaît puis se fissure ; mur de portraits où un seul reste ; texte d'un article de loi qui se
+  surligne ; trois chiffres en cascade ; avant / après ; zoom sur un mot ou une phrase. L'effet `froisse` est à utiliser avec parcimonie
+  (une vidéo sur trois au plus), pas systématiquement pour l'accroche.
+- Varie aussi les couleurs d'accent, le rythme et la composition d'une vidéo à l'autre, tout en gardant le fond sombre,
+  les sous-titres et les portraits détourés qui font l'identité du compte.
 - Un mouvement fort dès la première image. Texte important entre y=250 et y=1150 (sous-titres à y=1360).
 - Pas de fausse notification, pas de badge en haut à gauche. Aucune mise en scène trompeuse ou dégradante des personnes.
 - Chaque plan est une fonction du temps (rien d'aléatoire : `rng(graine)`). Cale les apparitions sur `at` (instants des sous-titres).
@@ -87,7 +98,7 @@ Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refact
    relance (`posts_retry`), puis voir « En cas de problème ».
 
 ## 7. Garder la trace
-Ajoute une ligne à `historique-politique.md`, puis commit (episodes/ et historique-politique.md), `git pull --rebase`,
+Ajoute une ligne à `historique-politique.md` (avec la colonne « Mise en page » : une phrase sur la mise en scène choisie), puis commit (episodes/ et historique-politique.md), `git pull --rebase`,
 `git push origin main`. Toujours sur `main`, jamais sur une autre branche : l'exécution suivante ne lit que `main`.
 N'utilise pas `engine/publish.sh` (il réécrit la branche `media` de La Notif).
 
