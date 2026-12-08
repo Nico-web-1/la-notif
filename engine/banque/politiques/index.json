@@ -4,356 +4,458 @@
     "personne": "Alexandria Ocasio-Cortez",
     "pays": "États-Unis",
     "source_originale": "Alexandria_Ocasio-Cortez_Official_Portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "attal": {
     "fichier": "attal.png",
     "personne": "Gabriel Attal",
     "pays": "France",
     "source_originale": "Gabriel_Attal_2025.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Ismail Aissoub, CC BY 4.0, via Wikimedia Commons"
   },
   "bardella": {
     "fichier": "bardella.png",
     "personne": "Jordan Bardella",
     "pays": "France",
     "source_originale": "Jordan_Bardella_-_Strasbourg_European_Parliament_September_2022.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : BootEXE, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "barnier": {
     "fichier": "barnier.png",
     "personne": "Michel Barnier",
     "pays": "France",
     "source_originale": "Barnier_Portrait_(3x4_cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Florian David Pm, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "bayrou": {
     "fichier": "bayrou.png",
     "personne": "François Bayrou",
     "pays": "France",
     "source_originale": "François_Bayrou_(Législatives_2024).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Ugo Bronszewski, CC BY 2.0, via Wikimedia Commons"
   },
   "bertrand": {
     "fichier": "bertrand.png",
     "personne": "Xavier Bertrand",
     "pays": "France",
     "source_originale": "Xavier_Bertrand_-_2025_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Claudio Centonze / European Union, 2025 / EC - Audiovisual Service, CC BY 4.0, via Wikimedia Commons"
   },
   "biden": {
     "fichier": "biden.png",
     "personne": "Joe Biden",
     "pays": "États-Unis",
     "source_originale": "Joe_Biden_presidential_portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "bompard": {
     "fichier": "bompard.png",
     "personne": "Manuel Bompard",
     "pays": "France",
     "source_originale": "Strasbourg_Plenary_November_2019_F70A5712-2_(49136773007)_(cropped)_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : GUE/NGL, CC BY-SA 2.0, via Wikimedia Commons"
   },
   "borne": {
     "fichier": "borne.png",
     "personne": "Élisabeth Borne",
     "pays": "France",
     "source_originale": "Elisabeth_Borne_November_2022.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : European Parliament, CC BY 2.0, via Wikimedia Commons"
   },
   "braun-pivet": {
     "fichier": "braun-pivet.png",
     "personne": "Yaël Braun-Pivet",
     "pays": "France",
     "source_originale": "Yaël_Braun-Pivet_2023_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Houses of the Oireachtas from Ireland, CC BY 2.0, via Wikimedia Commons"
   },
   "ciotti": {
     "fichier": "ciotti.png",
     "personne": "Éric Ciotti",
     "pays": "France",
     "source_originale": "Éric_Ciotti_cropped.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : European People's Party, CC BY 2.0, via Wikimedia Commons"
   },
   "darmanin": {
     "fichier": "darmanin.png",
     "personne": "Gérald Darmanin",
     "pays": "France",
     "source_originale": "French_Justice_Minister_Gérald_Darmanin_in_2025_(cropped_1).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : UK Home Office, CC BY 2.0, via Wikimedia Commons"
   },
   "dati": {
     "fichier": "dati.png",
     "personne": "Rachida Dati",
     "pays": "France",
     "source_originale": "Rachida_Dati_portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 3.0 fr",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Laurent Vu, CC BY-SA 3.0 fr, via Wikimedia Commons"
   },
   "de-villepin": {
     "fichier": "de-villepin.png",
     "personne": "Dominique de Villepin",
     "pays": "France",
     "source_originale": "De_Villepin_PM_portrait.png",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Licence Ouverte",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Service photographique de Matignon, Licence Ouverte, via Wikimedia Commons"
   },
   "duriff": {
     "fichier": "duriff.png",
     "personne": "Sylvain Duriff",
     "pays": "France",
     "source_originale": "legrandmonarque3.jpg",
-    "credit": "Photo fournie par Nicolas"
+    "licence": "inconnue (photo fournie par Nicolas)",
+    "credit_obligatoire": null,
+    "credit_description": ""
   },
   "faure": {
     "fichier": "faure.png",
     "personne": "Olivier Faure",
     "pays": "France",
     "source_originale": "Portrait_d'Olivier_Faure.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Olivier Faure, CC BY-SA 2.0, via Wikimedia Commons"
   },
   "glucksmann": {
     "fichier": "glucksmann.png",
     "personne": "Raphaël Glucksmann",
     "pays": "France",
     "source_originale": "20240708_GLUCKSMANN_Raphael_FR_006.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Parlement européen : réutilisation autorisée avec mention de la source (hors Wikimedia Commons)",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Parlement européen"
   },
   "harris": {
     "fichier": "harris.png",
     "personne": "Kamala Harris",
     "pays": "États-Unis",
     "source_originale": "Kamala_Harris_Vice_Presidential_Portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "hegseth": {
     "fichier": "hegseth.png",
     "personne": "Pete Hegseth",
     "pays": "États-Unis",
     "source_originale": "250127-D-TT977-SD_Hegseth_Portrait_2025.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : U.S. Secretary of Defense, CC BY 2.0, via Wikimedia Commons"
   },
   "hollande": {
     "fichier": "hollande.png",
     "personne": "François Hollande",
     "pays": "France",
     "source_originale": "Francois_Hollande_2015.jpeg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC0",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "johnson": {
     "fichier": "johnson.png",
     "personne": "Mike Johnson",
     "pays": "États-Unis",
     "source_originale": "Speaker_Mike_Johnson_Official_Portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "knafo": {
     "fichier": "knafo.png",
     "personne": "Sarah Knafo",
     "pays": "France",
     "source_originale": "20240702_KNAFO_Sarah_FR_021.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Parlement européen : réutilisation autorisée avec mention de la source (hors Wikimedia Commons)",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Parlement européen"
   },
   "larcher": {
     "fichier": "larcher.png",
     "personne": "Gérard Larcher",
     "pays": "France",
     "source_originale": "Portrait_G._Larcher_2014_cropped.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Sénat, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "le-pen": {
     "fichier": "le-pen.png",
     "personne": "Marine Le Pen",
     "pays": "France",
     "source_originale": "Marine_Le_Pen_2025_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC0",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "lecornu": {
     "fichier": "lecornu.png",
     "personne": "Sébastien Lecornu",
     "pays": "France",
     "source_originale": "Portrait_officiel_de_Sébastien_Lecornu_-_Ministre_des_Armées_(cropped_2).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : © Patrice Normand/Leextra via opale, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "lisnard": {
     "fichier": "lisnard.png",
     "personne": "David Lisnard",
     "pays": "France",
     "source_originale": "David_Lisnard_en_2026.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Grégor Sauvagère, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "macron": {
     "fichier": "macron.png",
     "personne": "Emmanuel Macron",
     "pays": "France",
     "source_originale": "Emmanuel_Macron_August_2024.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Simon Dawson, CC BY 2.0, via Wikimedia Commons"
   },
   "marechal": {
     "fichier": "marechal.png",
     "personne": "Marion Maréchal",
     "pays": "France",
     "source_originale": "Marion_Maréchal_25614980787_cropped.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Gage Skidmore, CC BY-SA 2.0, via Wikimedia Commons"
   },
   "melenchon": {
     "fichier": "melenchon.png",
     "personne": "Jean-Luc Mélenchon",
     "pays": "France",
     "source_originale": "Jean-Luc_Mélenchon_en_2026.png",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : jlm2017.fr, CC BY 4.0, via Wikimedia Commons"
   },
   "meloni": {
     "fichier": "meloni.png",
     "personne": "Giorgia Meloni",
     "pays": "Italie",
     "source_originale": "Giorgia_Meloni_2018.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Attribution",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Presidenza della Repubblica, Attribution, via Wikimedia Commons"
   },
   "merz": {
     "fichier": "merz.png",
     "personne": "Friedrich Merz",
     "pays": "Allemagne",
     "source_originale": "Friedrich_Merz_2022_3x4_cropped.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : European People's Party, CC BY 2.0, via Wikimedia Commons"
   },
   "musk": {
     "fichier": "musk.png",
     "personne": "Elon Musk",
     "pays": "États-Unis",
     "source_originale": "Elon_Musk_Colorado_2022_(cropped2).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "netanyahu": {
     "fichier": "netanyahu.png",
     "personne": "Benjamin Netanyahu",
     "pays": "Israël",
     "source_originale": "Benjamin_Netanyahu,_February_2023.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 3.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Avi Ohayon, CC BY-SA 3.0, via Wikimedia Commons"
   },
   "obama": {
     "fichier": "obama.png",
     "personne": "Barack Obama",
     "pays": "États-Unis",
     "source_originale": "President_Barack_Obama.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "panot": {
     "fichier": "panot.png",
     "personne": "Mathilde Panot",
     "pays": "France",
     "source_originale": "Mathilde_Panot_2021-3.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Antoine Stouls (modifiée par O. Taris), CC BY 4.0, via Wikimedia Commons"
   },
   "philippe": {
     "fichier": "philippe.png",
     "personne": "Édouard Philippe",
     "pays": "France",
     "source_originale": "Edouard_Philippe_3x4_crop.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC0",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "poutine": {
     "fichier": "poutine.png",
     "personne": "Vladimir Poutine",
     "pays": "Russie",
     "source_originale": "Владимир_Путин_(08-03-2024)_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Пресс-служба Президента РФ, CC BY 4.0, via Wikimedia Commons"
   },
   "retailleau": {
     "fichier": "retailleau.png",
     "personne": "Bruno Retailleau",
     "pays": "France",
     "source_originale": "Bruno_Retailleau_-_Ministre_de_l'Intérieur_français.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Anthonymontardyfr, CC BY 4.0, via Wikimedia Commons"
   },
   "roussel": {
     "fichier": "roussel.png",
     "personne": "Fabien Roussel",
     "pays": "France",
     "source_originale": "Fabien_Roussel.png",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC0",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "rubio": {
     "fichier": "rubio.png",
     "personne": "Marco Rubio",
     "pays": "États-Unis",
     "source_originale": "Official_portrait_of_Secretary_Marco_Rubio,_January_2025.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "ruffin": {
     "fichier": "ruffin.png",
     "personne": "François Ruffin",
     "pays": "France",
     "source_originale": "François_Ruffin.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Thinkerview, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "sarkozy": {
     "fichier": "sarkozy.png",
     "personne": "Nicolas Sarkozy",
     "pays": "France",
     "source_originale": "Nicolas_Sarkozy_in_2010.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 2.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : European People's Party, CC BY 2.0, via Wikimedia Commons"
   },
   "thune": {
     "fichier": "thune.png",
     "personne": "John Thune",
     "pays": "États-Unis",
     "source_originale": "John_Thune_117th_Congress_portrait.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "tondelier": {
     "fichier": "tondelier.png",
     "personne": "Marine Tondelier",
     "pays": "France",
     "source_originale": "Huma2023MarineTondelier_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Selbymay, CC BY 4.0, via Wikimedia Commons"
   },
   "trump": {
     "fichier": "trump.png",
     "personne": "Donald Trump",
     "pays": "États-Unis",
     "source_originale": "January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "vance": {
     "fichier": "vance.png",
     "personne": "JD Vance",
     "pays": "États-Unis",
     "source_originale": "January_2025_Official_Vice_Presidential_Portrait_of_JD_Vance.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "von-der-leyen": {
     "fichier": "von-der-leyen.png",
     "personne": "Ursula von der Leyen",
     "pays": "Union européenne",
     "source_originale": "(Ursula_von_der_Leyen)_2019.07.16._Ursula_von_der_Leyen_presents_her_vision_to_MEPs_2_(cropped).jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : European Parliament from EU, CC BY 4.0, via Wikimedia Commons"
   },
   "wauquiez": {
     "fichier": "wauquiez.png",
     "personne": "Laurent Wauquiez",
     "pays": "France",
     "source_originale": "Laurent_Wauquiez_2021.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Un Gone, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "xi": {
     "fichier": "xi.png",
     "personne": "Xi Jinping",
     "pays": "Chine",
     "source_originale": "Xi_Jinping_2019_(49060546152)_2.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC BY-SA 4.0",
+    "credit_obligatoire": true,
+    "credit_description": "Photo : Palácio do Planalto, CC BY-SA 4.0, via Wikimedia Commons"
   },
   "zelensky": {
     "fichier": "zelensky.png",
     "personne": "Volodymyr Zelensky",
     "pays": "Ukraine",
     "source_originale": "Volodymyr_Zelenskyy_in_2022.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "Public domain",
+    "credit_obligatoire": false,
+    "credit_description": ""
   },
   "zemmour": {
     "fichier": "zemmour.png",
     "personne": "Éric Zemmour",
     "pays": "France",
     "source_originale": "Portrait_d'Éric_Zemmour,_avril_2022.jpg",
-    "credit": "Photo issue de Wikimedia Commons ou d'une source publique — auteur et licence à vérifier avant publication"
+    "licence": "CC0",
+    "credit_obligatoire": false,
+    "credit_description": ""
   }
 }
