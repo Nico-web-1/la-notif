@@ -63,9 +63,20 @@ Ne touche jamais au compte `les_epaves` ni aux chaînes Buffer de La Notif.
   (pour / contre) ; portrait qui apparaît puis se fissure ; mur de portraits où un seul reste ; texte d'un article de loi qui se
   surligne ; trois chiffres en cascade ; avant / après ; zoom sur un mot ou une phrase. L'effet `froisse` est à utiliser avec parcimonie
   (une vidéo sur trois au plus), pas systématiquement pour l'accroche.
-- Varie aussi les couleurs d'accent, le rythme et la composition d'une vidéo à l'autre, tout en gardant le fond sombre,
-  les sous-titres et les portraits détourés qui font l'identité du compte.
-- Un mouvement fort dès la première image. Texte important entre y=250 et y=1150 (sous-titres à y=1360).
+- Le fond est libre : couleur, dégradé, texture, clair ou sombre, choisis celui qui colle au sujet et à l'ambiance (un fond clair
+  pour un texte de loi, un fond rouge pour une polémique, un fond sombre pour une enquête...). Deux vidéos qui se suivent ne doivent
+  pas avoir le même fond. Une seule règle : tout doit rester lisible. Texte contrasté avec son fond ; les sous-titres blancs à contour
+  sombre s'appuient sur un voile que le moteur règle seul selon la clarté du fond (scène avec `veil: false` pour le couper). Vérifie
+  sur la planche que sous-titres, chiffres et noms se lisent sans effort.
+- Varie aussi les couleurs d'accent, le rythme et la composition d'une vidéo à l'autre. Ce qui reste commun : les sous-titres et
+  les portraits détourés.
+- Un mouvement fort dès la première image.
+- ZONES SÛRES TIKTOK (tous les comptes, obligatoire) : l'interface de l'appli masque le haut (recherche, onglets), le bas (nom du compte,
+  légende, musique) et le côté droit (boutons). Tout texte et tout élément important (visage, chiffre, légende de barre) reste dans le cadre
+  `SAFE` de `engine/kit.js` : x de 120 à 900, y de 250 à 1260 (marges : haut 250, bas 660, gauche 120, droite 180 ; image 1080x1920).
+  Les sous-titres sont posés par le moteur dans ce cadre (centrés à y=1110, largeur 780) : garde donc ton texte et tes éléments
+  importants entre y=250 et y=980 environ, sans rien d'utile sur la bande des sous-titres (y 960-1260). Seuls les décors, fonds, lueurs
+  et débordements voulus peuvent sortir du cadre. Sur la planche `check.jpg`, les zones masquées sont teintées en rouge : rien d'important dedans.
 - Pas de fausse notification, pas de badge en haut à gauche. Aucune mise en scène trompeuse ou dégradante des personnes.
 - Chaque plan est une fonction du temps (rien d'aléatoire : `rng(graine)`). Cale les apparitions sur `at` (instants des sous-titres).
 

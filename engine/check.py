@@ -19,6 +19,10 @@ def run(*cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.stdout + r.stderr
 
+# zones masquées par l'interface TikTok (voir SAFE dans engine/kit.js) : teintées en rouge sur la planche à regarder
+UNSAFE = ",".join(f"drawbox=x={x}:y={y}:w={w}:h={h}:color=red@0.3:t=fill" for x, y, w, h in
+                  [(0, 0, 1080, 250), (0, 1260, 1080, 660), (0, 250, 120, 1010), (900, 250, 180, 1010)])
+
 need(video.exists(), "vidéo absente")
 if video.exists():
     info = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)))
@@ -39,12 +43,12 @@ if video.exists():
         clock += s["frames"]
     expr = "+".join(f"eq(n\\,{n})" for n in picks)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf",
-                    f"select='{expr}',scale=270:480,tile=6x{-(-len(picks) // 6)}:padding=6:color=white",
+                    f"select='{expr}',{UNSAFE},scale=270:480,tile=6x{-(-len(picks) // 6)}:padding=6:color=white",
                     "-frames:v", "1", "-q:v", "3", str(out / "check.jpg")], check=True)
 
 for s in tl["scenes"]:
     for sub in s["subs"]:
-        need(len(sub["text"].replace("*", "")) <= 48, f"sous-titre trop long : {sub['text']}")
+        need(len(sub["text"].replace("*", "")) <= 44, f"sous-titre trop long : {sub['text']}")
         need(sub["t1"] - sub["t0"] >= 0.2, f"sous-titre trop bref : {sub['text']}")
 need(0 < len(meta.get("title", "")) <= 90, "titre absent ou de plus de 90 caractères")
 need(meta.get("caption", "").count("#") >= 3, "légende sans au moins 3 mots-dièse")

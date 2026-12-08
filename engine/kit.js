@@ -2,6 +2,10 @@
 import * as THREE from 'three';
 export { THREE };
 export const W = 1080, H = 1920;
+// Zones sûres TikTok (1080x1920). Le texte et tout élément important restent dans ce cadre : en dehors, l'interface de l'appli
+// (nom du compte et légende en bas, colonne de boutons à droite, onglets et recherche en haut) les masque.
+// Valeurs prudentes recoupées sur plusieurs sources (marges haut 130-270, bas 320-672, gauche 44-120, droite 120-195).
+export const SAFE = { top: 250, bottom: 1260, left: 120, right: 900, cx: 510, sub: 1110 };
 export const C = { night: '#060918', red: '#ff4d3d', yellow: '#ffd54a', white: '#ffffff', grey: '#9aa3bd' };
 
 export const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };

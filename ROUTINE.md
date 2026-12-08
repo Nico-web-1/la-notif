@@ -39,7 +39,14 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Tout en Three.js, nouveaux pour chaque sujet, avec les briques de `engine/kit.js`. `cta: outro`.
 - `export const scenes = { id: (at) => ({ scene, camera, update(t,p,dur), overlay(g,t,dur) }) }` ;
   `at` = instants des sous-titres du plan : cale les apparitions dessus. Rien d'aléatoire (utilise `rng(graine)`).
-- Un mouvement fort dès la première image. Texte important entre y=250 et y=1150 (sous-titres à y=1360).
+- Un mouvement fort dès la première image.
+- ZONES SÛRES TIKTOK (tous les comptes, obligatoire) : l'interface de l'appli masque le haut (recherche, onglets), le bas (nom du compte,
+  légende, musique) et le côté droit (boutons). Tout texte et tout élément important (visage, chiffre, légende de barre) reste dans le cadre
+  `SAFE` de `engine/kit.js` : x de 120 à 900, y de 250 à 1260 (marges : haut 250, bas 660, gauche 120, droite 180 ; image 1080x1920).
+  Les sous-titres sont posés par le moteur dans ce cadre (centrés à y=1110, largeur 780) : garde donc ton texte et tes éléments
+  importants entre y=250 et y=980 environ, sans rien d'utile sur la bande des sous-titres (y 960-1260). Seuls les décors, fonds, lueurs
+  et débordements voulus peuvent sortir du cadre. Sur la planche `check.jpg`, les zones masquées sont teintées en rouge : rien d'important dedans.
+  (Le modèle `geminides` a une liste qui descend sous y=960 : remonte-la, elle chevaucherait les sous-titres.)
 - Pas de logo, de marque dessinée, de personnage connu ni de visage réel. Textures : celles de three-globe.
 - Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
 
