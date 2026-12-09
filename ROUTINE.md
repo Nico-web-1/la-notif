@@ -12,7 +12,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 
 ## 1. Choisir le sujet : le plus accrocheur possible
 - D'abord, lis `sujets-imposes.md` : s'il y a un sujet « À faire », c'est CE sujet-là (demande du propriétaire), sans liste de candidats. Écris l'épisode dessus, vérifie-le (étape 2) et déplace-le dans « Fait » avec la date et le dossier. Si la vérification échoue, ne publie rien et note la raison dans `historique.md`. Sinon, choix libre ci-dessous.
-- Thème : tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
+- Thème : tech et sciences, au sens large, avec un tri voulu par Nicolas : MOINS D'ESPACE (pas plus d'un sujet spatial sur cinq vidéos), PLUS de sujets qui parlent au plus grand nombre (téléphone, internet, argent du quotidien côté tech, vie privée, objets, corps, animaux, records). Au moins un sujet très grand public sur deux. Tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
   physique, animaux, corps humain, ingénierie, records, histoire des inventions).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
   Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
@@ -57,7 +57,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   importants entre y=250 et y=980 environ, sans rien d'utile sur la bande des sous-titres (y 960-1260). Seuls les décors, fonds, lueurs
   et débordements voulus peuvent sortir du cadre. Sur la planche `check.jpg`, les zones masquées sont teintées en rouge : rien d'important dedans.
   (Le modèle `geminides` a une liste qui descend sous y=960 : remonte-la, elle chevaucherait les sous-titres.)
-- Pas de logo, de marque dessinée, de personnage connu ni de visage réel. Textures : celles de three-globe.
+- Logos : autorisés quand la vidéo compare ou cite des marques (voulu par Nicolas). Jamais dessinés à la main : icônes officielles du paquet npm `simple-icons` (CC0) tracées sur pastille blanche, voir `episodes/2026-12-09-soir-quitter-icloud-google/` (logos.js + `pastille`). Ni personnage connu ni visage réel. Textures : celles de three-globe.
 - Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
 
 ## Effet « papier froissé » (au besoin)
