@@ -11,6 +11,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
    aujourd'hui entre 11h et 15h (créneau midi) ou entre 17h et 21h (créneau soir), heure de Paris, arrête-toi.
 
 ## 1. Choisir le sujet : le plus accrocheur possible
+- D'abord, lis `sujets-imposes.md` : s'il y a un sujet « À faire », c'est CE sujet-là (demande du propriétaire), sans liste de candidats. Écris l'épisode dessus, vérifie-le (étape 2) et déplace-le dans « Fait » avec la date et le dossier. Si la vérification échoue, ne publie rien et note la raison dans `historique.md`. Sinon, choix libre ci-dessous.
 - Thème : tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
   physique, animaux, corps humain, ingénierie, records, histoire des inventions).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
