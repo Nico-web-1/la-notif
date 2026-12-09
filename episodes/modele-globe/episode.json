@@ -4,12 +4,51 @@
   "voice": "ff_siwis",
   "speed": 1.12,
   "scenes": [
-    {"id": "hook",  "say": [["Tout se passe", "à *un seul endroit*."]]},
-    {"id": "globe", "say": [["Direction", "*Tokyo*,", "au Japon."], ["C'est là", "que ça se joue."]]},
-    {"id": "points","say": [["Trois choses", "à *savoir*."]]},
-    {"id": "cta",   "say": [["Abonne-toi à *La Notif* :", "on voyage", "avec toi."]]}
+    {
+      "id": "hook",
+      "say": [
+        [
+          "Tout se passe",
+          "à *un seul endroit*."
+        ]
+      ]
+    },
+    {
+      "id": "globe",
+      "say": [
+        [
+          "Direction",
+          "*Tokyo*,",
+          "au Japon."
+        ],
+        [
+          "C'est là",
+          "que ça se joue."
+        ]
+      ]
+    },
+    {
+      "id": "points",
+      "say": [
+        [
+          "Trois choses",
+          "à *savoir*."
+        ]
+      ]
+    },
+    {
+      "id": "cta",
+      "say": [
+        [
+          "Abonne-toi à *La Notif* :",
+          "on voyage",
+          "avec toi."
+        ]
+      ]
+    }
   ],
   "title": "MODÈLE : globe",
   "caption": "Modèle de template, ne pas publier.",
-  "sources": []
+  "sources": [],
+  "look": "cobalt/zoom/points/nuit-cible"
 }

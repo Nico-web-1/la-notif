@@ -3,14 +3,15 @@
 //   import { duel, accroche, chiffre, liste } from '/engine/templates/index.js';
 //   import { outro } from '/engine/kit.js';
 //   export const scenes = { hook: accroche({ theme: 'violet', ... }), face: duel({ theme: 'violet', ... }), ..., cta: outro };
+// Chaque vidéo a un « look » unique tiré par engine/templates/tirage.mjs (voir TEMPLATES.md).
 // Fiche de chaque template : engine/templates/TEMPLATES.md
-export { THEMES } from '/engine/templates/base.js';
-export { accroche, chiffre, liste } from '/engine/templates/plans.js';
-export { duel } from '/engine/templates/duel.js';
-export { echelle } from '/engine/templates/echelle.js';
-export { globe } from '/engine/templates/globe.js';
-export { eclate } from '/engine/templates/eclate.js';
-export { courbe } from '/engine/templates/courbe.js';
+export { THEMES, hash, pick, look } from '/engine/templates/base.js';
+export { accroche, chiffre, liste, STYLES_ACCROCHE, STYLES_KICKER, STYLES_LISTE, VARIANTES_CHIFFRE } from '/engine/templates/plans.js';
+export { duel, VARIANTES_DUEL } from '/engine/templates/duel.js';
+export { echelle, VARIANTES_ECHELLE } from '/engine/templates/echelle.js';
+export { globe, VARIANTES_GLOBE } from '/engine/templates/globe.js';
+export { eclate, VARIANTES_ECLATE } from '/engine/templates/eclate.js';
+export { courbe, VARIANTES_COURBE } from '/engine/templates/courbe.js';
 
 // Registre : thèmes conseillés par template (le routine choisit parmi eux, en évitant ceux des dernières vidéos).
 export const TEMPLATES = {

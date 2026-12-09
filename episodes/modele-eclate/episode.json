@@ -4,12 +4,54 @@
   "voice": "ff_siwis",
   "speed": 1.12,
   "scenes": [
-    {"id": "hook",   "say": [["Ouvre", "ton *téléphone*."]]},
-    {"id": "eclate", "say": [["Dedans,", "il y a *quatre couches*."], ["L'*écran*,", "la *carte mère*,"], ["la *batterie*,", "et la *coque*."]]},
-    {"id": "points", "say": [["Et la batterie", "prend *presque* toute la place."]]},
-    {"id": "cta",    "say": [["Abonne-toi à *La Notif* :", "on démonte", "pour toi."]]}
+    {
+      "id": "hook",
+      "say": [
+        [
+          "Ouvre",
+          "ton *téléphone*."
+        ]
+      ]
+    },
+    {
+      "id": "eclate",
+      "say": [
+        [
+          "Dedans,",
+          "il y a *quatre couches*."
+        ],
+        [
+          "L'*écran*,",
+          "la *carte mère*,"
+        ],
+        [
+          "la *batterie*,",
+          "et la *coque*."
+        ]
+      ]
+    },
+    {
+      "id": "points",
+      "say": [
+        [
+          "Et la batterie",
+          "prend *presque* toute la place."
+        ]
+      ]
+    },
+    {
+      "id": "cta",
+      "say": [
+        [
+          "Abonne-toi à *La Notif* :",
+          "on démonte",
+          "pour toi."
+        ]
+      ]
+    }
   ],
   "title": "MODÈLE : vue éclatée",
   "caption": "Modèle de template, ne pas publier.",
-  "sources": []
+  "sources": [],
+  "look": "blueprint/zoom/grille/pile-plaques"
 }
