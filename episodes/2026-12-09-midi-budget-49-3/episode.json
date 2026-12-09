@@ -1,0 +1,50 @@
+{
+  "slug": "2026-12-09-midi-budget-49-3",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "elevenlabs_voice_id": "Qrl71rx6Yg8RvyPYRGCQ",
+  "elevenlabs_voice_name": "Guillaume - Narrator",
+  "elevenlabs_model": "eleven_v4",
+  "scenes": [
+    {"id": "hook", "say": [[
+      ["*458* députés *contre*,", "quatre cent cinquante-huit députés contre,"],
+      "*zéro* pour :",
+      "les *recettes* du budget 2027",
+      "sont *rejetées*."]]},
+    {"id": "rejet", "say": [[
+      "C'était le *quatre novembre*,",
+      "à l'*Assemblée*."],
+      ["Le texte part au *Sénat*."]]},
+    {"id": "senat", "say": [[
+      "Les sénateurs le *réécrivent* :",
+      ["plus de *6 000* amendements.", "plus de six mille amendements."]],
+      ["*Vote final* cet après-midi."]]},
+    {"id": "lecornu", "say": [[
+      "Mardi, *Lecornu* engage",
+      ["le *49.3*", "le quarante-neuf trois"],
+      "sur le budget de la *Sécu*."],
+      ["Pour le budget de l'*État*,",
+      ["un autre *49.3* dès *vendredi*.", "un autre quarante-neuf trois dès vendredi."]]]},
+    {"id": "calendrier", "say": [[
+      ["Chaque *49.3* ouvre la porte", "Chaque quarante-neuf trois ouvre la porte"],
+      "à une *motion de censure*."],
+      ["Le délai de *soixante-dix jours*",
+      ["s'achève le *17 décembre*.", "s'achève le dix-sept décembre."]]]},
+    {"id": "fin", "say": [[
+      "Passé ce délai,",
+      "le gouvernement peut *légiférer*",
+      "par *ordonnance*."],
+      ["Adoption définitive",
+      ["possible le *19 décembre*.", "possible le dix-neuf décembre."]]]}
+  ],
+  "title": "458 voix contre, zéro pour : le budget 2027 rejeté 🗳️",
+  "caption": "Le 4 novembre, l'Assemblée a rejeté la partie recettes du budget 2027 (458 contre, 0 pour, 2 abstentions). Le Sénat vote son texte aujourd'hui, Lecornu a engagé le 49.3 sur la Sécu et le délai de 70 jours s'achève le 17 décembre. #budget2027 #49.3 #Lecornu #politique",
+  "credits": "Photos : Gérard Larcher : Sénat, CC BY-SA 4.0, via Wikimedia Commons ; Sébastien Lecornu : © Patrice Normand/Leextra via opale, CC BY-SA 4.0, via Wikimedia Commons.",
+  "sources": [
+    "https://www.assemblee-nationale.fr/dyn/17/scrutins/9759",
+    "https://fr.euronews.com/2026/11/05/budget-2027-lassemblee-nationale-rejette-le-texte-a-lunanimite",
+    "https://lcp.fr/actualites/budget-2027-le-premier-493-d-une-longue-serie-declenche-ce-mardi-446472",
+    "https://www.lalibre.be/dernieres-depeches/2026/12/09/budget-de-letat-le-senat-vote-sa-copie-en-attendant-un-nouveau-493-FEV67FZNCNHFHPNGXOAUALHPCQ/",
+    "https://nosparlementaires.fr/actualites/budget-2027-calendrier-assemblee-cinq-semaines"
+  ]
+}
