@@ -1,0 +1,67 @@
+{
+  "slug": "modele-duel",
+  "template": "duel",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "say": [
+        [
+          "Un *guépard*",
+          "contre",
+          "*l'homme* le plus rapide du monde."
+        ]
+      ]
+    },
+    {
+      "id": "duel",
+      "say": [
+        [
+          "Le guépard",
+          [
+            "atteint environ *110 km/h*.",
+            "atteint environ cent dix kilomètres par heure."
+          ]
+        ],
+        [
+          "Bolt",
+          [
+            "a pointé",
+            "à *45 km/h*."
+          ]
+        ],
+        [
+          "Soit *deux fois et demie*",
+          "plus vite."
+        ]
+      ]
+    },
+    {
+      "id": "points",
+      "say": [
+        [
+          "Mais le guépard",
+          "tient *quelques secondes*,"
+        ],
+        [
+          "pas plus."
+        ]
+      ]
+    },
+    {
+      "id": "cta",
+      "say": [
+        [
+          "Abonne-toi à *La Notif* :",
+          "d'autres *duels*",
+          "demain."
+        ]
+      ]
+    }
+  ],
+  "title": "MODÈLE : duel",
+  "caption": "Modèle de template, ne pas publier.",
+  "sources": [],
+  "look": "violet/rideau/anneaux/vertical-boite"
+}

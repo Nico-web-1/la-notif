@@ -1,0 +1,57 @@
+{
+  "slug": "modele-echelle",
+  "template": "echelle",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "say": [
+        [
+          "Plonge",
+          "dans l'*échelle* de l'univers."
+        ]
+      ]
+    },
+    {
+      "id": "echelle",
+      "say": [
+        [
+          "Un *atome*,",
+          "puis un *cheveu*,"
+        ],
+        [
+          "un *humain*,",
+          "l'*Everest*,"
+        ],
+        [
+          "la *Terre*,",
+          "puis le *Soleil*."
+        ]
+      ]
+    },
+    {
+      "id": "points",
+      "say": [
+        [
+          "Chaque pas,",
+          "c'est *mille fois* plus grand."
+        ]
+      ]
+    },
+    {
+      "id": "cta",
+      "say": [
+        [
+          "Abonne-toi à *La Notif* :",
+          "on zoome",
+          "pour toi."
+        ]
+      ]
+    }
+  ],
+  "title": "MODÈLE : échelle",
+  "caption": "Modèle de template, ne pas publier.",
+  "sources": [],
+  "look": "foret/mots/points/cercles"
+}

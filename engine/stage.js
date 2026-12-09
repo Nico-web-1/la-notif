@@ -78,7 +78,7 @@ window.renderFrame = (index, frame, quality = 0.92) => {
   sc.overlay?.(g, t, dur);
   veil(g, sc);
   subtitles(g, meta.subs, t);
-  if (index > 0) { const f = 1 - clamp(t / 0.2); if (f > 0) { g.fillStyle = `rgba(6,9,24,${f})`; g.fillRect(0, 0, W, H); } }
+  if (index > 0) { const f = 1 - clamp(t / 0.2); if (f > 0) { g.fillStyle = `rgba(${sc.fade ?? '6,9,24'},${f})`; g.fillRect(0, 0, W, H); } }
   return out.toDataURL('image/jpeg', quality).slice(23);
 };
 timeline.scenes.forEach((s, i) => (built[i] = episode.scenes[s.id](s.subs.map((x) => x.t0), s.subs)));

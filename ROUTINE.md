@@ -35,8 +35,17 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
 
+## 3 bis. Choisir le template (jamais deux vidéos qui se ressemblent)
+- Lis `engine/templates/TEMPLATES.md`. Prends le template dont le plan signature sert le mieux le sujet (chiffre, duel, échelle, globe, éclatée, courbe) et un thème parmi ceux conseillés.
+- INTERDIT : reprendre le template de l'une des 4 dernières lignes de `historique.md` ou de l'autre vidéo du jour (regarde ce que la tâche d'à côté a mis dans `historique.md` et `episodes/`). Le thème, le motif et le style d'intro sont évités automatiquement par le tirage (ci-dessous).
+- Aucun template ne colle vraiment : template « libre » (ciel de nuit et briques de `engine/kit.js`, comme avant), mais jamais deux « libre » de suite.
+- Tirage du look (OBLIGATOIRE) : `node engine/templates/tirage.mjs <slug> <template>`. Il tire, à partir du slug et en évitant les dernières lignes de `historique.md`, le thème, la teinte, le motif de fond, le style du titre d'intro (cercle, bande, mots, machine, rideau, zoom, trait), le style des mots-clés, le mouvement de caméra, le style des listes et la variante du template. Colle la première ligne de sortie dans `scenes.js` (`const LOOK = {...}`) et passe `look: LOOK` à CHAQUE plan (`accroche`, template, `liste`). Ne change pas le look à la main pour « faire joli » : s'il ne convient pas au sujet, change seulement de template.
+- Point de départ : copie `episodes/modele-<template>/scenes.js` dans `episodes/<slug>/`, remplace le LOOK par celui du tirage, puis les valeurs et les textes ; supprime les plans inutiles. Les modèles ne se publient jamais tels quels.
+- Une vidéo ne doit jamais être le modèle recopié : modifie aussi la composition (ordre des plans, nombre de points de la liste, texte du titre d'intro sur 2 ou 3 lignes, etc.) selon le sujet.
+- Ajoute `"template"` et `"look"` (la dernière ligne de sortie du tirage, ex. `violet/rideau/anneaux/vertical-boite`) dans `episode.json`. Les chiffres d'un plan signature se vérifient comme les autres (étape 2).
+
 ## 4. Les visuels : `episodes/<slug>/scenes.js`
-- Tout en Three.js, nouveaux pour chaque sujet, avec les briques de `engine/kit.js`. `cta: outro`.
+- Tout en Three.js, avec le template choisi (étape 3 bis) ; plans propres au sujet avec les briques de `engine/kit.js` si besoin. `cta: outro`.
 - `export const scenes = { id: (at) => ({ scene, camera, update(t,p,dur), overlay(g,t,dur) }) }` ;
   `at` = instants des sous-titres du plan : cale les apparitions dessus. Rien d'aléatoire (utilise `rng(graine)`).
 - Un mouvement fort dès la première image.
@@ -84,7 +93,7 @@ Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refact
 3. Buffer `get_post` : vérifie que les deux sont programmés, sans erreur.
 
 ## 7. Garder la trace
-Ajoute une ligne à `historique.md`, puis commit (episodes/ et historique.md), `git pull --rebase`, `git push origin main`.
+Ajoute une ligne à `historique.md` (colonnes Template et Look : le nom du template et la dernière ligne du tirage, ex. `violet/rideau/anneaux/vertical-boite`), puis commit (episodes/ et historique.md), `git pull --rebase`, `git push origin main`.
 Toujours sur `main`, jamais sur une autre branche : l'exécution suivante ne lit que `main`.
 
 ## En cas de problème
