@@ -6,9 +6,9 @@ const LOOK = {"seed":857352836,"theme":"braise","teinte":-0.041,"motif":"anneaux
 // Pastille blanche arrondie avec le logo de la marque dedans (apparition en rebond léger).
 const back = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 function pastille(g, cle, cx, cy, taille, t, t0) {
-  if (t < t0) return; const k = back((t - t0) / 0.4), L = LOGOS[cle], s = taille * k;
+  if (t < t0) return; const k = Math.max(0.001, back((t - t0) / 0.4)), L = LOGOS[cle], s = taille * k;
   g.save(); g.translate(cx, cy); g.globalAlpha = Math.min(1, (t - t0) / 0.2);
-  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, s * 0.24); g.fill();
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-s / 2, -s / 2, s, s, Math.max(0, s * 0.24)); g.fill();
   const u = (s * 0.62) / 24; g.scale(u, u); g.translate(-12, -12); g.fillStyle = L.hex; g.fill(new Path2D(L.path)); g.restore();
 }
 const avec = (plan, dessin) => (at) => { const p = plan(at), o = p.overlay; p.overlay = (g, t, d) => { o(g, t, d); dessin(g, t, at); }; return p; };
