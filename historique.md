@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 2026-12-07 | essai | geminides | Pluie d'étoiles filantes des Géminides (nuit du 13 au 14) | programmée le 2026-12-08 à 12h30 (TikTok et YouTube) |
 | 2026-12-08 | soir | 2026-12-08-soir-robot-rubiks-cube | Robot de Mitsubishi Electric : Rubik's Cube résolu en 0,081 s (record Guinness) | programmée le 2026-12-08 à 18h30 (TikTok et YouTube) |
+| 2026-12-09 | midi | 2026-12-09-midi-voyager-jour-lumiere | Voyager 1 à une journée-lumière de la Terre (18 nov. 2026) | créneau sauté : Buffer upload_asset refusé (connecteur sans permission d'envoi de média), aucun post créé ; vidéo prête sur la branche media |

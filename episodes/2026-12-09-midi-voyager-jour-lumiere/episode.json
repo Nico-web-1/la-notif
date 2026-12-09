@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-09-midi-voyager-jour-lumiere",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",     "say": [["Cette sonde est si loin", "que ton *appel*", "mettrait *deux jours*", "à avoir sa réponse."]]},
+    {"id": "depart",   "say": [["C'est *Voyager 1*,", ["lancée en *1977*.", "lancée en mille neuf cent soixante-dix-sept."]]]},
+    {"id": "jalon",    "say": [["Le *18 novembre*,", "elle a atteint", "*une journée-lumière*", "de la Terre."]]},
+    {"id": "distance", "say": [["Soit environ", ["*25,9 milliards* de km,", "vingt-cinq virgule neuf milliards de kilomètres,"], ["*173 fois*", "cent soixante-treize fois"], "la distance Terre-Soleil."]]},
+    {"id": "signal",   "say": [["Même à la vitesse de la lumière,", ["un signal met *24 heures*", "un signal met vingt-quatre heures"], "pour l'atteindre,"], ["et *autant* pour revenir."]]},
+    {"id": "vitesse",  "say": [["Elle file pourtant", ["à *17 km* par seconde.", "à dix-sept kilomètres par seconde."]]]},
+    {"id": "silence",  "say": [["Et depuis le *14 novembre*,", "la NASA ne reçoit plus", "que son *signal radio*,", "plus aucune donnée."]]},
+    {"id": "cta",      "say": [["Abonne-toi à *La Notif* :", "on suit *Voyager*", "pour toi."]]}
+  ],
+  "title": "Cette sonde est à une journée-lumière de la Terre 🛰️",
+  "caption": "Le 18 novembre 2026, Voyager 1 a atteint une journée-lumière de la Terre, environ 25,9 milliards de km. Un signal radio met 24 heures à l'atteindre. #science #espace #voyager #nasa",
+  "sources": [
+    "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+    "https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/"
+  ]
+}
