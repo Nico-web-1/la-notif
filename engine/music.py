@@ -156,6 +156,8 @@ def mix_episode(out_dir):
     st = style(tl["slug"])
     starts = [s["start"] for s in tl["scenes"]]
     music = compose(n / SR, starts, st)[:n]
+    if len(music) < n:
+        music = np.pad(music, ((0, n - len(music)), (0, 0)), mode='edge')
 
     duck = duck_curve(voice)
     rms = lambda x: np.sqrt(np.mean(x**2))

@@ -1,0 +1,51 @@
+{
+  "slug": "2026-12-09-soir-debat-droite-lisnard",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "elevenlabs_voice_id": "Qrl71rx6Yg8RvyPYRGCQ",
+  "elevenlabs_voice_name": "Guillaume - Narrator",
+  "elevenlabs_model": "eleven_v4",
+  "scenes": [
+    {"id": "hook", "say": [[
+      ["*187* parlementaires", "cent quatre-vingt-sept parlementaires"],
+      "veulent *forcer*",
+      "un *débat* à *droite*",
+      "et au *centre*."]]},
+    {"id": "tribune", "say": [[
+      "Députés, sénateurs,",
+      "venus de *LR*, *Renaissance*,",
+      "*Horizons*, *MoDem* et *Liot*,"],
+      ["ont signé une *tribune*",
+      "dans *La Tribune Dimanche*."]]},
+    {"id": "oui", "say": [[
+      "*Philippe*, *Attal*",
+      "et *Retailleau*",
+      "ont fait savoir",
+      "qu'ils étaient *d'accord*."]]},
+    {"id": "lisnard", "say": [[
+      "*David Lisnard* ?",
+      "*Pas de réponse*."],
+      ["Selon *Public Sénat*,",
+      "tout *bloque* sur le *départage* :",
+      "Philippe refuse la *primaire*."]]},
+    {"id": "date", "say": [[
+      "La date avancée :",
+      ["le *douze janvier*.", "le douze janvier."]],
+      ["Sans primaire,",
+      "ce seraient les *sondages*",
+      "qui départageraient."]]},
+    {"id": "fin", "say": [[
+      "Rien n'est *tranché* :",
+      "ni la *présence* de Lisnard,",
+      "ni la *règle* du jeu",
+      "pour *départager*."]]}
+  ],
+  "title": "187 parlementaires veulent forcer un débat à droite : un seul n'a pas répondu 🎤",
+  "caption": "Dans La Tribune Dimanche, 187 parlementaires de LR, Renaissance, Horizons, MoDem et Liot proposent un débat des candidats de la droite et du centre, avancé au 12 janvier. Philippe, Attal et Retailleau sont favorables ; Lisnard n'a pas répondu, selon Public Sénat. #présidentielle2027 #Lisnard #droite #politique",
+  "credits": "Photos : Gabriel Attal : Ismail Aissoub, CC BY 4.0, via Wikimedia Commons ; Bruno Retailleau : Anthonymontardyfr, CC BY 4.0, via Wikimedia Commons ; David Lisnard : Grégor Sauvagère, CC BY-SA 4.0, via Wikimedia Commons.",
+  "sources": [
+    "https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau",
+    "https://stephanelarue.com/presidentielle-philippe-attal-et-retailleau-disent-oui-au-debat-lisnard-reste-muet/",
+    "https://www.publicsenat.fr/actualites/politique/on-est-dans-une-crise-de-croissance-en-rassemblant-ses-parlementaires-david-lisnard-veut-professionnaliser-sa-campagne"
+  ]
+}
