@@ -1,0 +1,15 @@
+{
+  "slug": "modele-courbe",
+  "template": "courbe",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",   "say": [["Ce prix", "s'est *effondré*."]]},
+    {"id": "courbe", "say": [["En quarante ans,", "le prix du watt solaire", "a *chuté*,"], ["de plus de *cent dollars*", "à quelques *centimes*."]]},
+    {"id": "points", "say": [["Résultat :", "le solaire", "est partout."]]},
+    {"id": "cta",    "say": [["Abonne-toi à *La Notif* :", "on suit", "les *courbes*."]]}
+  ],
+  "title": "MODÈLE : courbe",
+  "caption": "Modèle de template, ne pas publier.",
+  "sources": []
+}

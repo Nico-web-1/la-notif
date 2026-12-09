@@ -1,0 +1,15 @@
+{
+  "slug": "modele-chiffre",
+  "template": "chiffre",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",   "say": [["Ce chiffre", "est *impossible*", "à imaginer."]]},
+    {"id": "chiffre","say": [["Elle file", ["à *17 km* par seconde.", "à dix-sept kilomètres par seconde."]], ["Et elle *ne ralentit pas*."]]},
+    {"id": "points", "say": [["Lancée en 1977,", "elle est toujours là,"], ["*loin*", "de tout."]]},
+    {"id": "cta",    "say": [["Abonne-toi à *La Notif* :", "on te dit", "*tout* ça."]]}
+  ],
+  "title": "MODÈLE : chiffre géant",
+  "caption": "Modèle de template, ne pas publier.",
+  "sources": []
+}
