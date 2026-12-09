@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-09-soir-gaia-trous-noirs",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",   "say": [[["*23* trous noirs,", "*vingt-trois* trous noirs,"], "jamais vus,", "viennent d'être *débusqués*."]]},
+    {"id": "gaia",   "say": [["Le télescope spatial *Gaia*", "a cartographié"], [["*2,8 milliards*", "*deux virgule huit milliards*"], "d'objets", "dans notre galaxie."]]},
+    {"id": "dormant","say": [["Ce sont des trous noirs *dormants* :", "ils n'avalent rien,", "donc ils ne brillent *pas*."], ["On les repère au *mouvement*", "de leur étoile voisine."]]},
+    {"id": "lourd",  "say": [["Le plus lourd", ["pèse *37* soleils.", "pèse *trente-sept* soleils."]], ["Avec les trois déjà connus,", ["ça en fait *26*.", "ça en fait *vingt-six*."]]]},
+    {"id": "proche", "say": [["Le plus proche", ["est à *650* années-lumière", "est à *six cent cinquante* années-lumière"], "de nous."], ["Autant dire :", "*à côté*."]]},
+    {"id": "planete","say": [["Et Gaia signale", "*plusieurs milliers*", "de planètes candidates,"], ["dont des centaines", "*quasi confirmées*."]]},
+    {"id": "cta",    "say": [["Abonne-toi à *La Notif* :", "la prochaine découverte,", "*tu la sauras*."]]}
+  ],
+  "title": "23 trous noirs jamais vus : le télescope Gaia les a trouvés 🕳️",
+  "caption": "Le 2 décembre, la nouvelle livraison de données de Gaia a révélé 23 nouveaux trous noirs dormants, dont un à environ 650 années-lumière. Plus de 2,8 milliards d'objets cartographiés. #science #espace #gaia #trousnoirs",
+  "sources": [
+    "https://www.ucl.ac.uk/news/2026/dec/gaia-unveils-two-billion-star-map-our-galaxy-and-beyond",
+    "https://www.sci.news/astronomy/gaias-data-release-4-15240.html",
+    "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+  ]
+}
