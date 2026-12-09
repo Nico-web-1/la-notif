@@ -1,0 +1,25 @@
+{
+  "slug": "2026-12-09-soir-quitter-icloud-google",
+  "template": "duel",
+  "look": "braise/trait/anneaux/vertical-cylindre",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",  "say": [["Tu paies *iCloud*", "ou *Google* chaque mois ?"], ["Il existe *moins cher*,", "et bien plus *privé*."]]},
+    {"id": "prix",  "say": [["*Deux cents gigas* sur iCloud :", ["*2,99 €* par mois.", "deux euros quatre-vingt-dix-neuf par mois."]], ["Chez *Filen* :", ["*1,99 €*.", "un euro quatre-vingt-dix-neuf."]]]},
+    {"id": "dix",   "say": [["Sur *dix ans*,", ["ça fait *120 €* d'écart,", "ça fait cent vingt euros d'écart,"], "pour le même espace."]]},
+    {"id": "cles",  "say": [["Mais le vrai sujet,", "c'est *la clé*."], ["Chez Apple et chez Google,", "*par défaut*,", "ce sont *eux* qui la gardent."], ["Donc *ils peuvent* lire", "tes fichiers."]]},
+    {"id": "filen", "say": [["Filen est *en Allemagne*,", "et chiffre tes fichiers", "*sur ton appareil*."], ["Lui ne peut *pas* les lire,", "et il offre", ["*10 gigas* gratuits,", "dix gigas gratuits,"], ["contre *5* chez Apple.", "contre cinq chez Apple."]]]},
+    {"id": "bemol", "say": [["Le bémol :", "il faut *migrer* tes fichiers,"], ["et c'est moins intégré", "à ton *iPhone*."], ["Apple propose bien un chiffrement total,", "mais *désactivé* par défaut."]]},
+    {"id": "cta",   "say": [["Abonne-toi à *La Notif* :", "demain, un autre *réflexe*", "qui te fait *économiser*."]]}
+  ],
+  "title": "iCloud ou Google : moins cher et plus privé existe 🔐",
+  "caption": "200 Go coûtent 2,99 €/mois chez iCloud+ et 1,99 €/mois chez Filen, chiffré de bout en bout et hébergé en Allemagne : 120 € d'écart sur dix ans. Par défaut, Apple et Google gardent les clés de chiffrement de tes fichiers. #vieprivee #cloud #icloud #astuce",
+  "sources": [
+    "https://support.apple.com/fr-fr/HT5879",
+    "https://support.apple.com/fr-fr/102651",
+    "https://filen.io/pricing",
+    "https://www.justgeek.fr/filen-stockage-cloud-gratuit-securise-138422/",
+    "https://docs.cloud.google.com/docs/security/encryption/default-encryption?hl=fr"
+  ]
+}
