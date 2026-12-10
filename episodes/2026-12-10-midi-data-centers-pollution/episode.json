@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-10-midi-data-centers-pollution",
+  "template": "chiffre",
+  "look": "cobalt/machine/points/pluie",
+  "voice": "ff_siwis",
+  "speed": 1.12,
+  "scenes": [
+    {"id": "hook",   "say": [["Les *data centers* américains", "auraient causé"], [["*650 morts*", "six cent cinquante morts"], "prématurées."]]},
+    {"id": "chiffre","say": [["C'est l'estimation", "d'une étude du *MIT*,"], ["pour *une seule année* :", ["*2023*.", "deux mille vingt-trois."]]]},
+    {"id": "origine","say": [["Le coupable n'est pas", "la machine,"], ["mais les *centrales*", "qui l'alimentent."], [["*513* décès", "cinq cent treize décès"], "liés aux *particules*,"], [["et *137*", "et cent trente-sept"], "au *smog*."]]},
+    {"id": "lieux",  "say": [["Les taux les plus hauts :", "*Iowa*, *Nevada*,", "Dakota du Sud, *Kansas*."], ["La *Virginie*, gros site,", "a des taux environ", "*deux fois plus bas*."]]},
+    {"id": "bemol",  "say": [["Attention :", "c'est un *modèle*,", "pas un comptage."], ["Les auteurs précisent", "que l'incertitude", "est *plus large*."]]},
+    {"id": "cta",    "say": [["Abonne-toi à *La Notif* :", "on t'explique le *coût caché*", "de ce que tu utilises."]]}
+  ],
+  "title": "650 morts par an à cause des data centers ? Ce que dit le MIT",
+  "caption": "Selon une étude du MIT publiée le 19 novembre 2026, la pollution liée à l'électricité des data centers américains aurait causé environ 650 décès prématurés en 2023 : 513 par particules fines, 137 par smog. C'est une estimation modélisée, pas un comptage. #ia #datacenter #science #pollution",
+  "sources": [
+    "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119",
+    "https://iopscience.iop.org/article/10.1088/1748-9326/aebbd4",
+    "https://www.sciencedaily.com/releases/2026/11/261130075012.htm"
+  ]
+}
