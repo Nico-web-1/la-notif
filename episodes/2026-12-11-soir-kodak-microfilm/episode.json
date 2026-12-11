@@ -1,0 +1,105 @@
+{
+ "slug": "2026-12-11-soir-kodak-microfilm",
+ "template": "echelle",
+ "look": "nuit/bande/diagonales/tunnel",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     "Kodak relance une *pellicule*",
+     "censée durer",
+     [
+      "*500 ans*,",
+      "cinq cents ans."
+     ]
+    ],
+    [
+     "C'est du *microfilm* :",
+     "des documents photographiés",
+     "en miniature sur pellicule."
+    ]
+   ]
+  },
+  {
+   "id": "annonce",
+   "say": [
+    [
+     "Annoncé le *huit décembre* :",
+     "huit produits sont en fabrication,",
+     [
+      "sortie en *2027*.",
+      "sortie en deux mille vingt-sept."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "duree",
+   "say": [
+    [
+     "Un *an*, dix ans,",
+     "la *tour Eiffel* :",
+     [
+      "*137 ans*.",
+      "cent trente-sept ans."
+     ]
+    ],
+    [
+     "Et le *microfilm* de Kodak :",
+     [
+      "*500 ans*.",
+      "cinq cents ans."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mais",
+   "say": [
+    [
+     "Mais c'est la *promesse* du fabricant,",
+     "à condition d'un stockage",
+     "aux *normes d'archivage*."
+    ]
+   ]
+  },
+  {
+   "id": "pourquoi",
+   "say": [
+    [
+     "Pourquoi revenir à l'*analogique* ?",
+     "Contre les *cyberattaques*",
+     "et les pannes."
+    ],
+    [
+     "Et le dernier grand fournisseur",
+     "a arrêté en",
+     [
+      "*2025*.",
+      "deux mille vingt-cinq."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif* :",
+     "on vérifie",
+     "les *promesses* de la tech."
+    ]
+   ]
+  }
+ ],
+ "title": "Kodak relance une pellicule censée durer 500 ans : la promesse et ses limites",
+ "caption": "Kodak annonce relancer en 2027 une pellicule microfilm censée durer 500 ans, à condition d'être stockée aux normes d'archivage : c'est la promesse du fabricant, pas une mesure indépendante. L'objectif : protéger des archives contre les cyberattaques et les pannes. #kodak #tech #archives #innovation",
+ "sources": [
+  "https://www.webwire.com/ViewPressRel.asp?aId=365248",
+  "https://www.nbcchicago.com/news/business/kodak-brings-back-microfilm-nondigital-record-keeping/4026851/",
+  "https://www.blocksandfiles.com/data-protection/2026/12/09/back-from-the-dead-kodak-microfilm/5315500"
+ ]
+}
