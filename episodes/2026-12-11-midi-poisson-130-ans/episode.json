@@ -1,0 +1,108 @@
+{
+ "slug": "2026-12-11-midi-poisson-130-ans",
+ "template": "globe",
+ "look": "foret/cercle/orbes/jour-cible",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     "Ce *poisson* a",
+     "environ"
+    ],
+    [
+     [
+      "*130 ans*,",
+      "cent trente ans,"
+     ],
+     "et il nage encore."
+    ]
+   ]
+  },
+  {
+   "id": "lieu",
+   "say": [
+    [
+     "C'est un *blue sucker*,",
+     "un poisson de rivière."
+    ],
+    [
+     "Il vit dans le *haut Missouri*,",
+     "au *Montana*."
+    ]
+   ]
+  },
+  {
+   "id": "age",
+   "say": [
+    [
+     "C'est l'âge estimé",
+     "du plus *vieux* spécimen",
+     "mesuré par des chercheurs."
+    ],
+    [
+     "Et plus de *soixante pour cent*",
+     "des poissons étudiés",
+     "dépassaient *quatre-vingt-dix ans*."
+    ]
+   ]
+  },
+  {
+   "id": "avant",
+   "say": [
+    [
+     "Jusque-là,",
+     "on pensait que l'espèce",
+     "vivait *quarante ans*",
+     "au maximum."
+    ]
+   ]
+  },
+  {
+   "id": "methode",
+   "say": [
+    [
+     "Sur près de *cinquante* poissons,",
+     "les chercheurs ont compté",
+     "les *anneaux* de leurs pierres d'oreille,"
+    ],
+    [
+     "puis vérifié l'âge",
+     "au *carbone quatorze*."
+    ]
+   ]
+  },
+  {
+   "id": "jeunes",
+   "say": [
+    [
+     "Mais les *jeunes*",
+     "sont presque absents."
+    ],
+    [
+     "Les *barrages* sont une piste,",
+     "l'étude ne le prouve pas."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif* :",
+     "on te montre",
+     "les *records* du vivant."
+    ]
+   ]
+  }
+ ],
+ "title": "Ce poisson a environ 130 ans : l'étude qui change tout sur sa durée de vie",
+ "caption": "Des chercheurs ont daté des blue suckers du haut Missouri, au Montana : le plus vieux aurait environ 130 ans, contre 40 ans estimés jusque-là. Étude publiée dans Communications Biology ; les jeunes poissons y sont presque absents. #science #animaux #nature #record",
+ "sources": [
+  "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+  "https://scitechdaily.com/scientists-discover-130-year-old-fish-still-swimming-in-an-american-river/",
+  "https://www.nature.com/articles/s42003-026-11219-3"
+ ]
+}
