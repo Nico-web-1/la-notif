@@ -1,0 +1,83 @@
+{
+ "slug": "2026-12-12-midi-whatsapp-iphone",
+ "template": "eclate",
+ "look": "violet/mots/anneaux/incline-disques",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     "Ton *iPhone* n'est pas à jour ?",
+     "*WhatsApp* peut te *déconnecter*."
+    ]
+   ]
+  },
+  {
+   "id": "couches",
+   "say": [
+    [
+     "Le souci ne vient pas de *WhatsApp*,",
+     "mais d'en dessous : un *vieil iOS*,",
+     "le système de ton téléphone."
+    ]
+   ]
+  },
+  {
+   "id": "piege",
+   "say": [
+    [
+     "Un simple *site piégé* peut suffire,",
+     "sans aucune *appli* à installer,",
+     "et le pirate peut atteindre *tes applis*."
+    ]
+   ]
+  },
+  {
+   "id": "reaction",
+   "say": [
+    [
+     "Alors WhatsApp réagit :",
+     "les comptes avec des *signes de piratage*",
+     "sont *déconnectés*."
+    ],
+    [
+     "Et dans les *semaines qui viennent*,",
+     "tout iOS *vulnérable*",
+     "devra être *mis à jour*."
+    ]
+   ]
+  },
+  {
+   "id": "reglages",
+   "say": [
+    [
+     "Pour vérifier, ouvre *Réglages*,",
+     "puis *Général*,",
+     "puis *Mise à jour logicielle*."
+    ],
+    [
+     "Installe la *dernière version*",
+     "proposée à ton iPhone."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif* :",
+     "les alertes qui touchent ton *téléphone*,",
+     "c'est ici."
+    ]
+   ]
+  }
+ ],
+ "title": "WhatsApp peut te déconnecter si ton iPhone n'est pas à jour",
+ "caption": "Des pirates exploitent une faille d'anciennes versions d'iOS : WhatsApp déconnecte les comptes qui montrent des signes de piratage et va exiger la mise à jour des iPhone vulnérables. Vérifie dans Réglages > Général > Mise à jour logicielle. #whatsapp #iphone #cybersecurite #tech",
+ "sources": [
+  "https://www.helpnetsecurity.com/2026/12/02/whatsapp-ios-update-iphone-malware/",
+  "https://www.malwarebytes.com/blog/mobile/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios"
+ ]
+}
