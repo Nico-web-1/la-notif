@@ -1,0 +1,43 @@
+{
+ "slug": "2026-12-12-soir-telephone-plus-cher",
+ "template": "duel",
+ "look": "braise/rideau/points/vertical-boite",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {"id": "hook", "say": [
+    ["Ton prochain *téléphone*", "risque de coûter", "*plus cher*."]
+  ]},
+  {"id": "prix", "say": [
+    ["Le cabinet *IDC* prévoit,", ["en *2027*,", "en deux mille vingt-sept,"]],
+    [["un prix moyen de *682 dollars* :", "un prix moyen de six cent quatre-vingt-deux dollars :"], ["environ *16 %* de plus.", "environ seize pour cent de plus."]]
+  ]},
+  {"id": "duel", "say": [
+    ["Et les *petits prix* fondent.", ["En *2025*,", "En deux mille vingt-cinq,"]],
+    [["*533 millions* de téléphones", "cinq cent trente-trois millions de téléphones"], ["à moins de *200 dollars*.", "à moins de deux cents dollars."]],
+    [["Pour *2027* :", "Pour deux mille vingt-sept :"], ["environ *180 millions*.", "environ cent quatre-vingts millions."]]
+  ]},
+  {"id": "cause", "say": [
+    ["La raison ?", "La *mémoire* manque."],
+    ["Les serveurs d'*IA*", "en avalent", "de plus en plus."]
+  ]},
+  {"id": "marques", "say": [
+    ["IDC s'attend à ce que", "*chaque grande marque*"],
+    ["augmente ses prix,", ["de *10 à 30 %*.", "de dix à trente pour cent."]]
+  ]},
+  {"id": "repit", "say": [
+    ["Et pas de répit attendu", ["avant mi-*2028*.", "avant la mi deux mille vingt-huit."]],
+    ["Ça reste une *prévision*,", "pas une certitude."]
+  ]},
+  {"id": "cta", "say": [
+    ["Abonne-toi à *La Notif* :", "on suit", "le prix de la *tech*."]
+  ]}
+ ],
+ "title": "Ton prochain téléphone risque de coûter plus cher : la prévision pour 2027",
+ "caption": "Le cabinet IDC prévoit un prix moyen des smartphones de 682 dollars en 2027 (+16,5 %), à cause de la pénurie de mémoire aspirée par l'IA. C'est une prévision mondiale, pas un tarif annoncé. #smartphone #tech #ia #telephone",
+ "sources": [
+  "https://mediasat.info/en/2026/12/04/idc-average-smartphone-price-to-hit-682-in-2027/",
+  "https://www.androidauthority.com/idc-report-smartphone-pc-shipments-2027-ram-crisis-3742430/",
+  "https://www.androidcentral.com/phones/idc-casts-grim-outlook-on-2027-for-phones-and-android-prices-might-take-a-major-hit"
+ ]
+}
