@@ -1,0 +1,107 @@
+{
+ "slug": "2026-12-13-midi-gorilles-echelle",
+ "template": "chiffre",
+ "look": "braise/bande/anneaux/arc",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     "Deux *gorilles* font la *courte échelle*",
+     "contre une *clôture électrique*."
+    ]
+   ]
+  },
+  {
+   "id": "cloture",
+   "say": [
+    [
+     "Dans un zoo en *Israël*,",
+     "du courant entoure le *tronc* :",
+     "impossible de *grimper* à l'arbre."
+    ]
+   ]
+  },
+  {
+   "id": "echelle",
+   "say": [
+    [
+     [
+      "Alors Lisha se met à *quatre pattes*",
+      "Alors Licha se met à quatre pattes"
+     ],
+     [
+      "sur un *rocher*.",
+      "sur un *rocher*."
+     ],
+     [
+      "Amelia monte sur son *dos*,",
+      "Amélia monte sur son *dos*,"
+     ],
+     "puis se *dresse* debout."
+    ]
+   ]
+  },
+  {
+   "id": "chiffre",
+   "say": [
+    [
+     [
+      "Elle atteint *4,5 mètres*",
+      "Elle atteint *quatre mètres cinquante*"
+     ],
+     "et arrache une grosse *branche*."
+    ]
+   ]
+  },
+  {
+   "id": "points",
+   "say": [
+    [
+     "Personne ne leur a *appris* ça."
+    ],
+    [
+     "Et c'est arrivé *trois fois*,"
+    ],
+    [
+     [
+      "en 2021, 2024 et 2025.",
+      "en deux mille vingt et un, deux mille vingt-quatre et deux mille vingt-cinq."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "soeurs",
+   "say": [
+    [
+     "Le plus fou ? Ces deux *demi-sœurs*",
+     "se fréquentent très *peu*."
+    ],
+    [
+     "Avaient-elles tout *prévu* ?",
+     "Les chercheurs ne le savent *pas*."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif* :",
+     "les animaux n'ont pas fini",
+     "de te *surprendre*."
+    ]
+   ]
+  }
+ ],
+ "title": "Deux gorilles font la courte échelle pour contourner une clôture électrique",
+ "caption": "Au Ramat Gan Safari, en Israël, deux femelles gorilles ont fait la courte échelle pour arracher une branche à environ 4,5 m, alors qu'une barrière électrique les empêchait de grimper à l'arbre. Observé en 2021, 2024 et 2025 et décrit dans la revue Primates, sans aucun dressage. #gorilles #animaux #science #nature",
+ "sources": [
+  "https://english.tau.ac.il/research/two-gorillas-one-goal",
+  "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
+  "https://scitechdaily.com/security-footage-catches-two-zoo-gorillas-forming-a-living-ladder-to-outsmart-an-electric-fence/"
+ ]
+}
