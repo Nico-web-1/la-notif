@@ -1,0 +1,25 @@
+{
+ "slug": "2026-12-13-soir-telecommande-serveur",
+ "template": "libre",
+ "look": "cobalt/zoom/diagonales/libre",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {"id": "hook", "say": [["Des *télécommandes* télé", "bloquées parce qu'un *serveur*", "a été *coupé*."]]},
+  {"id": "qui", "say": [["Ce sont les *Harmony* de Logitech,", "qui pilotent la *télé*,", "le *son* et la box."]]},
+  {"id": "quand", "say": [["Cette semaine, pendant *deux jours*,", "Logitech a mis son *cloud* à l'arrêt,", ["pour une *maintenance*.", "pour une *maintenance*."]]]},
+  {"id": "effets", "say": [["Plus moyen de les *régler*.", "Plus d'*appli*.", "Plus de commandes avec *Alexa*."]]},
+  {"id": "lent", "say": [["Et des clients racontent *pire* :", ["jusqu'à *10 minutes*", "jusqu'à *dix minutes*"], "pour que la télé *réagisse*."]]},
+  {"id": "parade", "say": [["La parade trouvée par certains ?", "Leur couper *internet*,", "pour qu'elles remarchent *un peu*."]]},
+  {"id": "lecon", "say": [[["Leur fabrication s'est arrêtée en *2021*,", "Leur fabrication s'est arrêtée en *deux mille vingt et un*,"], "mais elles dépendent encore", "d'un *serveur*."]]},
+  {"id": "cta", "say": [["Abonne-toi à *La Notif* :", "on te dit quand la *tech*", "de ton salon te *lâche*."]]}
+ ],
+ "title": "Leur télécommande de télé bloquée… parce qu'un serveur est coupé",
+ "caption": "Du 9 au 11 décembre 2026, Logitech a mis le cloud de ses télécommandes Harmony à l'arrêt pour une maintenance : réglages, appli et commandes vocales coupés, et des utilisateurs décrivent de gros ralentissements. Le service est rétabli. #tech #logitech #telecommande #maisonconnectee",
+ "sources": [
+  "https://status.logitech.com/",
+  "https://atlabyte.com/en/news/logitech-took-harmony-cloud-offline-for-security-maintenance-and-promised-to-restore-it-within-24-hours",
+  "https://www.archyde.com/logitech-harmony-cloud-outage-leaves-universal-remotes-unusable-during-security-maintenance/",
+  "https://wisevoter.com/world/us/2026/12/11/logitech-harmony-server-outage"
+ ]
+}
