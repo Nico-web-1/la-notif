@@ -32,7 +32,7 @@ export const scenes = {
   // Le prix : une plaque suspendue pivote (IDC → 682 $) pendant que l'or s'entasse.
   prix: async (at) => {
     const flip = at[2] - 0.3, slam = at[3];
-    const s = await shot({ beauty: { samples: 24, aperture: 0.008, sunSize: 0.2, gloss: 0.012 }, sky: { color: '#c9d4ff', intensity: 1.0 },
+    const s = await shot({ beauty: { samples: 24, aperture: 0.008, sunSize: 0.2, gloss: 0.012, shutter: 0.3 }, sky: { color: '#c9d4ff', intensity: 1.0 },
       light: softbox(PRESETS.or, '#030206'), env: 0.42, bg: ['#04030a', '#0a0508', 'rgba(255,140,40,.20)'], size: 0.45, lift: 275, transition: 'cut',
       sun: { pos: [-0.8, 1.4, 1], color: '#ffe0b0', intensity: 1.8 }, rim: { pos: [1, 0.6, -1], color: '#4f7dff', intensity: 3 },
       exposure: 0.9, bloom: [0.18, 0.4, 0.96], dof: 0.8, vignette: 0.5, saturation: 1.1, streak: 0.4, aberration: 0.01, sharpen: 0.4 });
@@ -50,12 +50,26 @@ export const scenes = {
       const m = mounds[Math.floor(R() * mounds.length)], a = R() * 6.28, d = Math.abs(R() + R() - 1) * m[3] * 1.3, x = m[0] + Math.cos(a) * d, z = m[1] + Math.sin(a) * d;
       if (Math.abs(z) < 0.035 && Math.abs(x) < 0.16) continue; // jamais à travers la plaque
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - 0.5) * 2.4, R() * 6.28, (R() - 0.5) * 2.4));
-      drops.push({ born: -0.5 + Math.pow(drops.length / COUNT, 0.85) * 6.4, pos: [x, 0.34 + R() * 0.2, z], vel: [(R() - 0.5) * 0.12, -0.7 - R() * 0.3, (R() - 0.5) * 0.12], rot: q.toArray(), spin: [(R() - 0.5) * 14, (R() - 0.5) * 14, (R() - 0.5) * 14] });
+      drops.push({ born: -0.5 + Math.pow(drops.length / COUNT, 0.85) * 6.4, pos: [x, 0.34 + R() * 0.2, z], vel: [(R() - 0.5) * 0.12, -0.45 - R() * 0.2, (R() - 0.5) * 0.12], rot: q.toArray(), spin: [(R() - 0.5) * 8, (R() - 0.5) * 8, (R() - 0.5) * 8] });
     }
     // les 0,5 premières secondes sont déjà tombées au début du plan
     const lead = 0.5, fall = await rain({ count: COUNT, radius: 0.011, halfHeight: 0.0013, dur: 7 + lead, boxes: [{ pos: [0, 0.2, 0], half: [0.128, 0.093, 0.007] }], spawn: (i) => ({ ...drops[i], born: drops[i].born + lead }) });
-    const gold = new THREE.MeshPhysicalMaterial({ color: '#dd9a2c', metalness: 1, roughness: 0.34, envMapIntensity: 0.85, emissive: '#3a1e00', emissiveIntensity: 0.16 });
-    const coins = swarm(new THREE.CylinderGeometry(0.011, 0.011, 0.0026, 36), gold, COUNT, (i, t, o) => fall(i, t + lead, o));
+    // pièces frappées : listel, grènetis et « $ » en relief sur les faces, tranche cannelée
+    const relief = (color) => canvasTexture(256, 256, (g) => {
+      const tone = (v) => (color ? { 0: '#8c6420', 1: '#d8a845', 2: '#ffe29a' }[v] : ['#303030', '#808080', '#f0f0f0'][v]);
+      g.fillStyle = tone(1); g.fillRect(0, 0, 256, 256);
+      g.lineWidth = 18; g.strokeStyle = tone(2); g.beginPath(); g.arc(128, 128, 117, 0, 7); g.stroke();
+      g.lineWidth = 9; g.strokeStyle = tone(0); g.beginPath(); g.arc(128, 128, 102, 0, 7); g.stroke();
+      g.fillStyle = tone(2); for (let i = 0; i < 40; i++) { const a = (i / 40) * 6.2832; g.beginPath(); g.arc(128 + Math.cos(a) * 87, 128 + Math.sin(a) * 87, 4.5, 0, 7); g.fill(); }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 132px M'; g.lineJoin = 'round';
+      g.lineWidth = 12; g.strokeStyle = tone(0); g.strokeText('$', 128, 134); g.fillStyle = tone(2); g.fillText('$', 128, 134);
+    });
+    const ridges = canvasTexture(1024, 8, (g) => { for (let i = 0; i < 128; i++) { g.fillStyle = i % 2 ? '#404040' : '#d0d0d0'; g.fillRect(i * 8, 0, 8, 8); } });
+    const metal = { metalness: 1, envMapIntensity: 0.85, emissive: '#3a1e00', emissiveIntensity: 0.14 };
+    const bump = relief(false); bump.colorSpace = THREE.NoColorSpace; ridges.colorSpace = THREE.NoColorSpace;
+    const struck = new THREE.MeshStandardMaterial({ ...metal, map: relief(true), bumpMap: bump, bumpScale: 2.2, roughness: 0.3 });
+    const edge = new THREE.MeshStandardMaterial({ ...metal, color: '#dd9a2c', bumpMap: ridges, bumpScale: 1.5, roughness: 0.34 });
+    const coins = swarm(new THREE.CylinderGeometry(0.011, 0.011, 0.0026, 36), [edge, struck, struck], COUNT, (i, t, o) => fall(i, t + lead, o));
     coins.castShadow = coins.receiveShadow = true;
     const R2 = rng(5), bits = Array.from({ length: 500 }, () => [R2() * 6.28, R2(), R2(), R2()]);
     const burst = sparks(500, (i, t) => { const [a, b, c, d] = bits[i], u = clamp((t - slam) / 1.1), v = outQuart(u); return [0.078 + Math.cos(a) * v * (0.08 + b * 0.3), 0.1 + Math.sin(a) * v * (0.08 + c * 0.25) - u * u * 0.12, 0.05 + (d - 0.5) * v * 0.2, u > 0 && u < 1 ? 0.006 * (1 - u) : 0]; }, { color: '#ffcf6a', power: 3 });

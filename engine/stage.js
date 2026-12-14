@@ -87,7 +87,7 @@ const right = new THREE.Vector3(), up = new THREE.Vector3(), side = new THREE.Ve
 function renderBeauty(sc, frame, t, dur) {
   const o = sc.post.beauty, n = o.samples ?? 24, lensStep = coprime(n, 7), sunStep = coprime(n, 11), skyStep = coprime(n, 5);
   post.accumulate(sc, frame, n, (k) => {
-    const tk = Math.max(0, t + (((k + 0.5) / n - 0.5) * 0.5) / timeline.fps);
+    const tk = Math.max(0, t + (((k + 0.5) / n - 0.5) * (o.shutter ?? 0.5)) / timeline.fps);
     sc.update(tk, tk / dur, dur);
     const cam = sc.camera, focus = sc.post.focus;
     // objectif : disque d'ouverture, le plan de mise au point reste immobile
