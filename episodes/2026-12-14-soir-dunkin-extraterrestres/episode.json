@@ -1,0 +1,95 @@
+{
+ "slug": "2026-12-14-soir-dunkin-extraterrestres",
+ "template": "echelle",
+ "look": "violet/trait/points/cercles",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     "Dunkin' envoie ses *recettes de donuts*",
+     "aux *extraterrestres*."
+    ],
+    [
+     "Le but : qu'ils ouvrent",
+     "leur propre *boutique Dunkin'*."
+    ]
+   ]
+  },
+  {
+   "id": "antenne",
+   "say": [
+    [
+     "Au *Chili*, près d'un *observatoire*,",
+     "la marque a monté une antenne",
+     [
+      "de plus de *8 mètres*,",
+      "de plus de huit mètres,"
+     ],
+     "en forme de *gobelet de café*."
+    ]
+   ]
+  },
+  {
+   "id": "message",
+   "say": [
+    [
+     [
+      "Depuis le *30 novembre*,",
+      "Depuis le trente novembre,"
+     ],
+     "elle émet son *menu*, ses *recettes*",
+     "et sa *charte* de marque,",
+     "le tout en *code binaire*."
+    ]
+   ]
+  },
+  {
+   "id": "trajet",
+   "say": [
+    [
+     [
+      "Le signal atteint la *Lune* en *1,3 seconde*,",
+      "Le signal atteint la Lune en une seconde trois,"
+     ],
+     "*Pluton* en environ cinq heures,",
+     "*Alpha du Centaure* en plus de quatre ans."
+    ]
+   ]
+  },
+  {
+   "id": "seti",
+   "say": [
+    [
+     "Mais pour le patron du *SETI Institute*,",
+     "le signal est *trop faible* :",
+     "*indétectable* dès Pluton."
+    ],
+    [
+     "Et il juge *risqué*",
+     "de signaler notre présence."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif* :",
+     "si un alien répond,",
+     "tu le sauras ici."
+    ]
+   ]
+  }
+ ],
+ "title": "Dunkin' envoie ses recettes de donuts aux extraterrestres",
+ "caption": "Au Chili, Dunkin' émet depuis le 30 novembre son menu, ses recettes et sa charte de marque vers l'espace, avec une antenne en forme de gobelet. Pour le patron du SETI Institute, le signal est bien trop faible pour être capté. #espace #extraterrestres #science #insolite",
+ "sources": [
+  "https://www.diarioeldia.cl/noticias/2026/12/01/158538-con-mensajes-encriptados-y-una-antena-de-8-metros-asi-intentara-chile-abrir-la-primera-tienda-de-dunkin-fuera-del-planeta",
+  "https://www.reasonwhy.es/actualidad/dunkin-chile-kosmos-antena-espacio-abrir-tienda-otro-planeta",
+  "https://www.merca20.com/dunkin-antena-chile-franquicia-extraterrestre-kosmos/",
+  "https://futurism.com/space/dunkin-donuts-message-aliens"
+ ]
+}
