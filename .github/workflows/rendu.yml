@@ -79,7 +79,7 @@ jobs:
           done
           # GitHub refuse les fichiers de plus de 100 Mo : débit plafonné (≈ 50 Mo pour 45 s)
           ffmpeg -y -loglevel error -f concat -safe 0 -i tout.txt -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -pix_fmt yuv420p /tmp/images.mp4
-          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 /tmp/images.mp4)" = "$(jq '[.scenes[].frames] | add' "../episodes/$EPISODE/timeline.json")"
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of default=nw=1:nk=1 /tmp/images.mp4)" = "$(jq '[.scenes[].frames] | add' "../episodes/$EPISODE/timeline.json")"
       - name: Publier sur la branche resultat
         run: |
           git config user.name "rendu" && git config user.email "actions@users.noreply.github.com"
