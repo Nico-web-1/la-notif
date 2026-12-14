@@ -1,0 +1,23 @@
+{
+ "fps": 30,
+ "slug": "essai-circuit",
+ "scenes": [
+  {
+   "id": "cta",
+   "frames": 30,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.05,
+     "t1": 0.5,
+     "text": "Essai"
+    },
+    {
+     "t0": 0.55,
+     "t1": 0.95,
+     "text": "technique"
+    }
+   ]
+  }
+ ]
+}
