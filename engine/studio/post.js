@@ -6,6 +6,8 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { TexturePass } from 'three/addons/postprocessing/TexturePass.js';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { W, H } from '/engine/kit.js';
 
 const GRADE = {
@@ -38,7 +40,40 @@ export function createPost(renderer) {
     [render, bokeh, bloom, new OutputPass(), grade].forEach((p) => composer.addPass(p));
     return { composer, render, bokeh, bloom, grade };
   }
+  // Rendu « poussé » : les sous-images sont additionnées en haute dynamique, puis passées une seule fois dans le halo et l'étalonnage.
+  let beauty;
+  function buildBeauty() {
+    const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+    const sum = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false });
+    const add = new THREE.ShaderMaterial({ uniforms: { map: { value: rt.texture }, weight: { value: 1 } }, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, transparent: true, premultipliedAlpha: true,
+      vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: 'uniform sampler2D map; uniform float weight; varying vec2 v; void main(){ gl_FragColor = vec4(min(texture2D(map, v).rgb, 40.) * weight, weight); }' });
+    const chain = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.3, 0.45, 0.88), gradePass = new ShaderPass(GRADE);
+    [new TexturePass(sum.texture), bloomPass, new OutputPass(), gradePass].forEach((p) => chain.addPass(p));
+    return { rt, sum, add, quad: new FullScreenQuad(add), chain, bloom: bloomPass, grade: gradePass };
+  }
+  function finish(o, frame, bloomPass, gradePass) {
+    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = o.exposure;
+    [bloomPass.strength, bloomPass.radius, bloomPass.threshold] = o.bloom;
+    for (const k of ['vignette', 'grain', 'saturation', 'streak', 'aberration', 'sharpen']) gradePass.uniforms[k].value = o[k];
+    gradePass.uniforms.seed.value = frame % 97;
+  }
   return {
+    /** n sous-images ; prepare(k) place la scène, la caméra et les lumières pour la sous-image k */
+    accumulate(sc, frame, n, prepare) {
+      const b = beauty ??= buildBeauty();
+      renderer.setRenderTarget(b.sum); renderer.setClearColor(0x000000, 0); renderer.clear();
+      for (let k = 0; k < n; k++) {
+        prepare(k);
+        renderer.setRenderTarget(b.rt); renderer.clear(); renderer.render(sc.scene, sc.camera);
+        b.add.uniforms.weight.value = 1 / n;
+        const auto = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(b.sum); b.quad.render(renderer); renderer.autoClear = auto;
+      }
+      renderer.setRenderTarget(null);
+      finish(sc.post, frame, b.bloom, b.grade);
+      b.chain.render();
+    },
     render(sc, frame, n = 1) {
       const o = sc.post;
       // avec le flou de mouvement, l'anticrénelage vient des sous-images décalées : pas besoin du multi-échantillonnage

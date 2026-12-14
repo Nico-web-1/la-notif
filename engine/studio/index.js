@@ -93,7 +93,14 @@ export function mirrorFloor({ size = 4, tint = '#05070d', reflect = 0.3, y = 0, 
   const g = new THREE.Group();
   const mirror = new Reflector(new THREE.PlaneGeometry(size, size), { textureWidth: res, textureHeight: Math.round(res * 16 / 9), color: 0x9a9a9a }); mirror.rotation.x = -Math.PI / 2; mirror.position.y = y - 0.0002;
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ color: tint, roughness: 0.6, transparent: true, opacity: 1 - reflect, envMapIntensity: 0.2 }));
-  veil.rotation.x = -Math.PI / 2; veil.position.y = y; veil.receiveShadow = true; g.add(mirror, veil); return g;
+  veil.rotation.x = -Math.PI / 2; veil.position.y = y; veil.receiveShadow = true; g.add(mirror, veil);
+  // le rendu poussé incline le miroir d'un angle infime à chaque sous-image (reflets diffus)
+  const tilt = g.userData.tilt = new THREE.Matrix4(), flat = new THREE.Matrix4(), back_ = new THREE.Matrix4(), reflect_ = mirror.onBeforeRender;
+  mirror.onBeforeRender = function (...a) {
+    flat.copy(this.matrixWorld); this.matrixWorld.multiply(tilt); reflect_.apply(this, a);
+    this.material.uniforms.textureMatrix.value.multiply(back_.copy(tilt).invert()); this.matrixWorld.copy(flat);
+  };
+  return g;
 }
 export function floor(material, { size = 4, y = 0 } = {}) { const m = mesh(new THREE.PlaneGeometry(size, size), material, [0, y, 0]); m.rotation.x = -Math.PI / 2; m.castShadow = false; return m; }
 /** Poussières en suspension : donnent de la profondeur à l'image. */
@@ -116,7 +123,7 @@ export function dust({ n = 140, box = [1.5, 1.2, 1.5], at = [0, 0.4, 0], size = 
 export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation = 0, bg = ['#0b1020', '#04060c'], bgBlur = 0.35, bgIntensity = 0.6, exposure = 1,
   size = 0.6, fov = 32, lift = 220, sun = { pos: [1, 1.8, 1], color: '#fff1de', intensity: 2.2 }, rim = { pos: [-1.2, 0.8, -1], color: '#5f8dff', intensity: 2 },
   bloom = [0.28, 0.45, 0.88], dof = 1, vignette = 0.35, grain = 0.025, saturation = 1.06, transition = 'fondu', fog, accent,
-  light, blur = 1, streak = 0, aberration = 0, sharpen = 0 } = {}) {
+  light, blur = 1, streak = 0, aberration = 0, sharpen = 0, beauty, sky } = {}) {
   const scene = new THREE.Scene();
   const map = light ?? await hdri(h); // light : environnement fabriqué (voir softbox() de fx.js)
   scene.environment = map; scene.environmentIntensity = env; scene.environmentRotation.y = envRotation;
@@ -125,18 +132,26 @@ export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation
   if (fog) scene.fog = new THREE.Fog(fog[0], fog[1], fog[2]);
   const camera = new THREE.PerspectiveCamera(fov, W / H, 0.01, 200);
   camera.setViewOffset(W, H, 0, lift, W, H);
+  let key, fill;
   if (sun) {
     const l = new THREE.DirectionalLight(sun.color, sun.intensity); l.position.set(...sun.pos).multiplyScalar(size * 2); l.castShadow = true;
-    l.shadow.mapSize.set(1024, 1024); l.shadow.radius = 5; l.shadow.bias = -0.0002; l.shadow.normalBias = size * 0.004;
+    l.shadow.mapSize.set(beauty ? 2048 : 1024, beauty ? 2048 : 1024); l.shadow.radius = beauty ? 2 : 5; key = l; l.shadow.bias = -0.0002; l.shadow.normalBias = size * 0.004;
     Object.assign(l.shadow.camera, { left: -size * 1.5, right: size * 1.5, top: size * 1.5, bottom: -size * 1.5, near: 0.01, far: size * 12 }); scene.add(l);
+  }
+  // ciel (rendu poussé seulement) : lumière d'ambiance qui projette des ombres, sa direction change à chaque sous-image
+  if (beauty && sky) {
+    const l = new THREE.DirectionalLight(sky.color, sky.intensity); l.position.set(0, size * 4, 0); l.castShadow = true;
+    l.shadow.mapSize.set(1024, 1024); l.shadow.radius = 2; l.shadow.bias = -0.0003; l.shadow.normalBias = size * 0.004;
+    Object.assign(l.shadow.camera, { left: -size * 1.5, right: size * 1.5, top: size * 1.5, bottom: -size * 1.5, near: 0.01, far: size * 12 }); scene.add(l); fill = l;
   }
   if (rim) { const l = new THREE.DirectionalLight(rim.color, rim.intensity); l.position.set(...rim.pos).multiplyScalar(size * 2); scene.add(l); }
 
   const updates = [], look = new THREE.Vector3();
   let keys = [{ k: 0, pos: [0, size * 0.6, size * 2.2], look: [0, size * 0.25, 0] }], shake = 0.0025;
   const s = {
-    scene, camera, post: { exposure, bloom, dof, vignette, grain, saturation, focus: size, blur, streak, aberration, sharpen, lift }, transition, accent, veil: true,
-    add: (...o) => (scene.add(...o), s),
+    scene, camera, post: { exposure, bloom, dof, vignette, grain, saturation, focus: size, blur, streak, aberration, sharpen, lift, beauty }, transition, accent, veil: true,
+    sun: key, sunHome: key?.position.clone(), sky: fill, skyDistance: size * 4, mirror: null,
+    add: (...o) => { scene.add(...o); s.mirror ??= o.find((x) => x.userData.tilt) ?? null; return s; },
     /** caméra : [{k: 0..1 (moment dans le plan), pos, look, fov?, roll?, ease?}], tremblé = respiration d'une caméra portée */
     cam(list, { tremble = 0.0025 } = {}) { keys = list; shake = tremble; return s; },
     on: (f) => (updates.push(f), s),
