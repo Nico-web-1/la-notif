@@ -1,0 +1,87 @@
+# Studio 3D : mode d'emploi
+
+## Règle du propriétaire : aucun texte incrusté
+À l'écran, il n'y a QUE **les sous-titres** (posés par le moteur) et **ce qui est inscrit sur les objets eux-mêmes**.
+Jamais de titre, surtitre, pastille de source, bulle, légende, compteur ni lettres en volume qui flottent. Un chiffre ou un mot important
+se met sur un objet du décor, posé, suspendu ou fixé : écran d'un appareil, étiquette de prix, plaque de socle, afficheur, panneau d'allée,
+page de calendrier, document, emballage. `sign(w, h, draw, { wires, lit, color })` fabrique ces objets (`userData.tick(t)` redessine la face).
+Si une information n'a aucun objet crédible pour la porter, elle reste dans la voix et les sous-titres. Les sources vont dans la légende du post.
+
+Exemple complet (pour comprendre l'API, **jamais à recopier**) : `episodes/demo-studio-telephone/scenes.js`.
+
+## Une scène
+```js
+import { THREE, shot, model, surface, mat, mesh, slab, sign, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng } from '/engine/studio/index.js';
+import { phone, explodedPhone, serverRack, chip as puce, miniPhones } from '/engine/studio/devices.js';
+
+export const scenes = {
+  hook: async (at, subs, dur) => {            // at = début de chaque sous-titre du plan (s), dur = durée du plan
+    const s = await shot({ hdri: 'studio_small_08', env: 0.5, bg: ['#04050a', '#0d1022', 'rgba(255,110,40,.2)'], size: 0.3, transition: 'cut' });
+    s.add(objet, mirrorFloor());
+    s.cam([{ k: 0, pos: [..], look: [..] }, { k: 1, pos: [..], look: [..] }]);   // k = 0..1 dans le plan
+    s.on((t) => { /* tout ce qui bouge */ });
+    return s;
+  },
+};
+```
+Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (utilise `rng(graine)`), jamais d'état qui s'accumule.
+
+## Décors et objets
+- **Bibliothèque photoréaliste gratuite** (Poly Haven, CC0) : ~500 modèles, ~1000 éclairages/lieux HDR, ~870 matières.
+  `node engine/studio/assets.mjs chercher server desk` · `--type=hdris` (lieux : `night`, `studio`, `indoor`, `urban`) · `--type=textures`.
+  Puis `await model('potted_plant_01', { at, ry, height })`, `await surface('wood_table_001', { repeat: 2 })`, `shot({ hdri: 'shanghai_bund', bg: 'hdri' })`.
+- **Ce que la bibliothèque n'a pas, modélise-le** (appareils modernes, puces, satellites, organes, animaux, véhicules, machines…) :
+  `ExtrudeGeometry`, `LatheGeometry`, `TubeGeometry`, `slab()`, instances, `MeshPhysicalMaterial` (métal, verre, vernis). Vise la silhouette juste
+  et les détails (chanfreins, joints, vis, gravures) ; des sphères et des cylindres empilés font jouet. Mets-le dans `episodes/<slug>/objets.js` ;
+  s'il resservira, dans `engine/studio/` (ajout seulement).
+- Pour la Terre : textures de `three-globe` (`texture()` de `engine/kit.js`).
+- Si Poly Haven est injoignable : éclairage et décors dessinés en code ; le signaler dans le compte rendu.
+
+## Cadrer (image 1080×1920)
+- Unités en mètres. Objectif par défaut `fov: 32` : à la distance `d`, on voit environ `0,57 d` en hauteur et `0,32 d` en largeur ;
+  `3350 / d` pixels par mètre.
+- Le point visé (`look`) apparaît à `y = 960 − lift` (740 par défaut). Sujet entre 300 et 1000, sous-titres à 1110 (bande 1040-1180) :
+  une inscription à lire se place au-dessus de y 1000 (`lift` remonte ou descend tout le plan).
+- Le sujet doit occuper au moins la moitié de la largeur sûre : gros plans, pas de petit objet perdu au milieu.
+- Fonds clairs + objets brillants = image délavée : préfère des fonds sombres ou colorés ; `dof`, `bloom`, `env` se baissent si l'image est laiteuse.
+- `size` = rayon utile de la scène (ombres) : 0,3 pour un objet posé, 2 à 5 pour une pièce.
+
+## Mouvement et montage
+- La caméra bouge dans chaque plan (avance, orbite, grue, travelling) ET quelque chose bouge dans la scène.
+- `transition` : `whip`, `zoom`, `flash`, `fondu`, `cut` : varie-les.
+- Cale les apparitions sur `at[...]` (la voix).
+
+## Pièges vus au premier essai
+- Une face `DoubleSide` avec du texte se lit en miroir quand elle se retourne : texte en face avant seulement, dos uni.
+- Une inscription trop large est coupée : toujours passer une largeur maximale à `fillText(texte, x, y, w * 0.9)`.
+- Un panneau posé au niveau du sujet tombe sous les sous-titres : le suspendre au-dessus (`wires`).
+- Un panneau au fond de la scène sort souvent du champ quand la caméra est de biais : le rapprocher et vérifier les trois images.
+- Une face claire sous un soleil fort devient illisible : fond foncé et texte clair, ou `roughness` élevée.
+- Un plan de plus de 4 s doit évoluer (nouvel élément, grande orbite) : sinon il paraît figé.
+
+## Rendu poussé (obligatoire pour La Notif)
+Chaque image est la moyenne de 24 à 32 sous-images : vrai flou d'objectif et de mouvement, ombres douces, ombres de contact, reflets diffus.
+```js
+const s = await shot({
+  beauty: { samples: 24, apertureRel: 0.006, sunSize: 0.2, gloss: 0.012, shutter: 0.3 },
+  sky: { color: '#c9d4ff', intensity: 0.6 },          // lumière d'ambiance qui projette les ombres de contact
+  light: softbox(PRESETS.cyan, '#02030a'), env: 0.45, // voir fx.js
+  ...
+});
+```
+- `apertureRel` = ouverture proportionnelle à la distance de mise au point (le point visé par la caméra). 0,003 à 0,004 pour un décor profond ou une
+  inscription loin derrière le sujet ; 0,006 à 0,009 pour un gros plan sur un objet. Un texte à lire doit rester net : vérifie-le sur `still-*.jpg`.
+- `samples: 32` quand des objets détaillés passent vite (sinon ils se répètent en échos) ; préfère aussi des mouvements un peu plus lents.
+- Les options `blur` et `dof` sont sans effet ici.
+
+Outils (`engine/studio/`) :
+- `fx.js` : `softbox(PRESETS…)` (éclairage et reflets), `beams()` (faisceaux), `swarm(geo, matière, n, place)` (milliers d'objets), `sparks(n, move)` (étincelles).
+- `coins.js` : `struckCoin(rayon, épaisseur)` → pièces frappées en relief. Le même principe (relief et gravures dessinés sur un canvas, en `bumpMap`)
+  vaut pour toute matière : c'est ce détail qui fait la différence, plus que le nombre d'échantillons.
+- `physics.js` : `await rain({...})` simulation d'objets qui tombent et s'empilent (exemple : `episodes/essai-plaque/scenes.js`).
+- Tout nouvel outil utile s'ajoute ici.
+
+## Vérifier
+`node engine/render.mjs <slug> --stills` écrit `out/<slug>/storyboard.jpg` (début, milieu, fin de chaque plan) ; `--only=prix,cta` pour quelques plans.
+La durée affichée est celle d'une image : en rendu poussé compte 10 à 30 s ici ; au-delà de 60 s, allège (moins d'objets qui projettent des ombres,
+un seul miroir, instances). Les images finales sont calculées sur des machines distantes (`engine/distant.sh`, voir ROUTINE.md).

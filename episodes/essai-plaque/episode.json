@@ -1,0 +1,48 @@
+{
+ "slug": "essai-plaque",
+ "title": "Essai de rendu poussé (plaque 682 $)",
+ "caption": "Essai visuel sans voix, non publié. #smartphone #tech #ia",
+ "sources": [
+  "https://mediasat.info/en/2026/12/04/idc-average-smartphone-price-to-hit-682-in-2027/",
+  "https://www.androidauthority.com/idc-report-smartphone-pc-shipments-2027-ram-crisis-3742430/"
+ ],
+ "muet": {
+  "scenes": [
+   {
+    "id": "prix",
+    "dur": 7.0,
+    "subs": [
+     [
+      0.15,
+      1.6,
+      "Le cabinet *IDC* prévoit,"
+     ],
+     [
+      1.7,
+      2.6,
+      "en *2027*,"
+     ],
+     [
+      2.7,
+      4.7,
+      "un prix moyen de *682 dollars* :"
+     ],
+     [
+      4.8,
+      6.9,
+      "environ *16 %* de plus."
+     ]
+    ]
+   }
+  ],
+  "impacts": [
+   4.8
+  ],
+  "montees": [
+   [
+    0.9,
+    2.6
+   ]
+  ]
+ }
+}

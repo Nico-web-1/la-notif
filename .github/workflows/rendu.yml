@@ -1,0 +1,89 @@
+# Rendu réparti : chaque machine calcule une tranche des images, une dernière les assemble (sans le son).
+# Se déclenche quand .github/rendu.json change (voir engine/distant.sh). Résultat : branche resultat-<creneau>.
+name: rendu
+on:
+  push:
+    branches: [main, studio3d]
+    paths: ['.github/rendu.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      episode: ${{ steps.lire.outputs.episode }}
+      machines: ${{ steps.lire.outputs.machines }}
+      creneau: ${{ steps.lire.outputs.creneau }}
+      tranches: ${{ steps.lire.outputs.tranches }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: lire
+        run: |
+          jq -e '(.episode | test("^[A-Za-z0-9._-]+$")) and (.creneau | test("^[a-z]+$")) and (.machines | type == "number")' .github/rendu.json
+          echo "episode=$(jq -r .episode .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "machines=$(jq -r .machines .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "creneau=$(jq -r .creneau .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "tranches=$(jq -c '[range(.machines)]' .github/rendu.json)" >> "$GITHUB_OUTPUT"
+  calcul:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: true
+      matrix:
+        tranche: ${{ fromJSON(needs.plan.outputs.tranches) }}
+    env:
+      EPISODE: ${{ needs.plan.outputs.episode }}
+      MACHINES: ${{ needs.plan.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Calculer la tranche
+        run: |
+          mkdir -p "out/$EPISODE" && cp "episodes/$EPISODE/timeline.json" "out/$EPISODE/timeline.json"
+          node engine/render.mjs "$EPISODE" --tranche=${{ matrix.tranche }}/$MACHINES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tranche-${{ matrix.tranche }}
+          path: out/${{ env.EPISODE }}/scene-*.from-*.mp4
+          retention-days: 1
+  assemblage:
+    needs: [plan, calcul]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      EPISODE: ${{ needs.plan.outputs.episode }}
+      CRENEAU: ${{ needs.plan.outputs.creneau }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tranche-*
+          path: tranches
+          merge-multiple: true
+      - name: Assembler
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          cd tranches
+          : > tout.txt
+          for i in $(seq 0 $(( $(jq '.scenes | length' "../episodes/$EPISODE/timeline.json") - 1 ))); do
+            ls scene-$i.from-*.mp4 | sort | sed "s/^/file '/; s/$/'/" >> tout.txt
+          done
+          # GitHub refuse les fichiers de plus de 100 Mo : débit plafonné (≈ 50 Mo pour 45 s)
+          ffmpeg -y -loglevel error -f concat -safe 0 -i tout.txt -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -pix_fmt yuv420p /tmp/images.mp4
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 /tmp/images.mp4)" = "$(jq '[.scenes[].frames] | add' "../episodes/$EPISODE/timeline.json")"
+      - name: Publier sur la branche resultat
+        run: |
+          git config user.name "rendu" && git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan resultat && git rm -rfq --cached .
+          mkdir -p resultat && cp /tmp/images.mp4 resultat/images.mp4
+          git add -f resultat && git commit -qm "Rendu $EPISODE $GITHUB_SHA"
+          git push -qf origin "resultat:resultat-$CRENEAU"

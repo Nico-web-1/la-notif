@@ -6,7 +6,8 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 ## 0. Préparer
 1. Le dépôt `la-notif` est normalement déjà cloné ; sinon le cloner avec droit de pousser.
    Se mettre sur `main` à jour (`git checkout main && git pull`), puis `sh setup.sh`.
-2. Lire `historique.md` et `episodes/geminides/` (modèle de référence). Date et heure de Paris : `TZ=Europe/Paris date`.
+   **Une vidéo demande plusieurs heures** : publication à 12h30 ou 18h30, départ environ six heures avant. Regarde l'heure à chaque étape.
+2. Lire `historique.md` ; `episodes/geminides/episode.json` sert de modèle pour la structure du fichier. Date et heure de Paris : `TZ=Europe/Paris date`.
 3. Buffer `get_account` puis `list_posts` : s'il existe déjà un post programmé ou publié dont l'heure tombe
    aujourd'hui entre 11h et 15h (créneau midi) ou entre 17h et 21h (créneau soir), heure de Paris, arrête-toi.
 
@@ -28,9 +29,9 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Pas confirmé = on coupe la phrase ou on change de sujet (sauf rumeur présentée comme telle). Le titre ne promet rien que la vidéo ne tienne.
 
 ## 3. Écrire `episodes/<slug>/episode.json` (slug = AAAA-MM-JJ-midi|soir-sujet)
-- Même structure que le modèle : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
+- Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
-- 30 à 40 s, 600 à 700 caractères prononcés au total, 6 à 8 plans, tutoiement.
+- 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre (5 à 10 en général).
 - La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
 - Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
@@ -39,53 +40,67 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Deux ou trois par vidéo, dont une au début de l'accroche, adaptées au sujet (ton sobre si le sujet est grave).
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
 
-## 3 bis. Choisir le template (jamais deux vidéos qui se ressemblent)
-- Lis `engine/templates/TEMPLATES.md`. Prends le template dont le plan signature sert le mieux le sujet (chiffre, duel, échelle, globe, éclatée, courbe) et un thème parmi ceux conseillés.
-- INTERDIT : reprendre le template de l'une des 4 dernières lignes de `historique.md` ou de l'autre vidéo du jour (regarde ce que la tâche d'à côté a mis dans `historique.md` et `episodes/`). Le thème, le motif et le style d'intro sont évités automatiquement par le tirage (ci-dessous).
-- Aucun template ne colle vraiment : template « libre » (ciel de nuit et briques de `engine/kit.js`, comme avant), mais jamais deux « libre » de suite.
-- Tirage du look (OBLIGATOIRE) : `node engine/templates/tirage.mjs <slug> <template>`. Il tire, à partir du slug et en évitant les dernières lignes de `historique.md`, le thème, la teinte, le motif de fond, le style du titre d'intro (cercle, bande, mots, machine, rideau, zoom, trait), le style des mots-clés, le mouvement de caméra, le style des listes et la variante du template. Colle la première ligne de sortie dans `scenes.js` (`const LOOK = {...}`) et passe `look: LOOK` à CHAQUE plan (`accroche`, template, `liste`). Ne change pas le look à la main pour « faire joli » : s'il ne convient pas au sujet, change seulement de template.
-- Point de départ : copie `episodes/modele-<template>/scenes.js` dans `episodes/<slug>/`, remplace le LOOK par celui du tirage, puis les valeurs et les textes ; supprime les plans inutiles. Les modèles ne se publient jamais tels quels.
-- Une vidéo ne doit jamais être le modèle recopié : modifie aussi la composition (ordre des plans, nombre de points de la liste, texte du titre d'intro sur 2 ou 3 lignes, etc.) selon le sujet.
-- Ajoute `"template"` et `"look"` (la dernière ligne de sortie du tirage, ex. `violet/rideau/anneaux/vertical-boite`) dans `episode.json`. Les chiffres d'un plan signature se vérifient comme les autres (étape 2).
+## 3 bis. Direction artistique : tu réalises un court métrage (avant d'écrire une ligne de code)
+Tu es réalisateur, chef décorateur et chef opérateur à la fois, avec une **liberté d'action immense**. Demande du propriétaire : des vidéos
+magnifiques, qui provoquent un « waouw », aux scènes propres à chacune, presque comme un court métrage, aussi crédibles que celles de Numerama ou Frandroid.
+Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni palette, ni structure, ni type d'infographie, ni plan de fin.
+- **Invente.** Un fil visuel propre au sujet, qui traverse la vidéo : un voyage d'échelle, une maquette qui se construit, un plan-séquence à travers
+  des décors, un monde miniature, une coupe géante d'un objet, une ville, un océan, un laboratoire, un théâtre d'objets… Ces exemples ne sont pas une liste
+  dans laquelle piocher : trouve mieux.
+- **Construis.** Modélise les objets et les décors qu'il faut (formes juste, chanfreins, matières, détails), même si cela demande beaucoup de code.
+  Tu peux écrire de nouveaux outils : shaders, particules, fluides simulés, physique (Rapier), matières procédurales, éclairages.
+- **Ne te répète pas.** Lis les `storyboard.md` des 6 dernières vidéos pour faire AUTRE CHOSE. N'ouvre leurs `scenes.js` que pour comprendre une technique,
+  jamais pour recopier un plan, un décor ou une mise en scène. Les épisodes `test-45s*` et `essai-*` sont des essais : mêmes règles.
+- Écris `episodes/<slug>/storyboard.md` : l'idée de la vidéo en une phrase (univers, palette, lumière), puis pour chaque plan le décor, les objets 3D,
+  le mouvement de caméra, ce qui bouge, les inscriptions portées par les objets, la transition. Note ce qui fera le « waouw » de chaque plan ;
+  un plan qui n'en a pas est à repenser.
+- **AUCUN TEXTE INCRUSTÉ (règle du propriétaire, sans exception)** : à l'écran, seulement les sous-titres et ce qui est inscrit sur les objets eux-mêmes
+  (écran, étiquette, plaque, afficheur, panneau fixé ou suspendu, calendrier, document). Ni titre, ni surtitre, ni pastille de source, ni bulle,
+  ni légende, ni compteur, ni lettres qui flottent, y compris sur le premier plan. Les sources vont dans la légende du post.
+- Règles de qualité, pour chaque plan :
+  1. Un lieu ou un plateau en 3D (sol, lumière, profondeur) avec des objets modelés. Jamais de texte seul sur un fond uni.
+  2. Test « sans les sous-titres ni les inscriptions » : l'image raconte encore quelque chose du sujet.
+  3. La caméra bouge et un élément bouge. Mouvement fort dès la première image.
+  4. Peu d'inscriptions : un ou deux objets qui en portent, grands et lisibles. Pas de listes ni de cartes empilées.
+  5. Une infographie se construit avec des objets (piles, échelle, carte, coupe, éclaté, comparaison de tailles…), inventée pour le sujet.
 
 ## 4. Les visuels : `episodes/<slug>/scenes.js`
-- Tout en Three.js, avec le template choisi (étape 3 bis) ; plans propres au sujet avec les briques de `engine/kit.js` si besoin. `cta: outro`.
-- `export const scenes = { id: (at) => ({ scene, camera, update(t,p,dur), overlay(g,t,dur) }) }` ;
-  `at` = instants des sous-titres du plan : cale les apparitions dessus. Rien d'aléatoire (utilise `rng(graine)`).
-- Un mouvement fort dès la première image.
-- ZONES SÛRES TIKTOK (tous les comptes, obligatoire) : l'interface de l'appli masque le haut (recherche, onglets), le bas (nom du compte,
-  légende, musique) et le côté droit (boutons). Tout texte et tout élément important (visage, chiffre, légende de barre) reste dans le cadre
-  `SAFE` de `engine/kit.js` : x de 120 à 900, y de 250 à 1260 (marges : haut 250, bas 660, gauche 120, droite 180 ; image 1080x1920).
-  Les sous-titres sont posés par le moteur dans ce cadre (centrés à y=1110, largeur 780) : garde donc ton texte et tes éléments
-  importants entre y=250 et y=980 environ, sans rien d'utile sur la bande des sous-titres (y 960-1260). Seuls les décors, fonds, lueurs
-  et débordements voulus peuvent sortir du cadre. Sur la planche `check.jpg`, les zones masquées sont teintées en rouge : rien d'important dedans.
-  (Le modèle `geminides` a une liste qui descend sous y=960 : remonte-la, elle chevaucherait les sous-titres.)
-- Logos : autorisés quand la vidéo compare ou cite des marques (voulu par Nicolas). Jamais dessinés à la main : icônes officielles du paquet npm `simple-icons` (CC0) tracées sur pastille blanche, voir `episodes/2026-12-09-soir-quitter-icloud-google/` (logos.js + `pastille`). Ni personnage connu ni visage réel. Textures : celles de three-globe.
+- Lis `engine/studio/GUIDE.md` en entier (dont « Rendu poussé »), puis écris les scènes à partir de ton storyboard
+  (`export const scenes = { id: async (at, subs, dur) => shot }`, un plan par entrée de `episode.json`). Tu peux ajouter des fichiers dans le dossier de l'épisode.
+- **Tous les plans sont en rendu poussé** (`beauty` et `sky` dans `shot()`).
+- Le dernier plan (`cta`) est une scène originale liée au sujet, qui montre « La Notif » : jamais le même écran de fin.
+- ZONES SÛRES TIKTOK (obligatoire) : toute inscription et tout élément important reste entre x 120 et 900, y 250 et 1260 (image 1080x1920).
+  Les sous-titres sont posés par le moteur, centrés à y=1110 : rien d'utile à lire entre y 960 et 1260.
+- Logos : autorisés quand la vidéo compare ou cite des marques. Jamais dessinés à la main : icônes officielles du paquet npm `simple-icons` (CC0),
+  voir `episodes/2026-12-09-soir-quitter-icloud-google/`. Pas de reproduction d'un produit précis présenté comme la vraie photo, ni personnage connu, ni visage réel.
 - Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
-
-## Effet « papier froissé » (au besoin)
-`engine/papier.js` : une boule de papier se déplie, saccadée, et reste froissée. À utiliser quand un plan s'y prête
-(une révélation, un chiffre, un objet), pas à chaque vidéo. C'est un plan complet :
-
-    import { froisse } from '/engine/papier.js';
-    // dans scenes : revelation: (at) => froisse(monCanvas, { width: 800, top: 300 })
-
-`monCanvas` est un `<canvas>` à fond transparent que tu dessines (avec un contour blanc, comme un autocollant).
-`engine/banque/` contient des photos détourées de personnalités, avec crédit et licence (`banque.json`).
-Elles ne servent PAS dans La Notif (la règle « pas de visage réel » reste). Pour un compte qui les autorise :
-uniquement les photos de la banque (ne jamais en télécharger), `credit` affiché à l'écran, `legende` recopiée
-dans la description, aucune mise en scène trompeuse ou dégradante.
+- Un paquet npm de plus : `npm install --save` (les machines de calcul installent seulement ce que `package.json` liste).
 
 ## 5. Fabriquer et contrôler
 La clé ElevenLabs donnée par la tâche se passe en variable `ELEVENLABS_API_KEY` à la commande.
 Elle ne va dans aucun fichier : le dépôt est public.
 
     python3 engine/voice.py episodes/<slug> out/<slug>
-    node engine/render.mjs <slug> --stills     # regarde les images, corrige
-    node engine/render.mjs <slug>
-    python3 engine/check.py <slug>             # puis REGARDE out/<slug>/check.jpg
-Sur la planche : texte coupé ou superposé, plan vide ou illisible, objet hors champ, visuel qui contredit la voix.
-Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refacturée.
+    node engine/render.mjs <slug> --stills     # puis REGARDE out/<slug>/storyboard.jpg et les images en grand (still-*.jpg)
+
+**Relecture exigeante, au moins trois passes** : regarde chaque image comme un directeur artistique d'un média qui
+refuserait la vidéo. Note de 1 à 5 : effet « waouw », réalisme (matières, lumière, modèles qui ne font pas jouet), composition (sujet grand, rien de coupé ni
+superposé), lisibilité sur un petit écran, variété entre les plans, accroche. Tout ce qui est sous 4 est à refaire (`--only=<plan>` pour revoir).
+Vérifie aussi que le visuel ne contredit ni la voix ni les chiffres. Le calcul distant coûte des heures : ne le lance qu'après une relecture complète.
+
+**Calcul des images sur GitHub Actions** (36 machines, 1 à 2 h 30), à lancer **au plus tard à 9h00 (midi) ou 15h00 (soir)** :
+
+    sh engine/distant.sh <slug> <midi|soir>              # envoie (commit + push sur main)
+    sh engine/distant.sh <slug> <midi|soir> --attendre   # au premier plan, timeout 600000 ; code 3 = relancer la même commande
+    python3 engine/check.py <slug>                       # puis REGARDE out/<slug>/check.jpg
+
+Pendant le calcul, ne termine pas ton tour : relance `--attendre` jusqu'à la vidéo.
+**Secours** : si le calcul distant échoue (code 1) et qu'une correction relancée ne peut plus finir à temps, ou s'il n'a rien rendu à 10h30 (midi)
+ou 16h30 (soir), calcule ici sans le mode poussé, en arrière-plan (`run_in_background`, timeout 7200000), environ 1 h 30 :
+
+    node engine/render.mjs <slug> --rapide
+
+Signale dans le compte rendu que le secours a servi.
 
 ## 6. Publier
 1. `sh engine/publish.sh <slug>` imprime l'URL publique de la vidéo.
@@ -97,10 +112,11 @@ Corrige et relance (`--only=<plan>`). La voix déjà générée n'est pas refact
 3. Buffer `get_post` : vérifie que les deux sont programmés, sans erreur.
 
 ## 7. Garder la trace
-Ajoute une ligne à `historique.md` (colonnes Template et Look : le nom du template et la dernière ligne du tirage, ex. `violet/rideau/anneaux/vertical-boite`), puis commit (episodes/ et historique.md), `git pull --rebase`, `git push origin main`.
+Ajoute une ligne à `historique.md` (colonne Template : « studio » ; colonne Look : l'idée visuelle en quelques mots), puis commit (episodes/, historique.md et les objets ajoutés à engine/studio/), `git pull --rebase`, `git push origin main`.
 Toujours sur `main`, jamais sur une autre branche : l'exécution suivante ne lit que `main`.
 
 ## En cas de problème
-Deux tentatives de correction au maximum. Si ça échoue encore (voix, quota, rendu, contrôle, publication) :
+Deux tentatives de correction au maximum (hors secours ci-dessus). Si ça échoue encore (voix, quota, rendu, contrôle, publication) :
 ne publie rien, ajoute « créneau sauté » et la raison dans `historique.md`, pousse, et termine en le disant.
-Ne remplace jamais la voix ElevenLabs par une autre. Ne touche pas à `engine/` sauf pour réparer une panne.
+Ne remplace jamais la voix ElevenLabs par une autre. Dans `engine/`, tu peux AJOUTER des objets, des effets et des outils réutilisables dans `engine/studio/` ; ne modifie l'existant que pour réparer une panne.
+Ne touche pas à `.github/workflows/` (le calcul distant), sauf pour réparer une panne.
