@@ -1,6 +1,6 @@
 """Voix + minutage des sous-titres.  usage: voice.py <episode_dir> <out_dir>"""
 import json, os, sys, pathlib, numpy as np, soundfile as sf
-from tts import synth, SR
+from tts import synth, SR, TAG
 from music import mix_episode
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,21 +16,17 @@ def pair(c):  # texte affiché, texte prononcé
     return (c[0], c[1]) if isinstance(c, list) else (c, c.replace("*", ""))
 
 voice, scenes, clock = [], [], 0
-lines = [" ".join(pair(c)[1] for c in sentence) for sc in ep["scenes"] for sentence in sc["say"]]
-nth = 0
+# un seul appel par plan : l'intonation s'enchaîne d'une phrase à l'autre
+texts = [TAG.sub("", " ".join(pair(c)[1] for sentence in sc["say"] for c in sentence)) for sc in ep["scenes"]]
 for i, sc in enumerate(ep["scenes"]):
     lead = 0.12
-    parts, subs, t = [np.zeros(int(lead * SR))], [], lead
-    for sentence in sc["say"]:
-        chunks = [pair(c) for c in sentence]
-        cfg["_prev"] = lines[nth - 1] if nth else None
-        cfg["_next"] = lines[nth + 1] if nth + 1 < len(lines) else None
-        nth += 1
-        audio, spans = synth([s for _, s in chunks], cfg)
-        d = len(audio) / SR
-        for (disp, _), (u0, u1) in zip(chunks, spans):
-            subs.append({"t0": round(t + u0, 3), "t1": round(t + u1, 3), "text": disp})
-        parts += [audio, np.zeros(int(0.12 * SR))]; t += d + 0.12
+    chunks = [pair(c) for sentence in sc["say"] for c in sentence]
+    cfg["_prev"] = texts[i - 1] if i else None
+    cfg["_next"] = texts[i + 1] if i + 1 < len(texts) else None
+    audio, spans = synth([s for _, s in chunks], cfg)
+    subs = [{"t0": round(lead + u0, 3), "t1": round(lead + u1, 3), "text": disp} for (disp, _), (u0, u1) in zip(chunks, spans)]
+    parts = [np.zeros(int(lead * SR)), audio, np.zeros(int(0.12 * SR))]
+    t = lead + len(audio) / SR + 0.12
     tail = 1.3 if i == len(ep["scenes"]) - 1 else 0.12
     frames = int(np.ceil((t + tail) * FPS))
     n = frames * SR // FPS
