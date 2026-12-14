@@ -1,0 +1,207 @@
+// Vidéo de démonstration du studio 3D (non publiée) : prix des smartphones 2027 (prévision IDC).
+import { THREE, shot, model, surface, mat, mesh, slab, text3d, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng, W, SAFE } from '/engine/studio/index.js';
+import { headline, kicker, source, chip, callout } from '/engine/studio/ui.js';
+import { phone, explodedPhone, serverRack, chip as ramChip, miniPhones, wallpaper } from '/engine/studio/devices.js';
+
+const ORANGE = '#ff8a2a', RED = '#ff4d3d', YELLOW = '#ffd54a';
+
+// écran : une courbe de prix qui grimpe
+const priceScreen = (g, t) => {
+  wallpaper(g, ['#0a0f2e', '#1b2a7a', '#5a1f7a']);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '800 40px M'; g.fillText('PRIX DES SMARTPHONES', 270, 220);
+  const k = clamp((t - 0.3) / 1.8), pts = [[60, 780], [150, 740], [230, 755], [310, 650], [390, 590], [480, 390]];
+  g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; for (let y = 400; y <= 800; y += 100) { g.beginPath(); g.moveTo(50, y); g.lineTo(490, y); g.stroke(); }
+  g.strokeStyle = '#ff7a45'; g.lineWidth = 14; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...pts[0]);
+  const n = k * (pts.length - 1); for (let i = 1; i <= Math.ceil(n); i++) { const u = Math.min(1, n - i + 1); g.lineTo(lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)); }
+  g.stroke(); g.font = '900 120px M'; g.fillStyle = '#ff7a45'; g.fillText('↗', 270, 960);
+};
+
+function arrowUp(color) {
+  const s = new THREE.Shape(); [[-0.012, 0], [0.012, 0], [0.012, 0.055], [0.028, 0.055], [0, 0.09], [-0.028, 0.055], [-0.012, 0.055]].forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 3 }); g.translate(0, 0, -0.006);
+  return mesh(g, new THREE.MeshPhysicalMaterial({ color, emissive: color, emissiveIntensity: 0.14, roughness: 0.25, clearcoat: 1 }));
+}
+
+export const scenes = {
+  // 1. Accroche : le téléphone tourne et se présente, gros plan produit.
+  hook: async () => {
+    const s = await shot({ hdri: 'studio_small_08', env: 0.55, bg: ['#04050a', '#0d1022', 'rgba(255,110,40,.20)'], size: 0.3, transition: 'cut', dof: 0.7,
+      sun: { pos: [0.8, 1.4, 1], color: '#ffe4cc', intensity: 2 }, rim: { pos: [-1, 0.5, -0.8], color: '#ff6a2a', intensity: 4 } });
+    const p = phone({ color: '#c46a3c', screen: priceScreen }), d = dust({ box: [0.7, 0.6, 0.5], at: [0, 0.2, -0.1], size: 0.005, color: '#ffc9a0' });
+    s.add(p, mirrorFloor({ size: 6, tint: '#06060c', reflect: 0.28 }), d);
+    s.on((t) => { p.position.set(0, 0.084 + Math.sin(t * 2) * 0.002, 0); p.rotation.y = lerp(Math.PI * 1.15, -0.28, inOut(t / 1.7)) + t * 0.04; p.userData.tick(t); d.userData.update(t); });
+    s.cam([{ k: 0, pos: [-0.16, 0.06, 0.42], look: [0, 0.11, 0], roll: -0.12 }, { k: 0.55, pos: [0.02, 0.15, 0.66], look: [0, 0.145, 0] }, { k: 1, pos: [0.05, 0.165, 0.64], look: [0, 0.143, 0] }]);
+    s.ui((g, t) => headline(g, [['TON PROCHAIN', '#fff'], ['TÉLÉPHONE', '#fff'], ['PLUS CHER ?', ORANGE]], { y: 320, t: t - 0.15, align: 'center', size: 94 }));
+    return s;
+  },
+
+  // 2. Le prix : une table, un téléphone, et « 682 $ » en volume qui surgit.
+  prix: async (at) => {
+    const s = await shot({ hdri: 'brown_photostudio_02', env: 0.6, bg: 'hdri', bgBlur: 0.45, bgIntensity: 0.22, size: 0.6, transition: 'whip', accent: YELLOW, lift: 300,
+      sun: { pos: [-1, 1.6, 0.9], color: '#ffd9b0', intensity: 2.4 } });
+    const wood = await surface('wood_table_001', { repeat: 2.5 });
+    const [plant, lamp] = await Promise.all([model('potted_plant_01', { at: [-0.5, 0, -1.15], scale: 0.6 }), model('desk_lamp_arm_01', { at: [0.45, 0, -0.8], ry: -2.2, scale: 0.8 })]);
+    const p = phone({ color: '#3a3f4b', screen: priceScreen });
+    p.rotation.set(-0.12, 0.35, 0); p.position.set(-0.075, 0.081, 0.13);
+    const price = await text3d('682 $', { size: 0.062, depth: 0.026, material: new THREE.MeshPhysicalMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 1 }), side: mat.plastic('#8a3b10', 0.35) });
+    price.position.set(0, -0.2, 0.05);
+    const card = mesh(slab(0.15, 0.1, 0.004, 0.006), mat.plastic('#f4f1ea', 0.5)), label = mesh(new THREE.PlaneGeometry(0.14, 0.092), new THREE.MeshStandardMaterial({ roughness: 0.6, map: canvasTexture(700, 460, (g) => {
+      g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 700, 460); g.fillStyle = '#10142a'; g.textAlign = 'center'; g.font = '900 120px M'; g.fillText('IDC', 350, 170); g.font = '600 52px M'; g.fillText('Prévision', 350, 268); g.fillStyle = '#c6461a'; g.font = '900 130px M'; g.fillText('2027', 350, 400); }) }), [0, 0, 0.0028]);
+    const stand = new THREE.Group(); stand.add(card, label); stand.position.set(0.085, 0.052, 0.12); stand.rotation.set(-0.18, -0.35, 0);
+    const arrow = arrowUp(RED); arrow.position.set(0.035, 0, -0.14); arrow.rotation.y = -0.2;
+    s.add(floor(wood), plant, lamp, p, stand, price, arrow);
+    s.on((t) => {
+      p.userData.tick(t + 2);
+      const out = ramp(t, at[2] - 0.15, 0.55, inOut);
+      p.position.x = -0.075 - out * 0.45; stand.position.x = 0.085 + out * 0.45;
+      price.position.y = lerp(-0.14, 0.004, back(ramp(t, at[2], 0.7, (x) => x))); price.visible = t > at[2]; price.rotation.y = Math.sin(t * 0.8) * 0.08;
+      const a = back(ramp(t, at[3], 0.5, (x) => x)); arrow.scale.setScalar(Math.max(a, 1e-4) * 1.25); arrow.visible = t > at[3]; arrow.position.y = 0.055 + Math.sin(t * 5) * 0.004;
+    });
+    const k = (x) => x / 7.9;
+    s.cam([{ k: 0, pos: [0.3, 0.2, 0.78], look: [0.04, 0.075, 0.1], fov: 30 }, { k: k(at[2] - 0.35), pos: [0.08, 0.2, 0.8], look: [0.01, 0.085, 0.1] },
+      { k: k(at[2] + 0.8), pos: [-0.1, 0.34, 1.12], look: [0, 0.04, 0.02] }, { k: 1, pos: [0.14, 0.3, 0.98], look: [0, 0.04, 0.02] }]);
+    s.ui((g, t) => {
+      kicker(g, 'SMARTPHONES · 2027', { t, color: ORANGE });
+      headline(g, [['PRIX MOYEN PRÉVU', '#fff', 58]], { y: 350, t: t - at[2] });
+      chip(g, '+16,5 % sur un an', { y: 425, fill: RED, ink: '#fff', t: t - at[3], size: 44 });
+      source(g, 'Source : IDC, prévision mondiale', { t: t - 0.5 });
+    });
+    return s;
+  },
+
+  // 3. Infographie physique : un téléphone posé = 10 millions. 53 contre 18.
+  duel: async (at) => {
+    const s = await shot({ hdri: 'studio_small_09', env: 0.5, bg: ['#0a0d1c', '#05060d', 'rgba(70,110,255,.22)'], size: 0.5, transition: 'zoom', dof: 0.8,
+      sun: { pos: [0.7, 1.8, 0.8], color: '#ffffff', intensity: 2.4 } });
+    const A = miniPhones(53, '#ffab2e'), B = miniPhones(18, '#ff4d5e'), R = rng(8);
+    const jitter = Array.from({ length: 53 }, () => [(R() - 0.5) * 0.005, (R() - 0.5) * 0.14, (R() - 0.5) * 0.005]);
+    const stack = (group, n, x, start, dur, t) => {
+      for (let i = 0; i < n; i++) {
+        const born = start + (i / n) * dur, u = clamp((t - born) / 0.32), [jx, jr, jz] = jitter[i];
+        const col = i % 2 ? 1 : -1, y = 0.02 + Math.floor(i / 2) * 0.0092 + (1 - u * u) * 0.38;
+        group.userData.set(i, [x + col * 0.04 + jx, y, jz], jr, u > 0 ? 1 : 0, -Math.PI / 2);
+      }
+    };
+    const plinth = (x, color) => { const m = mesh(new THREE.CylinderGeometry(0.115, 0.122, 0.015, 64), mat.metal('#232838', 0.3), [x, 0.0075, 0]); const ring = mesh(new THREE.TorusGeometry(0.117, 0.0022, 8, 90), mat.light(color, 2.2), [x, 0.015, 0], false); ring.rotation.x = Math.PI / 2; return [m, ring]; };
+    s.add(A, B, ...plinth(-0.125, '#ffab2e'), ...plinth(0.125, '#ff4d5e'), mirrorFloor({ size: 6, tint: '#05070f', reflect: 0.2 }));
+    s.on((t) => { stack(A, 53, -0.125, at[1], at[3] - at[1] - 0.2, t); stack(B, 18, 0.125, at[4] + 0.3, 1.6, t); });
+    const k = (x) => x / 10.57;
+    s.cam([{ k: 0, pos: [-0.5, 0.2, 0.75], look: [-0.08, 0.06, 0], fov: 34 }, { k: k(at[1] + 1), pos: [-0.36, 0.42, 1.25], look: [-0.04, 0.15, 0] },
+      { k: k(at[4]), pos: [-0.12, 0.52, 1.68], look: [0, 0.172, 0] }, { k: 1, pos: [0.28, 0.5, 1.6], look: [0, 0.17, 0] }]);
+    s.ui((g, t) => {
+      kicker(g, 'TÉLÉPHONES À MOINS DE 200 $', { t, color: ORANGE });
+      chip(g, '1 téléphone = 10 millions · source IDC', { x: SAFE.left, y: 345, size: 30, fill: '#1b2038', ink: '#fff', t: t - at[1] });
+      const value = (x, v, t0, dur, year, color, top) => {
+        if (t < t0) return;
+        const p = s.project([x, top, 0]), q = s.project([x, -0.02, 0.13]), n = Math.round(v * clamp((t - t0) / dur));
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 20;
+        g.font = '900 80px M'; g.fillStyle = color; g.fillText(`${n} M`, p[0], p[1] - 62); g.font = '800 38px M'; g.fillStyle = '#fff'; g.fillText(year, q[0], Math.min(q[1], 950));
+        g.shadowBlur = 0;
+      };
+      value(-0.125, 533, at[1], at[3] - at[1] - 0.2, '2025', '#ffb648', 0.02 + 27 * 0.0092 * clamp((t - at[1]) / (at[3] - at[1])));
+      value(0.125, 180, at[4] + 0.3, 1.6, '2027 (prévu)', '#ff6b78', 0.02 + 9 * 0.0092 * clamp((t - at[4] - 0.3) / 1.6));
+    });
+    return s;
+  },
+
+  // 4. La cause : le téléphone démonté dans une allée de serveurs, la mémoire s'envole vers les baies.
+  cause: async (at) => {
+    const s = await shot({ hdri: 'studio_small_08', env: 0.55, bg: ['#02040c', '#060a1a', 'rgba(40,120,255,.30)'], size: 2.2, transition: 'flash', accent: YELLOW,
+      sun: { pos: [0.5, 1.6, 1], color: '#cfe0ff', intensity: 1.8 }, rim: { pos: [-1, 0.6, -1], color: '#2f7bff', intensity: 3 }, bloom: [0.55, 0.5, 0.8], fog: ['#040817', 5, 17] });
+    const p = explodedPhone({ color: '#8d93a3', colors: ['#10205e', '#2e62d9', '#19c3c9'] }); p.scale.setScalar(9); p.position.set(0, 1.15, 0);
+    s.add(p, mirrorFloor({ size: 30, tint: '#03050d', reflect: 0.3 }));
+    const racks = [];
+    for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { const r = serverRack({ seed: i * 2 + side + 3 }); r.position.set(side * 1.12, 0, -1.2 - i * 0.85); r.rotation.y = -side * Math.PI / 2 * 0.86; s.add(r); racks.push(r); }
+    for (let i = -2; i <= 2; i++) { const r = serverRack({ seed: 40 + i }); r.position.set(i * 0.7, 0, -7.4); s.add(r); racks.push(r); }
+    const flying = Array.from({ length: 34 }, (_, i) => { const c = ramChip('RAM', { glowColor: '#ffb020' }); s.add(c); return c; });
+    const R = rng(31), paths = flying.map((_, i) => ({ born: at[2] - 0.15 + i * 0.07, side: i % 2 ? 1 : -1, y: 0.45 + R() * 0.9, z: -1.5 - R() * 4, spin: 4 + R() * 6 }));
+    s.on((t) => {
+      p.userData.explode(inOut((t - 0.1) / 1.1)); p.rotation.y = -0.75 + t * 0.07; p.userData.tick(t); racks.forEach((r) => r.userData.tick(t));
+      const from = p.userData.memory.getWorldPosition(new THREE.Vector3());
+      flying.forEach((c, i) => {
+        const m = paths[i], u = (t - m.born) / 1.3; c.visible = u > 0 && u < 1; if (!c.visible) return;
+        const e = inOut(u); c.position.set(lerp(from.x, m.side * 0.62, e), lerp(from.y, m.y, e) + Math.sin(Math.PI * e) * 0.18, lerp(from.z + 0.05, m.z, e));
+        c.scale.setScalar(9 * (1 - e * 0.35)); c.rotation.set(t * m.spin * 0.3, t * m.spin * 0.4, i);
+      });
+    });
+    const k = (x) => x / 4.3;
+    s.cam([{ k: 0, pos: [1.9, 1.45, 4.9], look: [0, 1.12, 0], fov: 34 }, { k: k(at[2]), pos: [1.35, 1.55, 5.3], look: [0, 1.18, 0] }, { k: 1, pos: [0.2, 2.1, 7.4], look: [0, 1.15, -1.5], fov: 36 }], { tremble: 0.0015 });
+    s.ui((g, t) => {
+      kicker(g, 'LA RAISON', { t, color: '#39a0ff' });
+      if (t < at[2]) callout(g, s.project(p.userData.memory), 'MÉMOIRE (RAM)', { dx: -40, dy: -330, t: t - at[1] + 0.15, sub: 'elle manque' });
+      headline(g, [['L’IA LA DÉVORE', '#fff', 84]], { y: 360, t: t - at[2], align: 'center', box: 'rgba(20,70,220,.92)' });
+    });
+    return s;
+  },
+
+  // 5. Les marques : quatre appareils sur socle, les flèches de prix montent.
+  marques: async (at) => {
+    const s = await shot({ hdri: 'studio_small_03', env: 0.45, bg: ['#3a0d18', '#10040a', 'rgba(255,90,60,.34)'], size: 0.45, transition: 'whip', accent: YELLOW, dof: 0.45, bloom: [0.2, 0.4, 0.92],
+      sun: { pos: [-0.8, 1.6, 1], color: '#fff4e6', intensity: 2.1 }, rim: { pos: [1.2, 0.7, -0.8], color: '#ff5a5a', intensity: 3 } });
+    const spots = [[-0.072, 0.045, 0.05, '#2b2f3a', ['#111a44', '#3b6cff']], [0.072, 0.025, 0.08, '#c8b6a0', ['#3a1d10', '#ff8a3a']], [-0.085, 0.095, -0.14, '#31506b', ['#06352c', '#25c58a']], [0.085, 0.08, -0.12, '#7a4a78', ['#2b0f3d', '#e04fb0']]];
+    const items = spots.map(([x, h, z, color, colors], i) => {
+      const stand = mesh(new THREE.CylinderGeometry(0.05, 0.05, h, 64), mat.metal('#3a2a32', 0.3), [x, h / 2, z]);
+      const p = phone({ color, colors }); p.position.set(x, h + 0.081, z); const a = arrowUp(RED); a.position.set(x, h + 0.175, z); s.add(stand, p, a); return { p, a, h, i };
+    });
+    s.add(mirrorFloor({ size: 6, tint: '#14060b', reflect: 0.25 }));
+    s.on((t) => items.forEach(({ p, a, h, i }) => {
+      p.rotation.y = Math.sin(t * 0.9 + i) * 0.3; const u = ramp(t, at[2] + i * 0.14, 0.55, (x) => x);
+      a.visible = u > 0; a.scale.setScalar(Math.max(back(u), 1e-4) * 0.8); a.position.y = h + 0.17 + u * 0.012 + Math.sin(t * 4 + i) * 0.003;
+    }));
+    s.cam([{ k: 0, pos: [-0.45, 0.2, 0.75], look: [-0.02, 0.2, 0], fov: 30 }, { k: 0.6, pos: [-0.05, 0.33, 1.34], look: [0, 0.22, 0] }, { k: 1, pos: [0.17, 0.31, 1.3], look: [0, 0.22, 0] }]);
+    s.ui((g, t) => {
+      headline(g, [['CHAQUE GRANDE', '#fff', 66], ['MARQUE CONCERNÉE', '#fff', 66]], { y: 290, t: t - at[1] + 0.2, align: 'center', box: '#11152a' });
+      chip(g, '+10 à 30 %', { y: 915, size: 96, fill: RED, ink: '#fff', t: t - at[3] });
+      source(g, 'Attente d’IDC', { y: 830, t: t - at[3] - 0.3 });
+    });
+    return s;
+  },
+
+  // 6. Pas de répit : un calendrier qui s'effeuille jusqu'à mi-2028, sur un bureau de nuit.
+  repit: async (at) => {
+    const s = await shot({ hdri: 'shanghai_bund', env: 0.45, bg: 'hdri', bgBlur: 0.28, bgIntensity: 0.35, size: 0.45, transition: 'zoom',
+      sun: { pos: [0.9, 1.3, 1], color: '#ffd2a0', intensity: 2.2 }, rim: { pos: [-1, 0.8, -0.8], color: '#4f86ff', intensity: 2.5 } });
+    const wood = await surface('wood_table_001', { repeat: 2.5, color: '#8a7060' });
+    const [clock, books] = await Promise.all([model('alarm_clock_01', { at: [-0.092, 0, 0.14], ry: 0.55, height: 0.078 }), model('book_encyclopedia_set_01', { at: [0.2, 0, -0.34], ry: -0.4, scale: 0.7 })]);
+    const sheet = (month, year, hot) => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.75, map: canvasTexture(500, 560, (g) => {
+      g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 500, 560); g.fillStyle = hot ? RED : '#1f2a52'; g.fillRect(0, 0, 500, 130); g.textAlign = 'center';
+      g.fillStyle = '#fff'; g.font = '900 68px M'; g.fillText(month, 250, 92); g.fillStyle = hot ? RED : '#10142a'; g.font = '900 170px M'; g.fillText(year, 250, 400); }) });
+    const pages = [['DÉC.', '2026'], ['JUIN', '2027'], ['DÉC.', '2027'], ['MI', '2028', true]].map(([m, y, hot], i) => {
+      const geo = new THREE.PlaneGeometry(0.135, 0.152); geo.translate(0, -0.076, 0);
+      const page = mesh(geo, sheet(m, y, hot), [0.04, 0.17, 0.06 - i * 0.0012]); s.add(page); return page;
+    });
+    const bar = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.155, 20), mat.metal('#c9a55a', 0.3), [0.04, 0.171, 0.06]); bar.rotation.z = Math.PI / 2;
+    const back3 = mesh(slab(0.15, 0.185, 0.008, 0.008), mat.matte('#2a2320', 0.7), [0.04, 0.094, 0.047]);
+    s.add(floor(wood), clock, books, bar, back3);
+    s.on((t) => pages.forEach((page, i) => {
+      if (i === 3) return; const u = clamp((t - (0.35 + i * 0.5)) / 0.55);
+      page.rotation.x = -inOut(u) * 2.6; page.position.y = 0.17 - 0.02 * Math.max(0, u - 0.7); page.visible = u < 0.98;
+    }));
+    s.cam([{ k: 0, pos: [-0.4, 0.24, 0.98], look: [0.0, 0.15, 0], fov: 30 }, { k: 0.45, pos: [-0.06, 0.27, 1.04], look: [0.01, 0.158, 0.03] }, { k: 1, pos: [0.14, 0.24, 0.96], look: [0.025, 0.148, 0.05] }]);
+    s.ui((g, t) => {
+      headline(g, [['PAS DE RÉPIT', '#fff', 90], ['AVANT MI-2028', YELLOW, 90]], { y: 320, t: t - 0.15, align: 'center' });
+      chip(g, 'PRÉVISION, pas certitude', { y: 510, size: 36, t: t - at[2], fill: '#fff' });
+    });
+    return s;
+  },
+
+  // 7. Fin : la ville la nuit, le téléphone affiche l'abonnement.
+  cta: async (at) => {
+    const s = await shot({ hdri: 'shanghai_bund', env: 0.22, envRotation: 2.2, bg: 'hdri', bgBlur: 0.22, bgIntensity: 0.11, size: 0.3, transition: 'fondu', dof: 0.8, bloom: [0.18, 0.35, 0.95],
+      sun: { pos: [0.6, 1.2, 1], color: '#ffe0c0', intensity: 1.6 }, rim: { pos: [-1, 0.5, -0.8], color: '#ff5a46', intensity: 3 } });
+    const card = (g, t) => {
+      wallpaper(g, ['#060918', '#111a44', '#2a1640']); g.textAlign = 'center';
+      const k = back(clamp((t - 0.2) / 0.5)), ring = Math.sin(t * 17) * 0.25 * clamp(1.4 - t);
+      g.save(); g.translate(270, 420); g.rotate(ring); g.scale(k * 1.7, k * 1.7);
+      g.fillStyle = RED; g.beginPath(); g.roundRect(-60, -60, 120, 120, 30); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-32, 20); g.quadraticCurveTo(-22, 10, -22, -8); g.bezierCurveTo(-22, -42, 22, -42, 22, -8); g.quadraticCurveTo(22, 10, 32, 20); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 26, 10, 0, Math.PI); g.fill(); g.restore();
+      g.fillStyle = '#fff'; g.font = '900 78px M'; g.fillText('La Notif', 270, 640); g.fillStyle = '#9aa3bd'; g.font = '600 34px M'; g.fillText('tech & sciences', 270, 700);
+      const done = t > 1.5; g.fillStyle = done ? '#2a3050' : RED; g.beginPath(); g.roundRect(110, 790, 320, 110, 55); g.fill(); g.fillStyle = '#fff'; g.font = '900 44px M'; g.fillText(done ? '✓ Abonné' : 'S’abonner', 270, 860);
+    };
+    const p = phone({ color: '#20242f', screen: card }); p.position.set(0, 0.083, 0);
+    const d = dust({ box: [0.6, 0.5, 0.4], at: [0, 0.18, -0.12], size: 0.006, color: '#ffd0b0' });
+    s.add(p, mirrorFloor({ size: 4, tint: '#05060c', reflect: 0.35 }), d);
+    s.on((t) => { p.userData.tick(t); p.rotation.y = lerp(0.6, -0.12, inOut(t / 2.2)); d.userData.update(t); });
+    s.cam([{ k: 0, pos: [0.18, 0.2, 0.7], look: [0, 0.12, 0] }, { k: 1, pos: [-0.02, 0.13, 0.52], look: [0, 0.112, 0] }]);
+    return s;
+  },
+};

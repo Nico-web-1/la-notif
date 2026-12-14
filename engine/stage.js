@@ -1,16 +1,21 @@
 // Moteur : rendu 3D d'une scène + sous-titres sur un canvas 1080x1920.
 import { THREE, W, H, C, SAFE, pending, back, clamp } from '/engine/kit.js';
+import { createPost } from '/engine/studio/post.js';
 
 const params = new URLSearchParams(location.search);
+// les polices doivent être prêtes avant de construire les scènes (textures dessinées, écrans)
+await Promise.all([600, 800, 900].map((w) => document.fonts.load(`${w} 40px M`)));
 const episode = await import(`/episodes/${params.get('ep')}/scenes.js`);
 const timeline = await (await fetch(`/out/${params.get('ep')}/timeline.json`)).json();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const out = document.getElementById('out'), g = out.getContext('2d');
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const post = createPost(renderer);
 const built = {};
 
-function subtitles(g, subs, t) {
+function subtitles(g, subs, t, accent = C.yellow) {
   const s = subs.findLast((s) => t >= s.t0 - 0.02 && t < s.t1 + 0.1) ; if (!s) return;
   const size = 72, lineH = 92, max = SAFE.right - SAFE.left;
   g.save(); g.font = `900 ${size}px M`; g.textBaseline = 'middle'; g.textAlign = 'left';
@@ -44,7 +49,7 @@ function subtitles(g, subs, t) {
     let x = -total / 2; const y = (i - (lines.length - 1) / 2) * lineH;
     for (const w of line) {
       g.lineJoin = 'round'; g.lineWidth = 18; g.strokeStyle = 'rgba(5,7,18,.92)'; g.strokeText(w.str, x, y);
-      g.fillStyle = w.hot ? C.yellow : C.white; g.fillText(w.str, x, y); x += w.w + space;
+      g.fillStyle = w.hot ? accent : C.white; g.fillText(w.str, x, y); x += w.w + space;
     }
   });
   g.restore();
@@ -69,19 +74,32 @@ function veil(g, sc) {
   g.fillStyle = v; g.fillRect(0, y0 - 200, W, y1 - y0 + 400);
 }
 
+// Entrée d'un plan « studio » : coup de fouet latéral, poussée de zoom, flash ou fondu.
+function drawShot(sc, t) {
+  const u = 1 - clamp(t / 0.28), e = u * u;
+  if (sc.transition === 'whip' && e > 0.01) for (let i = 0; i < 5; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(renderer.domElement, e * (650 - i * 70), 0); }
+  else if (sc.transition === 'zoom' && e > 0.01) for (let i = 0; i < 5; i++) { const z = 1 + e * (0.45 - i * 0.05); g.globalAlpha = 1 / (i + 1); g.drawImage(renderer.domElement, W / 2 - W * z / 2, H * 0.4 - H * z * 0.4, W * z, H * z); }
+  else g.drawImage(renderer.domElement, 0, 0);
+  g.globalAlpha = 1;
+}
+
 window.renderFrame = (index, frame, quality = 0.92) => {
   const meta = timeline.scenes[index], t = frame / timeline.fps, dur = meta.frames / timeline.fps;
   const sc = built[index];
   sc.update(t, t / dur, dur);
-  renderer.setClearColor(sc.background ?? C.night); renderer.render(sc.scene, sc.camera);
-  g.drawImage(renderer.domElement, 0, 0);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  if (sc.post) { post.render(sc, frame); drawShot(sc, t); }
+  else { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setRenderTarget(null); renderer.setClearColor(sc.background ?? C.night); renderer.render(sc.scene, sc.camera); g.drawImage(renderer.domElement, 0, 0); }
   sc.overlay?.(g, t, dur);
   veil(g, sc);
-  subtitles(g, meta.subs, t);
-  if (index > 0) { const f = 1 - clamp(t / 0.2); if (f > 0) { g.fillStyle = `rgba(${sc.fade ?? '6,9,24'},${f})`; g.fillRect(0, 0, W, H); } }
+  subtitles(g, meta.subs, t, sc.accent);
+  const tr = sc.post ? sc.transition : 'fondu';
+  if (index > 0 && (tr === 'fondu' || tr === 'flash')) { const f = 1 - clamp(t / 0.2); if (f > 0) { g.fillStyle = tr === 'flash' ? `rgba(255,255,255,${f * f})` : `rgba(${sc.fade ?? '6,9,24'},${f})`; g.fillRect(0, 0, W, H); } }
   return out.toDataURL('image/jpeg', quality).slice(23);
 };
-timeline.scenes.forEach((s, i) => (built[i] = episode.scenes[s.id](s.subs.map((x) => x.t0), s.subs)));
+for (const [i, s] of timeline.scenes.entries()) {
+  if (!episode.scenes[s.id]) throw new Error(`plan « ${s.id} » absent de scenes.js`);
+  built[i] = await episode.scenes[s.id](s.subs.map((x) => x.t0), s.subs, s.frames / timeline.fps);
+}
 await Promise.all(pending);
-await Promise.all([600, 800, 900].map((w) => document.fonts.load(`${w} 40px M`)));
 window.timeline = timeline;
