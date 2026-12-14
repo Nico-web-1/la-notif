@@ -78,15 +78,15 @@ function veil(g, sc) {
 // Flou de mouvement : plusieurs instants rendus puis moyennés, caméra décalée d'une fraction de pixel (anticrénelage au passage).
 const acc = document.createElement('canvas'); acc.width = W; acc.height = H;
 const ag = acc.getContext('2d');
-const JITTER = [[-0.125, -0.375], [0.375, -0.125], [-0.375, 0.125], [0.125, 0.375], [-0.25, 0.25], [0.25, -0.25]];
+const JITTER = [[-0.125, -0.375], [0.375, -0.125], [-0.375, 0.125], [0.125, 0.375], [-0.25, 0.25], [0.25, -0.25], [0, 0], [-0.05, -0.2]];
 function renderShot(sc, frame, t, dur) {
-  const n = sc.post.blur;
-  if (!(n > 1)) { sc.update(t, t / dur, dur); post.render(sc, frame); return renderer.domElement; }
+  const n = typeof sc.post.blur === 'function' ? sc.post.blur(t) : sc.post.blur; // plus d'instants quand ça bouge vite
+  if (!(n > 1)) { sc.update(t, t / dur, dur); post.render(sc, frame, 1); return renderer.domElement; }
   for (let k = 0; k < n; k++) {
     const tk = Math.max(0, t + (((k + 0.5) / n - 0.5) * 0.6) / timeline.fps), [jx, jy] = JITTER[k % JITTER.length];
     sc.update(tk, tk / dur, dur);
     sc.camera.setViewOffset(W, H, jx, sc.post.lift + jy, W, H);
-    post.render(sc, frame);
+    post.render(sc, frame, n);
     ag.globalAlpha = 1 / (k + 1); ag.drawImage(renderer.domElement, 0, 0);
   }
   return acc;

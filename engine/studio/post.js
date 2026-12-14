@@ -9,15 +9,18 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { W, H } from '/engine/kit.js';
 
 const GRADE = {
-  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.35 }, grain: { value: 0.025 }, saturation: { value: 1.05 }, seed: { value: 0 }, streak: { value: 0 }, aberration: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, vignette: { value: 0.35 }, grain: { value: 0.025 }, saturation: { value: 1.05 }, seed: { value: 0 }, streak: { value: 0 }, aberration: { value: 0 }, sharpen: { value: 0 } },
   vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette, grain, saturation, seed, streak, aberration; varying vec2 v;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette, grain, saturation, seed, streak, aberration, sharpen; varying vec2 v;
     void main(){ vec2 o = (v - .5) * aberration * dot(v - .5, v - .5);
       vec3 c = vec3(texture2D(tDiffuse, v + o).r, texture2D(tDiffuse, v).g, texture2D(tDiffuse, v - o).b);
       if (streak > 0.) { vec3 s = vec3(0.); for (int i = -14; i <= 14; i++) { float x = float(i); if (i != 0) s += max(texture2D(tDiffuse, v + vec2(x * .014, 0.)).rgb - .82, 0.) * (1. - abs(x) / 15.); }
         c += s * vec3(.35, .55, 1.) * streak * .55; }
       c = mix(vec3(dot(c, vec3(.2126,.7152,.0722))), c, saturation);
+      if (sharpen > 0.) { vec2 px = vec2(1. / 1080., 1. / 1920.); vec3 around = texture2D(tDiffuse, v + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, v - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, v + vec2(0., px.y)).rgb + texture2D(tDiffuse, v - vec2(0., px.y)).rgb;
+        c += clamp(c - around * .25, -.12, .12) * sharpen; }
       c = mix(c, c*c*(3.-2.*c), .22);
+      float lum = dot(c, vec3(.2126,.7152,.0722)); c += mix(vec3(-.006, .002, .022), vec3(.018, .006, -.014), smoothstep(.15, .85, lum)); // ombres froides, hautes lumières chaudes
       vec2 d = (v - .5) * vec2(1., 1.25); c *= 1. - vignette * smoothstep(.28, .85, length(d));
       c += (fract(sin(dot(v * 913. + seed, vec2(12.9898, 78.233))) * 43758.5453) - .5) * grain;
       gl_FragColor = vec4(c, 1.); }`,
@@ -36,10 +39,10 @@ export function createPost(renderer) {
     return { composer, render, bokeh, bloom, grade };
   }
   return {
-    render(sc, frame) {
+    render(sc, frame, n = 1) {
       const o = sc.post;
       // avec le flou de mouvement, l'anticrénelage vient des sous-images décalées : pas besoin du multi-échantillonnage
-      const samples = o.blur > 1 ? 0 : 4;
+      const samples = n > 1 ? 0 : 4;
       ({ composer, render, bokeh, bloom, grade } = chains[samples] ??= build(sc.scene, sc.camera, samples));
       renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = o.exposure;
       render.scene = bokeh.scene = sc.scene; render.camera = bokeh.camera = sc.camera;
@@ -47,7 +50,7 @@ export function createPost(renderer) {
       bokeh.uniforms.focus.value = o.focus; bokeh.uniforms.aperture.value = 0.014 * o.dof / o.focus; bokeh.uniforms.maxblur.value = 0.008 * Math.min(o.dof, 1.6);
       bokeh.uniforms.nearClip.value = sc.camera.near; bokeh.uniforms.farClip.value = sc.camera.far; bokeh.uniforms.aspect.value = sc.camera.aspect;
       [bloom.strength, bloom.radius, bloom.threshold] = o.bloom;
-      for (const k of ['vignette', 'grain', 'saturation', 'streak', 'aberration']) grade.uniforms[k].value = o[k];
+      for (const k of ['vignette', 'grain', 'saturation', 'streak', 'aberration', 'sharpen']) grade.uniforms[k].value = o[k];
       grade.uniforms.seed.value = frame % 97;
       composer.render();
     },
