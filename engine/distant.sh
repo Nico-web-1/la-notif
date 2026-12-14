@@ -18,8 +18,8 @@ if [ "$3" != "--attendre" ]; then
   if git diff --cached | grep -qE 'sk_[0-9a-f]{20,}'; then echo "une clé est dans les fichiers à envoyer : arrêt" >&2; exit 1; fi
   git commit -qm "Rendu distant : $slug"
   branche=$(git rev-parse --abbrev-ref HEAD)
-  git pull -q --rebase origin "$branche"
-  git push -q origin "$branche"
+  # si la branche a avancé entre-temps, notre demande de calcul (rendu.json) l'emporte
+  git push -q origin "$branche" 2>/dev/null || { git pull -q --rebase -X theirs origin "$branche" && git push -q origin "$branche"; }
   git rev-parse HEAD > "$out/rendu.sha"
   echo "calcul envoyé ($machines machines). Suivre avec : sh engine/distant.sh $slug $creneau --attendre"
   exit 0
