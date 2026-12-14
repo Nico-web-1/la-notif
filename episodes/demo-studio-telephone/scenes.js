@@ -43,13 +43,19 @@ export const scenes = {
     const [plant, lamp] = await Promise.all([model('potted_plant_01', { at: [-0.5, 0, -1.15], scale: 0.6 }), model('desk_lamp_arm_01', { at: [0.45, 0, -0.8], ry: -2.2, scale: 0.8 })]);
     const p = phone({ color: '#3a3f4b', screen: priceScreen });
     p.rotation.set(-0.12, 0.35, 0); p.position.set(-0.075, 0.081, 0.13);
-    const price = await text3d('682 $', { size: 0.062, depth: 0.026, material: new THREE.MeshPhysicalMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 1 }), side: mat.plastic('#8a3b10', 0.35) });
+    const price = await text3d('682 $', { size: 0.058, depth: 0.026, material: new THREE.MeshPhysicalMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 1 }), side: mat.plastic('#8a3b10', 0.35) });
     price.position.set(0, -0.2, 0.05);
     const card = mesh(slab(0.15, 0.1, 0.004, 0.006), mat.plastic('#f4f1ea', 0.5)), label = mesh(new THREE.PlaneGeometry(0.14, 0.092), new THREE.MeshStandardMaterial({ roughness: 0.6, map: canvasTexture(700, 460, (g) => {
       g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 700, 460); g.fillStyle = '#10142a'; g.textAlign = 'center'; g.font = '900 120px M'; g.fillText('IDC', 350, 170); g.font = '600 52px M'; g.fillText('Prévision', 350, 268); g.fillStyle = '#c6461a'; g.font = '900 130px M'; g.fillText('2027', 350, 400); }) }), [0, 0, 0.0028]);
     const stand = new THREE.Group(); stand.add(card, label); stand.position.set(0.085, 0.052, 0.12); stand.rotation.set(-0.18, -0.35, 0);
     const arrow = arrowUp(RED); arrow.position.set(0.035, 0, -0.14); arrow.rotation.y = -0.2;
-    s.add(floor(wood), plant, lamp, p, stand, price, arrow);
+    const R = rng(52), gold = mat.metal('#f2b93b', 0.26), disc = new THREE.CylinderGeometry(0.014, 0.014, 0.0032, 40);
+    const coins = Array.from({ length: 46 }, (_, i) => {
+      const pile = i % 4, x = [-0.13, -0.09, 0.1, 0.135][pile], z = [0.1, 0.16, 0.17, 0.11][pile];
+      return { m: mesh(disc, gold), x: x + (R() - 0.5) * 0.004, z: z + (R() - 0.5) * 0.004, y: 0.0017 + Math.floor(i / 4) * 0.0033, born: at[2] + 0.35 + i * 0.085, spin: (R() - 0.5) * 7 };
+    });
+    s.add(floor(wood), plant, lamp, p, stand, price, arrow, ...coins.map((c) => c.m));
+    s.on((t) => coins.forEach((c) => { const u = clamp((t - c.born) / 0.4); c.m.visible = u > 0; c.m.position.set(c.x, c.y + (1 - u * u) * 0.3, c.z); c.m.rotation.set((1 - u) * c.spin, 0, (1 - u) * c.spin * 0.6); }));
     s.on((t) => {
       p.userData.tick(t + 2);
       const out = ramp(t, at[2] - 0.15, 0.55, inOut);
@@ -59,7 +65,7 @@ export const scenes = {
     });
     const k = (x) => x / 7.9;
     s.cam([{ k: 0, pos: [0.3, 0.2, 0.78], look: [0.04, 0.075, 0.1], fov: 30 }, { k: k(at[2] - 0.35), pos: [0.08, 0.2, 0.8], look: [0.01, 0.085, 0.1] },
-      { k: k(at[2] + 0.8), pos: [-0.1, 0.34, 1.12], look: [0, 0.04, 0.02] }, { k: 1, pos: [0.14, 0.3, 0.98], look: [0, 0.04, 0.02] }]);
+      { k: k(at[2] + 0.8), pos: [-0.34, 0.4, 1.12], look: [0, 0.04, 0.02] }, { k: 1, pos: [0.3, 0.27, 0.92], look: [0, 0.045, 0.02], ease: (x) => x }]);
     s.ui((g, t) => {
       kicker(g, 'SMARTPHONES · 2027', { t, color: ORANGE });
       headline(g, [['PRIX MOYEN PRÉVU', '#fff', 58]], { y: 350, t: t - at[2] });
@@ -92,10 +98,10 @@ export const scenes = {
       kicker(g, 'TÉLÉPHONES À MOINS DE 200 $', { t, color: ORANGE });
       chip(g, '1 téléphone = 10 millions · source IDC', { x: SAFE.left, y: 345, size: 30, fill: '#1b2038', ink: '#fff', t: t - at[1] });
       const value = (x, v, t0, dur, year, color, top) => {
-        if (t < t0) return;
+        if (t < t0 + 0.25) return;
         const p = s.project([x, top, 0]), q = s.project([x, -0.02, 0.13]), n = Math.round(v * clamp((t - t0) / dur));
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 20;
-        g.font = '900 80px M'; g.fillStyle = color; g.fillText(`${n} M`, p[0], p[1] - 62); g.font = '800 38px M'; g.fillStyle = '#fff'; g.fillText(year, q[0], Math.min(q[1], 950));
+        g.font = '900 80px M'; g.fillStyle = color; g.fillText(`${n} M`, p[0], Math.min(p[1] - 62, 780)); g.font = '800 38px M'; g.fillStyle = '#fff'; g.fillText(year, q[0], Math.min(q[1], 950));
         g.shadowBlur = 0;
       };
       value(-0.125, 533, at[1], at[3] - at[1] - 0.2, '2025', '#ffb648', 0.02 + 27 * 0.0092 * clamp((t - at[1]) / (at[3] - at[1])));
@@ -128,7 +134,7 @@ export const scenes = {
     s.cam([{ k: 0, pos: [1.9, 1.45, 4.9], look: [0, 1.12, 0], fov: 34 }, { k: k(at[2]), pos: [1.35, 1.55, 5.3], look: [0, 1.18, 0] }, { k: 1, pos: [0.2, 2.1, 7.4], look: [0, 1.15, -1.5], fov: 36 }], { tremble: 0.0015 });
     s.ui((g, t) => {
       kicker(g, 'LA RAISON', { t, color: '#39a0ff' });
-      if (t < at[2]) callout(g, s.project(p.userData.memory), 'MÉMOIRE (RAM)', { dx: -40, dy: -330, t: t - at[1] + 0.15, sub: 'elle manque' });
+      if (t < at[2]) callout(g, s.project(p.userData.memory), 'MÉMOIRE (RAM)', { dx: -200, dy: -170, t: t - at[1] + 0.15, sub: 'elle manque' });
       headline(g, [['L’IA LA DÉVORE', '#fff', 84]], { y: 360, t: t - at[2], align: 'center', box: 'rgba(20,70,220,.92)' });
     });
     return s;
@@ -163,12 +169,12 @@ export const scenes = {
       sun: { pos: [0.9, 1.3, 1], color: '#ffd2a0', intensity: 2.2 }, rim: { pos: [-1, 0.8, -0.8], color: '#4f86ff', intensity: 2.5 } });
     const wood = await surface('wood_table_001', { repeat: 2.5, color: '#8a7060' });
     const [clock, books] = await Promise.all([model('alarm_clock_01', { at: [-0.092, 0, 0.14], ry: 0.55, height: 0.078 }), model('book_encyclopedia_set_01', { at: [0.2, 0, -0.34], ry: -0.4, scale: 0.7 })]);
-    const sheet = (month, year, hot) => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.75, map: canvasTexture(500, 560, (g) => {
+    const sheet = (month, year, hot) => new THREE.MeshStandardMaterial({ roughness: 0.75, map: canvasTexture(500, 560, (g) => {
       g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 500, 560); g.fillStyle = hot ? RED : '#1f2a52'; g.fillRect(0, 0, 500, 130); g.textAlign = 'center';
       g.fillStyle = '#fff'; g.font = '900 68px M'; g.fillText(month, 250, 92); g.fillStyle = hot ? RED : '#10142a'; g.font = '900 170px M'; g.fillText(year, 250, 400); }) });
     const pages = [['DÉC.', '2026'], ['JUIN', '2027'], ['DÉC.', '2027'], ['MI', '2028', true]].map(([m, y, hot], i) => {
       const geo = new THREE.PlaneGeometry(0.135, 0.152); geo.translate(0, -0.076, 0);
-      const page = mesh(geo, sheet(m, y, hot), [0.04, 0.17, 0.06 - i * 0.0012]); s.add(page); return page;
+      const page = mesh(geo, sheet(m, y, hot), [0.04, 0.17, 0.06 - i * 0.0012]); page.add(mesh(geo, new THREE.MeshStandardMaterial({ color: '#e9e4d8', roughness: 0.8, side: THREE.BackSide }))); s.add(page); return page;
     });
     const bar = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.155, 20), mat.metal('#c9a55a', 0.3), [0.04, 0.171, 0.06]); bar.rotation.z = Math.PI / 2;
     const back3 = mesh(slab(0.15, 0.185, 0.008, 0.008), mat.matte('#2a2320', 0.7), [0.04, 0.094, 0.047]);

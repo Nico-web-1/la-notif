@@ -45,6 +45,12 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 - `transition` : `whip`, `zoom`, `flash`, `fondu`, `cut` : varie-les.
 - Cale les apparitions sur `at[...]` (la voix).
 
+## Pièges vus au premier essai
+- Une face `DoubleSide` avec du texte se lit en miroir quand elle se retourne : texte en face avant seulement, dos uni.
+- `callout` est borné à la zone sûre : avec un `dy` trop grand il vient recouvrir le surtitre ; vise `dy` vers -170.
+- Étiquettes 2D accrochées à une pile qui pousse : attendre qu'elle ait un peu de hauteur avant d'afficher le chiffre.
+- Un plan de plus de 4 s doit évoluer (nouvel élément, grande orbite) : sinon il paraît figé.
+
 ## Vérifier
 `node engine/render.mjs <slug> --stills` écrit `out/<slug>/storyboard.jpg` (début, milieu, fin de chaque plan) ; `--only=prix,cta` pour quelques plans.
 Compte environ 2 à 3 s par image au rendu final, deux plans en parallèle : 30 à 50 minutes pour 40 s de vidéo.
