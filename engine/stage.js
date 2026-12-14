@@ -118,7 +118,7 @@ function renderBeauty(sc, frame, t, dur) {
 function renderShot(sc, frame, t, dur) {
   // ?rapide=1 (secours quand le calcul distant échoue) : le plan est rendu sans le mode poussé
   if (sc.post.beauty && !params.has('rapide')) return renderBeauty(sc, frame, t, dur);
-  const n = sc.post.beauty ? 5 : typeof sc.post.blur === 'function' ? sc.post.blur(t) : sc.post.blur; // plus d'instants quand ça bouge vite
+  const n = sc.post.beauty ? 3 : typeof sc.post.blur === 'function' ? sc.post.blur(t) : sc.post.blur; // plus d'instants quand ça bouge vite
   if (!(n > 1)) { sc.update(t, t / dur, dur); post.render(sc, frame, 1); return renderer.domElement; }
   for (let k = 0; k < n; k++) {
     const tk = Math.max(0, t + (((k + 0.5) / n - 0.5) * 0.6) / timeline.fps), [jx, jy] = JITTER[k % JITTER.length];

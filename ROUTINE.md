@@ -88,7 +88,7 @@ refuserait la vidéo. Note de 1 à 5 : effet « waouw », réalisme (matières, 
 superposé), lisibilité sur un petit écran, variété entre les plans, accroche. Tout ce qui est sous 4 est à refaire (`--only=<plan>` pour revoir).
 Vérifie aussi que le visuel ne contredit ni la voix ni les chiffres. Le calcul distant coûte des heures : ne le lance qu'après une relecture complète.
 
-**Calcul des images sur GitHub Actions** (36 machines, 1 à 2 h 30), à lancer **au plus tard à 9h00 (midi) ou 15h00 (soir)** :
+**Calcul des images sur GitHub Actions** (36 machines, 1 à 2 h 30), à lancer **au plus tard à 8h30 (midi) ou 14h30 (soir)** :
 
     sh engine/distant.sh <slug> <midi|soir>              # envoie (commit + push sur main)
     sh engine/distant.sh <slug> <midi|soir> --attendre   # au premier plan, timeout 600000 ; code 3 = relancer la même commande
