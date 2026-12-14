@@ -1,0 +1,24 @@
+{
+ "slug": "2026-12-14-midi-panne-meta",
+ "template": "globe",
+ "look": "foret/cercle/orbes/nuit-cible",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {"id": "hook", "say": [["Cette nuit, *Instagram*,", "*WhatsApp* et *Facebook*", "ont *planté* en même temps."]]},
+  {"id": "globe", "say": [["Aux *États-Unis*, Instagram a reçu", ["plus de *32 000 signalements*", "plus de trente-deux mille signalements"], "sur le site *Downdetector*."]]},
+  {"id": "whatsapp", "say": [["Sur WhatsApp, le *texte* passait souvent,", "mais pas les *photos*,", "les vidéos ni les *vocaux*."]]},
+  {"id": "autres", "say": [["Sur Instagram, des *messages d'erreur*.", "Facebook a été touché aussi,", "tout comme *l'IA de Meta*."]]},
+  {"id": "reponse", "say": [["Meta a présenté ses *excuses*,", "et les services sont revenus", "*petit à petit*."], ["Mais ce lundi matin,", "aucune *cause officielle*", "n'avait été donnée."]]},
+  {"id": "toi", "say": [["Donc si ça a buggé chez toi,", "ton *téléphone* n'y était pour rien :", "pas la peine de *supprimer l'appli*."]]},
+  {"id": "cta", "say": [["Abonne-toi à *La Notif* :", "quand tes applis *plantent*,", "on te dit ce qui se passe."]]}
+ ],
+ "title": "Instagram, WhatsApp, Facebook : la panne de cette nuit",
+ "caption": "Dans la nuit du 13 au 14 décembre, Instagram, WhatsApp et Facebook ont été perturbés dans le monde. Meta s'est excusé ; ce lundi matin, aucune cause officielle n'avait été donnée. #instagram #whatsapp #panne #tech",
+ "sources": [
+  "https://thenextweb.com/news/meta-outage-down-worldwide",
+  "https://www.scmp.com/news/hong-kong/society/article/3377964/global-meta-outage-hits-whatsapp-facebook-and-muse-disrupting-users-hong-kong",
+  "https://peopledaily.digital/news/meta-acknowledges-facebook-whatsapp-and-instagram-service-disruptions-confirms-working-to-restore-normal-operations",
+  "https://www.macobserver.com/news/meta-outage-whatsapp-instagram-and-facebook-down-for-thousands-of-users/"
+ ]
+}
