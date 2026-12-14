@@ -24,7 +24,7 @@ jobs:
   calcul:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
@@ -95,7 +95,8 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
             --jq '[.jobs[] | select(.completed_at != null) | {nom: .name, debut: .started_at, fin: .completed_at, processeurs: 4}]' > /tmp/durees.json
-          cp "out/$EPISODE/la-notif-$EPISODE.mp4" /tmp/video.mp4
+          # GitHub refuse les fichiers de plus de 100 Mo : débit plafonné (≈ 50 Mo pour 45 s)
+          ffmpeg -y -loglevel error -i "out/$EPISODE/la-notif-$EPISODE.mp4" -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/video.mp4
           git config user.name "rendu" && git config user.email "actions@users.noreply.github.com"
           git checkout --orphan rendu-essai && git rm -rfq --cached . 
           mkdir -p resultat && cp /tmp/video.mp4 "resultat/$EPISODE.mp4" && cp /tmp/durees.json resultat/durees.json

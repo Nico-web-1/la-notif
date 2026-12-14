@@ -91,7 +91,7 @@ function renderBeauty(sc, frame, t, dur) {
     sc.update(tk, tk / dur, dur);
     const cam = sc.camera, focus = sc.post.focus;
     // objectif : disque d'ouverture, le plan de mise au point reste immobile
-    const li = (k * lensStep) % n, lr = (o.aperture ?? 0.007) * Math.sqrt((li + 0.5) / n), la = li * 2.39996, dx = lr * Math.cos(la), dy = lr * Math.sin(la);
+    const li = (k * lensStep) % n, lr = (o.apertureRel ? o.apertureRel * focus : o.aperture ?? 0.007) * Math.sqrt((li + 0.5) / n), la = li * 2.39996, dx = lr * Math.cos(la), dy = lr * Math.sin(la);
     right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
     cam.position.addScaledVector(right, dx).addScaledVector(up, dy); cam.updateMatrixWorld();
     const ppm = H / (2 * focus * Math.tan((cam.fov * Math.PI) / 360));
