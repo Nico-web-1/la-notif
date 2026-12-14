@@ -36,6 +36,9 @@ function back(color) {
     const ring = mesh(new THREE.CylinderGeometry(0.0068, 0.0068, 0.0024, 40), mat.metal('#d7dbe4', 0.18), [x, y, -0.0034]);
     const lens = mesh(new THREE.SphereGeometry(0.0046, 24, 16), new THREE.MeshPhysicalMaterial({ color: '#04060c', metalness: 0.4, roughness: 0.02, clearcoat: 1 }), [x, y, -0.0042]);
     ring.rotation.x = Math.PI / 2; lens.scale.z = 0.4; g.add(ring, lens);
+    // détails visibles en gros plan : bagues concentriques et traitement irisé de la lentille
+    lens.material.iridescence = 1; lens.material.iridescenceIOR = 1.8;
+    for (const [r, c] of [[0.0052, '#20232b'], [0.0037, '#8a92a6'], [0.0021, '#3a2f6b']]) g.add(mesh(new THREE.TorusGeometry(r, 0.00022, 8, 40), mat.metal(c, 0.2), [x, y, -0.0047 - (0.0052 - r) * 0.25]));
   }
   return g;
 }

@@ -75,20 +75,36 @@ function veil(g, sc) {
 }
 
 // Entrée d'un plan « studio » : coup de fouet latéral, poussée de zoom, flash ou fondu.
-function drawShot(sc, t) {
+// Flou de mouvement : plusieurs instants rendus puis moyennés, caméra décalée d'une fraction de pixel (anticrénelage au passage).
+const acc = document.createElement('canvas'); acc.width = W; acc.height = H;
+const ag = acc.getContext('2d');
+const JITTER = [[-0.125, -0.375], [0.375, -0.125], [-0.375, 0.125], [0.125, 0.375], [-0.25, 0.25], [0.25, -0.25]];
+function renderShot(sc, frame, t, dur) {
+  const n = sc.post.blur;
+  if (!(n > 1)) { sc.update(t, t / dur, dur); post.render(sc, frame); return renderer.domElement; }
+  for (let k = 0; k < n; k++) {
+    const tk = Math.max(0, t + (((k + 0.5) / n - 0.5) * 0.6) / timeline.fps), [jx, jy] = JITTER[k % JITTER.length];
+    sc.update(tk, tk / dur, dur);
+    sc.camera.setViewOffset(W, H, jx, sc.post.lift + jy, W, H);
+    post.render(sc, frame);
+    ag.globalAlpha = 1 / (k + 1); ag.drawImage(renderer.domElement, 0, 0);
+  }
+  return acc;
+}
+function drawShot(sc, t, img) {
   const u = 1 - clamp(t / 0.28), e = u * u;
-  if (sc.transition === 'whip' && e > 0.01) for (let i = 0; i < 5; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(renderer.domElement, e * (650 - i * 70), 0); }
-  else if (sc.transition === 'zoom' && e > 0.01) for (let i = 0; i < 5; i++) { const z = 1 + e * (0.45 - i * 0.05); g.globalAlpha = 1 / (i + 1); g.drawImage(renderer.domElement, W / 2 - W * z / 2, H * 0.4 - H * z * 0.4, W * z, H * z); }
-  else g.drawImage(renderer.domElement, 0, 0);
+  if (sc.transition === 'whip' && e > 0.01) for (let i = 0; i < 5; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(img, e * (650 - i * 70), 0); }
+  else if (sc.transition === 'zoom' && e > 0.01) for (let i = 0; i < 5; i++) { const z = 1 + e * (0.45 - i * 0.05); g.globalAlpha = 1 / (i + 1); g.drawImage(img, W / 2 - W * z / 2, H * 0.4 - H * z * 0.4, W * z, H * z); }
+  else g.drawImage(img, 0, 0);
   g.globalAlpha = 1;
 }
 
 window.renderFrame = (index, frame, quality = 0.92) => {
   const meta = timeline.scenes[index], t = frame / timeline.fps, dur = meta.frames / timeline.fps;
   const sc = built[index];
-  sc.update(t, t / dur, dur);
+  const img = sc.post ? renderShot(sc, frame, t, dur) : (sc.update(t, t / dur, dur), null);
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  if (sc.post) { post.render(sc, frame); drawShot(sc, t); }
+  if (sc.post) drawShot(sc, t, img);
   else { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setRenderTarget(null); renderer.setClearColor(sc.background ?? C.night); renderer.render(sc.scene, sc.camera); g.drawImage(renderer.domElement, 0, 0); }
   if (!sc.post) sc.overlay?.(g, t, dur); // plans studio : aucun texte incrusté, seuls les sous-titres
   veil(g, sc);

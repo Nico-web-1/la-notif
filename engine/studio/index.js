@@ -115,9 +115,10 @@ export function dust({ n = 140, box = [1.5, 1.2, 1.5], at = [0, 0.4, 0], size = 
  */
 export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation = 0, bg = ['#0b1020', '#04060c'], bgBlur = 0.35, bgIntensity = 0.6, exposure = 1,
   size = 0.6, fov = 32, lift = 220, sun = { pos: [1, 1.8, 1], color: '#fff1de', intensity: 2.2 }, rim = { pos: [-1.2, 0.8, -1], color: '#5f8dff', intensity: 2 },
-  bloom = [0.28, 0.45, 0.88], dof = 1, vignette = 0.35, grain = 0.025, saturation = 1.06, transition = 'fondu', fog, accent } = {}) {
+  bloom = [0.28, 0.45, 0.88], dof = 1, vignette = 0.35, grain = 0.025, saturation = 1.06, transition = 'fondu', fog, accent,
+  light, blur = 1, streak = 0, aberration = 0 } = {}) {
   const scene = new THREE.Scene();
-  const map = await hdri(h);
+  const map = light ?? await hdri(h); // light : environnement fabriqué (voir softbox() de fx.js)
   scene.environment = map; scene.environmentIntensity = env; scene.environmentRotation.y = envRotation;
   if (bg === 'hdri') { scene.background = map; scene.backgroundBlurriness = bgBlur; scene.backgroundIntensity = bgIntensity; scene.backgroundRotation.y = envRotation; }
   else scene.background = gradient(...bg);
@@ -134,7 +135,7 @@ export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation
   const updates = [], look = new THREE.Vector3();
   let keys = [{ k: 0, pos: [0, size * 0.6, size * 2.2], look: [0, size * 0.25, 0] }], shake = 0.0025;
   const s = {
-    scene, camera, post: { exposure, bloom, dof, vignette, grain, saturation, focus: size }, transition, accent, veil: true,
+    scene, camera, post: { exposure, bloom, dof, vignette, grain, saturation, focus: size, blur, streak, aberration, lift }, transition, accent, veil: true,
     add: (...o) => (scene.add(...o), s),
     /** caméra : [{k: 0..1 (moment dans le plan), pos, look, fov?, roll?, ease?}], tremblé = respiration d'une caméra portée */
     cam(list, { tremble = 0.0025 } = {}) { keys = list; shake = tremble; return s; },
