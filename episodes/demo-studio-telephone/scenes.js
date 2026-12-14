@@ -48,7 +48,7 @@ export const scenes = {
 
   // 2. Le prix : la fiche IDC sur la table, puis une grande étiquette de prix qui tombe au bout de son fil.
   prix: async (at) => {
-    const s = await shot({ hdri: 'brown_photostudio_02', env: 0.6, bg: 'hdri', bgBlur: 0.45, bgIntensity: 0.22, size: 0.6, transition: 'whip', accent: YELLOW, lift: 200,
+    const s = await shot({ hdri: 'brown_photostudio_02', env: 0.6, bg: 'hdri', bgBlur: 0.45, bgIntensity: 0.22, size: 0.6, transition: 'whip', accent: YELLOW, lift: 310,
       sun: { pos: [-1, 1.6, 0.9], color: '#ffd9b0', intensity: 2.4 } });
     const wood = await surface('wood_table_001', { repeat: 2.5 });
     const p = phone({ color: '#3a3f4b', screen: priceScreen });
@@ -108,7 +108,7 @@ export const scenes = {
         const n = Math.round(total * clamp((t - t0) / dur));
         g.fillStyle = color; g.font = '900 140px M'; g.fillText(t > t0 ? `${n} M` : '—', w / 2, h * 0.58); g.fillStyle = '#c9d1ea'; g.font = '800 54px M'; g.fillText(year, w / 2, h * 0.88);
       }, { lit: 1.15, depth: 0.008, wires: 0.6 });
-      b.userData.drop = (t) => { b.visible = t > t0 - 0.35; b.position.set(x, lerp(0.75, 0.39, back(ramp(t, t0 - 0.35, 0.6, (v) => v))), 0); b.userData.tick(t); };
+      b.userData.drop = (t) => { b.visible = t > t0 - 0.35; b.position.set(x * 0.84, lerp(0.75, 0.39, back(ramp(t, t0 - 0.35, 0.6, (v) => v))), 0.1); b.userData.tick(t); }; // devant les téléphones qui tombent
       return b;
     };
     const boards = [board(-0.125, 533, at[1], at[3] - at[1] - 0.2, '2025', '#ffb648'), board(0.125, 180, at[4] + 0.3, 1.6, '2027 (prévu)', '#ff6b78')];
@@ -200,10 +200,10 @@ export const scenes = {
     const card = (g, t) => {
       wallpaper(g, ['#060918', '#111a44', '#2a1640']); g.textAlign = 'center';
       const k = back(clamp((t - 0.2) / 0.5)), ring = Math.sin(t * 17) * 0.25 * clamp(1.4 - t);
-      g.save(); g.translate(270, 420); g.rotate(ring); g.scale(k * 1.7, k * 1.7);
+      g.save(); g.translate(270, 250); g.rotate(ring); g.scale(k * 1.5, k * 1.5);
       g.fillStyle = RED; g.beginPath(); g.roundRect(-60, -60, 120, 120, 30); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-32, 20); g.quadraticCurveTo(-22, 10, -22, -8); g.bezierCurveTo(-22, -42, 22, -42, 22, -8); g.quadraticCurveTo(22, 10, 32, 20); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 26, 10, 0, Math.PI); g.fill(); g.restore();
-      g.fillStyle = '#fff'; g.font = '900 78px M'; g.fillText('La Notif', 270, 640); g.fillStyle = '#9aa3bd'; g.font = '600 34px M'; g.fillText('tech & sciences', 270, 700);
-      const done = t > 1.5; g.fillStyle = done ? '#2a3050' : RED; g.beginPath(); g.roundRect(110, 790, 320, 110, 55); g.fill(); g.fillStyle = '#fff'; g.font = '900 44px M'; g.fillText(done ? '✓ Abonné' : 'S’abonner', 270, 860);
+      g.fillStyle = '#fff'; g.font = '900 78px M'; g.fillText('La Notif', 270, 440); g.fillStyle = '#9aa3bd'; g.font = '600 34px M'; g.fillText('tech & sciences', 270, 495);
+      const done = t > 1.5; g.fillStyle = done ? '#2a3050' : RED; g.beginPath(); g.roundRect(110, 545, 320, 110, 55); g.fill(); g.fillStyle = '#fff'; g.font = '900 44px M'; g.fillText(done ? '✓ Abonné' : 'S’abonner', 270, 615);
     };
     const p = phone({ color: '#20242f', screen: card }); p.position.set(0, 0.083, 0);
     const d = dust({ box: [0.6, 0.5, 0.4], at: [0, 0.18, -0.12], size: 0.006, color: '#ffd0b0' });
