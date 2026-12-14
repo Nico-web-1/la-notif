@@ -90,7 +90,7 @@ window.renderFrame = (index, frame, quality = 0.92) => {
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   if (sc.post) { post.render(sc, frame); drawShot(sc, t); }
   else { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.setRenderTarget(null); renderer.setClearColor(sc.background ?? C.night); renderer.render(sc.scene, sc.camera); g.drawImage(renderer.domElement, 0, 0); }
-  sc.overlay?.(g, t, dur);
+  if (!sc.post) sc.overlay?.(g, t, dur); // plans studio : aucun texte incrusté, seuls les sous-titres
   veil(g, sc);
   subtitles(g, meta.subs, t, sc.accent);
   const tr = sc.post ? sc.transition : 'fondu';

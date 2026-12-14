@@ -46,6 +46,10 @@ if video.exists():
                     f"select='{expr}',{UNSAFE},scale=270:480,tile=6x{-(-len(picks) // 6)}:padding=6:color=white",
                     "-frames:v", "1", "-q:v", "3", str(out / "check.jpg")], check=True)
 
+if not meta.get("fiction"):  # règle du propriétaire : seuls les sous-titres et les inscriptions des objets
+    code = "".join(p.read_text() for p in (ROOT / "episodes" / ep).glob("*.js"))
+    need(not re.search(r"\boverlay\b|\.ui\(", code), "texte incrusté interdit : retirer overlay / ui de la scène")
+
 for s in tl["scenes"]:
     for sub in s["subs"]:
         need(len(sub["text"].replace("*", "")) <= 44, f"sous-titre trop long : {sub['text']}")

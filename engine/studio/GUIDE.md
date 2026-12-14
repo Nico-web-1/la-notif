@@ -1,11 +1,17 @@
 # Studio 3D : mode d'emploi
 
+## Règle du propriétaire : aucun texte incrusté
+À l'écran, il n'y a QUE **les sous-titres** (posés par le moteur) et **ce qui est inscrit sur les objets eux-mêmes**.
+Jamais de titre, surtitre, pastille de source, bulle, légende, compteur ni lettres en volume qui flottent. Un chiffre ou un mot important
+se met sur un objet du décor, posé, suspendu ou fixé : écran d'un appareil, étiquette de prix, plaque de socle, afficheur, panneau d'allée,
+page de calendrier, document, emballage. `sign(w, h, draw, { wires, lit, color })` fabrique ces objets (`userData.tick(t)` redessine la face).
+Si une information n'a aucun objet crédible pour la porter, elle reste dans la voix et les sous-titres. Les sources vont dans la légende du post.
+
 Exemple complet (pour comprendre l'API, **jamais à recopier**) : `episodes/demo-studio-telephone/scenes.js`.
 
 ## Une scène
 ```js
-import { THREE, shot, model, surface, mat, mesh, slab, text3d, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng } from '/engine/studio/index.js';
-import { headline, kicker, source, counter, chip, callout } from '/engine/studio/ui.js';
+import { THREE, shot, model, surface, mat, mesh, slab, sign, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng } from '/engine/studio/index.js';
 import { phone, explodedPhone, serverRack, chip as puce, miniPhones } from '/engine/studio/devices.js';
 
 export const scenes = {
@@ -14,7 +20,6 @@ export const scenes = {
     s.add(objet, mirrorFloor());
     s.cam([{ k: 0, pos: [..], look: [..] }, { k: 1, pos: [..], look: [..] }]);   // k = 0..1 dans le plan
     s.on((t) => { /* tout ce qui bouge */ });
-    s.ui((g, t) => { headline(g, [['MOT FORT', '#fff']], { t }); });
     return s;
   },
 };
@@ -35,7 +40,8 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 ## Cadrer (image 1080×1920)
 - Unités en mètres. Objectif par défaut `fov: 32` : à la distance `d`, on voit environ `0,57 d` en hauteur et `0,32 d` en largeur ;
   `3350 / d` pixels par mètre.
-- Le point visé (`look`) apparaît à `y = 960 − lift` (740 par défaut). Titres entre y 250 et 560, sujet entre 500 et 1100, sous-titres à 1110.
+- Le point visé (`look`) apparaît à `y = 960 − lift` (740 par défaut). Sujet entre 300 et 1000, sous-titres à 1110 (bande 1040-1180) :
+  une inscription à lire se place au-dessus de y 1000 (`lift` remonte ou descend tout le plan).
 - Le sujet doit occuper au moins la moitié de la largeur sûre : gros plans, pas de petit objet perdu au milieu.
 - Fonds clairs + objets brillants = image délavée : préfère des fonds sombres ou colorés ; `dof`, `bloom`, `env` se baissent si l'image est laiteuse.
 - `size` = rayon utile de la scène (ombres) : 0,3 pour un objet posé, 2 à 5 pour une pièce.
@@ -47,8 +53,10 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 
 ## Pièges vus au premier essai
 - Une face `DoubleSide` avec du texte se lit en miroir quand elle se retourne : texte en face avant seulement, dos uni.
-- `callout` est borné à la zone sûre : avec un `dy` trop grand il vient recouvrir le surtitre ; vise `dy` vers -170.
-- Étiquettes 2D accrochées à une pile qui pousse : attendre qu'elle ait un peu de hauteur avant d'afficher le chiffre.
+- Une inscription trop large est coupée : toujours passer une largeur maximale à `fillText(texte, x, y, w * 0.9)`.
+- Un panneau posé au niveau du sujet tombe sous les sous-titres : le suspendre au-dessus (`wires`).
+- Un panneau au fond de la scène sort souvent du champ quand la caméra est de biais : le rapprocher et vérifier les trois images.
+- Une face claire sous un soleil fort devient illisible : fond foncé et texte clair, ou `roughness` élevée.
 - Un plan de plus de 4 s doit évoluer (nouvel élément, grande orbite) : sinon il paraît figé.
 
 ## Vérifier

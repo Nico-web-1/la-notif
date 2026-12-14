@@ -1,9 +1,19 @@
 // Vidéo de démonstration du studio 3D (non publiée) : prix des smartphones 2027 (prévision IDC).
-import { THREE, shot, model, surface, mat, mesh, slab, text3d, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng, W, SAFE } from '/engine/studio/index.js';
-import { headline, kicker, source, chip, callout } from '/engine/studio/ui.js';
+import { THREE, shot, model, surface, mat, mesh, slab, sign, floor, mirrorFloor, dust, canvasTexture, ramp, inOut, clamp, lerp, back, rng } from '/engine/studio/index.js';
 import { phone, explodedPhone, serverRack, chip as ramChip, miniPhones, wallpaper } from '/engine/studio/devices.js';
 
-const ORANGE = '#ff8a2a', RED = '#ff4d3d', YELLOW = '#ffd54a';
+const RED = '#ff4d3d', YELLOW = '#ffd54a';
+
+// piles de pièces qui montent : [x, z] de chaque pile
+function coinPiles(spots, n, start, step) {
+  const R = rng(52), gold = mat.metal('#f2b93b', 0.26), disc = new THREE.CylinderGeometry(0.014, 0.014, 0.0032, 40), g = new THREE.Group();
+  const list = Array.from({ length: n }, (_, i) => {
+    const [x, z] = spots[i % spots.length], m = mesh(disc, gold); g.add(m);
+    return { m, x: x + (R() - 0.5) * 0.004, z: z + (R() - 0.5) * 0.004, y: 0.0017 + Math.floor(i / spots.length) * 0.0033, born: start + i * step, spin: (R() - 0.5) * 7 };
+  });
+  g.userData.tick = (t) => list.forEach((c) => { const u = clamp((t - c.born) / 0.4); c.m.visible = u > 0; c.m.position.set(c.x, c.y + (1 - u * u) * 0.3, c.z); c.m.rotation.set((1 - u) * c.spin, 0, (1 - u) * c.spin * 0.6); });
+  return g;
+}
 
 // écran : une courbe de prix qui grimpe
 const priceScreen = (g, t) => {
@@ -28,97 +38,100 @@ export const scenes = {
     const s = await shot({ hdri: 'studio_small_08', env: 0.55, bg: ['#04050a', '#0d1022', 'rgba(255,110,40,.20)'], size: 0.3, transition: 'cut', dof: 0.7,
       sun: { pos: [0.8, 1.4, 1], color: '#ffe4cc', intensity: 2 }, rim: { pos: [-1, 0.5, -0.8], color: '#ff6a2a', intensity: 4 } });
     const p = phone({ color: '#c46a3c', screen: priceScreen }), d = dust({ box: [0.7, 0.6, 0.5], at: [0, 0.2, -0.1], size: 0.005, color: '#ffc9a0' });
-    s.add(p, mirrorFloor({ size: 6, tint: '#06060c', reflect: 0.28 }), d);
+    const coins = coinPiles([[-0.062, 0.03], [0.064, 0.015], [0.082, -0.03], [-0.084, -0.02]], 44, 0.7, 0.045);
+    s.add(p, coins, mirrorFloor({ size: 6, tint: '#06060c', reflect: 0.28 }), d);
+    s.on((t) => coins.userData.tick(t));
     s.on((t) => { p.position.set(0, 0.084 + Math.sin(t * 2) * 0.002, 0); p.rotation.y = lerp(Math.PI * 1.15, -0.28, inOut(t / 1.7)) + t * 0.04; p.userData.tick(t); d.userData.update(t); });
-    s.cam([{ k: 0, pos: [-0.16, 0.06, 0.42], look: [0, 0.11, 0], roll: -0.12 }, { k: 0.55, pos: [0.02, 0.15, 0.66], look: [0, 0.145, 0] }, { k: 1, pos: [0.05, 0.165, 0.64], look: [0, 0.143, 0] }]);
-    s.ui((g, t) => headline(g, [['TON PROCHAIN', '#fff'], ['TÉLÉPHONE', '#fff'], ['PLUS CHER ?', ORANGE]], { y: 320, t: t - 0.15, align: 'center', size: 94 }));
+    s.cam([{ k: 0, pos: [-0.16, 0.06, 0.42], look: [0, 0.11, 0], roll: -0.12 }, { k: 0.55, pos: [0.02, 0.15, 0.66], look: [0, 0.098, 0] }, { k: 1, pos: [0.07, 0.17, 0.6], look: [0, 0.096, 0] }]);
     return s;
   },
 
-  // 2. Le prix : une table, un téléphone, et « 682 $ » en volume qui surgit.
+  // 2. Le prix : la fiche IDC sur la table, puis une grande étiquette de prix qui tombe au bout de son fil.
   prix: async (at) => {
-    const s = await shot({ hdri: 'brown_photostudio_02', env: 0.6, bg: 'hdri', bgBlur: 0.45, bgIntensity: 0.22, size: 0.6, transition: 'whip', accent: YELLOW, lift: 300,
+    const s = await shot({ hdri: 'brown_photostudio_02', env: 0.6, bg: 'hdri', bgBlur: 0.45, bgIntensity: 0.22, size: 0.6, transition: 'whip', accent: YELLOW, lift: 200,
       sun: { pos: [-1, 1.6, 0.9], color: '#ffd9b0', intensity: 2.4 } });
     const wood = await surface('wood_table_001', { repeat: 2.5 });
-    const [plant, lamp] = await Promise.all([model('potted_plant_01', { at: [-0.5, 0, -1.15], scale: 0.6 }), model('desk_lamp_arm_01', { at: [0.45, 0, -0.8], ry: -2.2, scale: 0.8 })]);
     const p = phone({ color: '#3a3f4b', screen: priceScreen });
-    p.rotation.set(-0.12, 0.35, 0); p.position.set(-0.075, 0.081, 0.13);
-    const price = await text3d('682 $', { size: 0.058, depth: 0.026, material: new THREE.MeshPhysicalMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 1 }), side: mat.plastic('#8a3b10', 0.35) });
-    price.position.set(0, -0.2, 0.05);
-    const card = mesh(slab(0.15, 0.1, 0.004, 0.006), mat.plastic('#f4f1ea', 0.5)), label = mesh(new THREE.PlaneGeometry(0.14, 0.092), new THREE.MeshStandardMaterial({ roughness: 0.6, map: canvasTexture(700, 460, (g) => {
-      g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 700, 460); g.fillStyle = '#10142a'; g.textAlign = 'center'; g.font = '900 120px M'; g.fillText('IDC', 350, 170); g.font = '600 52px M'; g.fillText('Prévision', 350, 268); g.fillStyle = '#c6461a'; g.font = '900 130px M'; g.fillText('2027', 350, 400); }) }), [0, 0, 0.0028]);
-    const stand = new THREE.Group(); stand.add(card, label); stand.position.set(0.085, 0.052, 0.12); stand.rotation.set(-0.18, -0.35, 0);
-    const arrow = arrowUp(RED); arrow.position.set(0.035, 0, -0.14); arrow.rotation.y = -0.2;
-    const R = rng(52), gold = mat.metal('#f2b93b', 0.26), disc = new THREE.CylinderGeometry(0.014, 0.014, 0.0032, 40);
-    const coins = Array.from({ length: 46 }, (_, i) => {
-      const pile = i % 4, x = [-0.13, -0.09, 0.1, 0.135][pile], z = [0.1, 0.16, 0.17, 0.11][pile];
-      return { m: mesh(disc, gold), x: x + (R() - 0.5) * 0.004, z: z + (R() - 0.5) * 0.004, y: 0.0017 + Math.floor(i / 4) * 0.0033, born: at[2] + 0.35 + i * 0.085, spin: (R() - 0.5) * 7 };
-    });
-    s.add(floor(wood), plant, lamp, p, stand, price, arrow, ...coins.map((c) => c.m));
-    s.on((t) => coins.forEach((c) => { const u = clamp((t - c.born) / 0.4); c.m.visible = u > 0; c.m.position.set(c.x, c.y + (1 - u * u) * 0.3, c.z); c.m.rotation.set((1 - u) * c.spin, 0, (1 - u) * c.spin * 0.6); }));
+    p.rotation.set(-0.12, 0.4, 0); p.position.set(-0.085, 0.081, -0.08);
+    const card = sign(0.15, 0.1, (g, t, w, h) => {
+      g.fillStyle = '#14245c'; g.fillRect(0, 0, w, h); g.textAlign = 'center';
+      g.fillStyle = '#fff'; g.font = '900 130px M'; g.fillText('IDC', w / 2, h * 0.38); g.font = '600 52px M'; g.fillText('Prévision', w / 2, h * 0.58); g.fillStyle = '#ffd54a'; g.font = '900 140px M'; g.fillText('2027', w / 2, h * 0.9);
+    }, { color: '#2a3b7a', roughness: 0.8 });
+    card.position.set(0.035, 0.052, 0.1); card.rotation.set(-0.18, -0.25, 0);
+    // étiquette de prix : carton, œillet et fil ; l'autocollant de hausse vient s'y coller
+    const tag = new THREE.Group(), body = sign(0.17, 0.104, (g, t, w, h) => {
+      g.fillStyle = '#f6efe0'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#10142a'; g.font = '900 190px M'; g.fillText('682 $', w / 2, h * 0.62);
+      g.font = '600 44px M'; g.fillStyle = '#6a6f80'; g.fillText('smartphone · moyenne 2027', w / 2, h * 0.84, w * 0.86);
+    }, { color: '#e8dcc2', roughness: 0.75, depth: 0.004 });
+    const eye = mesh(new THREE.TorusGeometry(0.006, 0.0016, 10, 30), mat.metal('#d9b25c', 0.3), [0, 0.04, 0.0035]);
+    const wire = mesh(new THREE.CylinderGeometry(0.0006, 0.0006, 0.5, 8), mat.matte('#d8cfc0', 0.6), [0, 0.29, 0.002]);
+    body.position.y = -0.04; eye.position.y -= 0.04; wire.position.y -= 0.04; tag.add(body, eye, wire);
+    const sticker = sign(0.068, 0.034, (g, t, w, h) => { g.fillStyle = RED; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '900 170px M'; g.fillText('+16 %', w / 2, h * 0.7); }, { color: RED, depth: 0.003 });
+    sticker.position.set(0.05, -0.104, 0.009); sticker.rotation.z = -0.14; tag.add(sticker);
+    const arrow = arrowUp(RED); arrow.position.set(0.125, 0, -0.04); arrow.rotation.y = -0.25;
+    const coins = coinPiles([[-0.092, 0.07], [-0.062, 0.11], [0.072, 0.09], [0.1, 0.05]], 48, at[2] + 0.3, 0.08);
+    s.add(floor(wood), p, card, tag, arrow, coins);
     s.on((t) => {
-      p.userData.tick(t + 2);
-      const out = ramp(t, at[2] - 0.15, 0.55, inOut);
-      p.position.x = -0.075 - out * 0.45; stand.position.x = 0.085 + out * 0.45;
-      price.position.y = lerp(-0.14, 0.004, back(ramp(t, at[2], 0.7, (x) => x))); price.visible = t > at[2]; price.rotation.y = Math.sin(t * 0.8) * 0.08;
-      const a = back(ramp(t, at[3], 0.5, (x) => x)); arrow.scale.setScalar(Math.max(a, 1e-4) * 1.25); arrow.visible = t > at[3]; arrow.position.y = 0.055 + Math.sin(t * 5) * 0.004;
+      p.userData.tick(t + 2); coins.userData.tick(t);
+      const out = ramp(t, at[2] - 0.2, 0.5, inOut);
+      card.position.x = 0.035 + out * 0.5; p.position.x = -0.085 - out * 0.5; card.visible = p.visible = out < 0.99;
+      const drop = back(ramp(t, at[2], 0.8, (x) => x));
+      tag.visible = t > at[2]; tag.position.set(0, lerp(0.5, 0.168, drop), 0.05);
+      tag.rotation.z = Math.sin((t - at[2]) * 4.2) * 0.14 * Math.exp(-(t - at[2]) * 0.55) + Math.sin(t * 1.3) * 0.012; tag.rotation.y = Math.sin(t * 0.9) * 0.16;
+      const stick = ramp(t, at[3], 0.3, (x) => x); sticker.visible = stick > 0; sticker.scale.setScalar(1 + (1 - stick) * 2);
+      const a = back(ramp(t, at[3], 0.5, (x) => x)); arrow.visible = t > at[3]; arrow.scale.setScalar(Math.max(a, 1e-4) * 1.15); arrow.position.y = 0.02 + Math.sin(t * 5) * 0.004;
     });
     const k = (x) => x / 7.9;
-    s.cam([{ k: 0, pos: [0.3, 0.2, 0.78], look: [0.04, 0.075, 0.1], fov: 30 }, { k: k(at[2] - 0.35), pos: [0.08, 0.2, 0.8], look: [0.01, 0.085, 0.1] },
-      { k: k(at[2] + 0.8), pos: [-0.34, 0.4, 1.12], look: [0, 0.04, 0.02] }, { k: 1, pos: [0.3, 0.27, 0.92], look: [0, 0.045, 0.02], ease: (x) => x }]);
-    s.ui((g, t) => {
-      kicker(g, 'SMARTPHONES · 2027', { t, color: ORANGE });
-      headline(g, [['PRIX MOYEN PRÉVU', '#fff', 58]], { y: 350, t: t - at[2] });
-      chip(g, '+16,5 % sur un an', { y: 425, fill: RED, ink: '#fff', t: t - at[3], size: 44 });
-      source(g, 'Source : IDC, prévision mondiale', { t: t - 0.5 });
-    });
+    s.cam([{ k: 0, pos: [0.26, 0.21, 0.86], look: [-0.012, 0.07, 0.04], fov: 30 }, { k: k(at[2] - 0.35), pos: [0.08, 0.2, 0.84], look: [-0.012, 0.075, 0.04] },
+      { k: k(at[2] + 0.8), pos: [-0.24, 0.25, 0.96], look: [0, 0.1, 0.02] }, { k: 1, pos: [0.22, 0.2, 0.86], look: [0, 0.1, 0.02], ease: (x) => x }]);
     return s;
   },
 
   // 3. Infographie physique : un téléphone posé = 10 millions. 53 contre 18.
   duel: async (at) => {
-    const s = await shot({ hdri: 'studio_small_09', env: 0.5, bg: ['#0a0d1c', '#05060d', 'rgba(70,110,255,.22)'], size: 0.5, transition: 'zoom', dof: 0.8,
+    const s = await shot({ hdri: 'studio_small_09', env: 0.5, bg: ['#0a0d1c', '#05060d', 'rgba(70,110,255,.22)'], size: 0.5, transition: 'zoom', dof: 0.8, lift: 130,
       sun: { pos: [0.7, 1.8, 0.8], color: '#ffffff', intensity: 2.4 } });
     const A = miniPhones(53, '#ffab2e'), B = miniPhones(18, '#ff4d5e'), R = rng(8);
     const jitter = Array.from({ length: 53 }, () => [(R() - 0.5) * 0.005, (R() - 0.5) * 0.14, (R() - 0.5) * 0.005]);
     const stack = (group, n, x, start, dur, t) => {
       for (let i = 0; i < n; i++) {
         const born = start + (i / n) * dur, u = clamp((t - born) / 0.32), [jx, jr, jz] = jitter[i];
-        const col = i % 2 ? 1 : -1, y = 0.02 + Math.floor(i / 2) * 0.0092 + (1 - u * u) * 0.38;
+        const col = i % 2 ? 1 : -1, y = 0.085 + Math.floor(i / 2) * 0.0092 + (1 - u * u) * 0.38;
         group.userData.set(i, [x + col * 0.04 + jx, y, jz], jr, u > 0 ? 1 : 0, -Math.PI / 2);
       }
     };
-    const plinth = (x, color) => { const m = mesh(new THREE.CylinderGeometry(0.115, 0.122, 0.015, 64), mat.metal('#232838', 0.3), [x, 0.0075, 0]); const ring = mesh(new THREE.TorusGeometry(0.117, 0.0022, 8, 90), mat.light(color, 2.2), [x, 0.015, 0], false); ring.rotation.x = Math.PI / 2; return [m, ring]; };
-    s.add(A, B, ...plinth(-0.125, '#ffab2e'), ...plinth(0.125, '#ff4d5e'), mirrorFloor({ size: 6, tint: '#05070f', reflect: 0.2 }));
-    s.on((t) => { stack(A, 53, -0.125, at[1], at[3] - at[1] - 0.2, t); stack(B, 18, 0.125, at[4] + 0.3, 1.6, t); });
+    const plinth = (x, color) => { const m = mesh(new THREE.CylinderGeometry(0.115, 0.122, 0.016, 64), mat.metal('#232838', 0.3), [x, 0.072, 0]); const ring = mesh(new THREE.TorusGeometry(0.117, 0.0022, 8, 90), mat.light(color, 2.2), [x, 0.08, 0], false); ring.rotation.x = Math.PI / 2; const foot = mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.064, 64), mat.metal('#161a28', 0.35), [x, 0.032, 0]); return [foot, m, ring]; };
+    // un afficheur suspendu au-dessus de chaque pile, qui descend quand elle commence à monter
+    const board = (x, total, t0, dur, year, color) => {
+      const b = sign(0.17, 0.076, (g, t, w, h) => {
+        g.fillStyle = '#070a14'; g.fillRect(0, 0, w, h); g.textAlign = 'center';
+        const n = Math.round(total * clamp((t - t0) / dur));
+        g.fillStyle = color; g.font = '900 140px M'; g.fillText(t > t0 ? `${n} M` : '—', w / 2, h * 0.58); g.fillStyle = '#c9d1ea'; g.font = '800 54px M'; g.fillText(year, w / 2, h * 0.88);
+      }, { lit: 1.15, depth: 0.008, wires: 0.6 });
+      b.userData.drop = (t) => { b.visible = t > t0 - 0.35; b.position.set(x, lerp(0.75, 0.39, back(ramp(t, t0 - 0.35, 0.6, (v) => v))), 0); b.userData.tick(t); };
+      return b;
+    };
+    const boards = [board(-0.125, 533, at[1], at[3] - at[1] - 0.2, '2025', '#ffb648'), board(0.125, 180, at[4] + 0.3, 1.6, '2027 (prévu)', '#ff6b78')];
+    s.add(A, B, ...boards, ...plinth(-0.125, '#ffab2e'), ...plinth(0.125, '#ff4d5e'), mirrorFloor({ size: 6, tint: '#05070f', reflect: 0.2 }));
+    s.on((t) => { stack(A, 53, -0.125, at[1], at[3] - at[1] - 0.2, t); stack(B, 18, 0.125, at[4] + 0.3, 1.6, t); boards.forEach((b) => b.userData.drop(t)); });
     const k = (x) => x / 10.57;
-    s.cam([{ k: 0, pos: [-0.5, 0.2, 0.75], look: [-0.08, 0.06, 0], fov: 34 }, { k: k(at[1] + 1), pos: [-0.36, 0.42, 1.25], look: [-0.04, 0.15, 0] },
-      { k: k(at[4]), pos: [-0.12, 0.52, 1.68], look: [0, 0.172, 0] }, { k: 1, pos: [0.28, 0.5, 1.6], look: [0, 0.17, 0] }]);
-    s.ui((g, t) => {
-      kicker(g, 'TÉLÉPHONES À MOINS DE 200 $', { t, color: ORANGE });
-      chip(g, '1 téléphone = 10 millions · source IDC', { x: SAFE.left, y: 345, size: 30, fill: '#1b2038', ink: '#fff', t: t - at[1] });
-      const value = (x, v, t0, dur, year, color, top) => {
-        if (t < t0 + 0.25) return;
-        const p = s.project([x, top, 0]), q = s.project([x, -0.02, 0.13]), n = Math.round(v * clamp((t - t0) / dur));
-        g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 20;
-        g.font = '900 80px M'; g.fillStyle = color; g.fillText(`${n} M`, p[0], Math.min(p[1] - 62, 780)); g.font = '800 38px M'; g.fillStyle = '#fff'; g.fillText(year, q[0], Math.min(q[1], 950));
-        g.shadowBlur = 0;
-      };
-      value(-0.125, 533, at[1], at[3] - at[1] - 0.2, '2025', '#ffb648', 0.02 + 27 * 0.0092 * clamp((t - at[1]) / (at[3] - at[1])));
-      value(0.125, 180, at[4] + 0.3, 1.6, '2027 (prévu)', '#ff6b78', 0.02 + 9 * 0.0092 * clamp((t - at[4] - 0.3) / 1.6));
-    });
+    s.cam([{ k: 0, pos: [-0.4, 0.3, 1.12], look: [-0.025, 0.12, 0], fov: 34 }, { k: k(at[1] + 1), pos: [-0.32, 0.43, 1.42], look: [-0.03, 0.17, 0] },
+      { k: k(at[4]), pos: [-0.1, 0.48, 1.52], look: [0, 0.175, 0] }, { k: 1, pos: [0.26, 0.46, 1.44], look: [0, 0.172, 0] }]);
     return s;
   },
 
   // 4. La cause : le téléphone démonté dans une allée de serveurs, la mémoire s'envole vers les baies.
   cause: async (at) => {
     const s = await shot({ hdri: 'studio_small_08', env: 0.55, bg: ['#02040c', '#060a1a', 'rgba(40,120,255,.30)'], size: 2.2, transition: 'flash', accent: YELLOW,
+      lift: 140,
       sun: { pos: [0.5, 1.6, 1], color: '#cfe0ff', intensity: 1.8 }, rim: { pos: [-1, 0.6, -1], color: '#2f7bff', intensity: 3 }, bloom: [0.55, 0.5, 0.8], fog: ['#040817', 5, 17] });
     const p = explodedPhone({ color: '#8d93a3', colors: ['#10205e', '#2e62d9', '#19c3c9'] }); p.scale.setScalar(9); p.position.set(0, 1.15, 0);
     s.add(p, mirrorFloor({ size: 30, tint: '#03050d', reflect: 0.3 }));
     const racks = [];
     for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { const r = serverRack({ seed: i * 2 + side + 3 }); r.position.set(side * 1.12, 0, -1.2 - i * 0.85); r.rotation.y = -side * Math.PI / 2 * 0.86; s.add(r); racks.push(r); }
     for (let i = -2; i <= 2; i++) { const r = serverRack({ seed: 40 + i }); r.position.set(i * 0.7, 0, -7.4); s.add(r); racks.push(r); }
+    const ai = sign(0.95, 0.3, (g, t, w, h) => { g.fillStyle = '#04102e'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#8fc4ff'; g.font = '900 112px M'; g.fillText('SERVEURS IA', w / 2, h * 0.68, w * 0.9); }, { lit: 1.3, depth: 0.05, wires: 1.5 });
+    ai.position.set(-0.4, 2.2, -2.2); s.add(ai);
     const flying = Array.from({ length: 34 }, (_, i) => { const c = ramChip('RAM', { glowColor: '#ffb020' }); s.add(c); return c; });
     const R = rng(31), paths = flying.map((_, i) => ({ born: at[2] - 0.15 + i * 0.07, side: i % 2 ? 1 : -1, y: 0.45 + R() * 0.9, z: -1.5 - R() * 4, spin: 4 + R() * 6 }));
     s.on((t) => {
@@ -132,11 +145,6 @@ export const scenes = {
     });
     const k = (x) => x / 4.3;
     s.cam([{ k: 0, pos: [1.9, 1.45, 4.9], look: [0, 1.12, 0], fov: 34 }, { k: k(at[2]), pos: [1.35, 1.55, 5.3], look: [0, 1.18, 0] }, { k: 1, pos: [0.2, 2.1, 7.4], look: [0, 1.15, -1.5], fov: 36 }], { tremble: 0.0015 });
-    s.ui((g, t) => {
-      kicker(g, 'LA RAISON', { t, color: '#39a0ff' });
-      if (t < at[2]) callout(g, s.project(p.userData.memory), 'MÉMOIRE (RAM)', { dx: -200, dy: -170, t: t - at[1] + 0.15, sub: 'elle manque' });
-      headline(g, [['L’IA LA DÉVORE', '#fff', 84]], { y: 360, t: t - at[2], align: 'center', box: 'rgba(20,70,220,.92)' });
-    });
     return s;
   },
 
@@ -149,17 +157,15 @@ export const scenes = {
       const stand = mesh(new THREE.CylinderGeometry(0.05, 0.05, h, 64), mat.metal('#3a2a32', 0.3), [x, h / 2, z]);
       const p = phone({ color, colors }); p.position.set(x, h + 0.081, z); const a = arrowUp(RED); a.position.set(x, h + 0.175, z); s.add(stand, p, a); return { p, a, h, i };
     });
+    const rate = sign(0.19, 0.068, (g, t, w, h) => { g.fillStyle = RED; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '900 108px M'; g.fillText('+10 à 30 %', w / 2, h * 0.66); }, { color: RED, depth: 0.014, wires: 0.6 });
+    s.add(rate);
+    s.on((t) => { const u = back(ramp(t, at[3] - 0.2, 0.55, (x) => x)); rate.visible = t > at[3] - 0.2; rate.position.set(0, lerp(0.7, 0.37, u), 0); });
     s.add(mirrorFloor({ size: 6, tint: '#14060b', reflect: 0.25 }));
     s.on((t) => items.forEach(({ p, a, h, i }) => {
       p.rotation.y = Math.sin(t * 0.9 + i) * 0.3; const u = ramp(t, at[2] + i * 0.14, 0.55, (x) => x);
       a.visible = u > 0; a.scale.setScalar(Math.max(back(u), 1e-4) * 0.8); a.position.y = h + 0.17 + u * 0.012 + Math.sin(t * 4 + i) * 0.003;
     }));
     s.cam([{ k: 0, pos: [-0.45, 0.2, 0.75], look: [-0.02, 0.2, 0], fov: 30 }, { k: 0.6, pos: [-0.05, 0.33, 1.34], look: [0, 0.22, 0] }, { k: 1, pos: [0.17, 0.31, 1.3], look: [0, 0.22, 0] }]);
-    s.ui((g, t) => {
-      headline(g, [['CHAQUE GRANDE', '#fff', 66], ['MARQUE CONCERNÉE', '#fff', 66]], { y: 290, t: t - at[1] + 0.2, align: 'center', box: '#11152a' });
-      chip(g, '+10 à 30 %', { y: 915, size: 96, fill: RED, ink: '#fff', t: t - at[3] });
-      source(g, 'Attente d’IDC', { y: 830, t: t - at[3] - 0.3 });
-    });
     return s;
   },
 
@@ -183,11 +189,7 @@ export const scenes = {
       if (i === 3) return; const u = clamp((t - (0.35 + i * 0.5)) / 0.55);
       page.rotation.x = -inOut(u) * 2.6; page.position.y = 0.17 - 0.02 * Math.max(0, u - 0.7); page.visible = u < 0.98;
     }));
-    s.cam([{ k: 0, pos: [-0.4, 0.24, 0.98], look: [0.0, 0.15, 0], fov: 30 }, { k: 0.45, pos: [-0.06, 0.27, 1.04], look: [0.01, 0.158, 0.03] }, { k: 1, pos: [0.14, 0.24, 0.96], look: [0.025, 0.148, 0.05] }]);
-    s.ui((g, t) => {
-      headline(g, [['PAS DE RÉPIT', '#fff', 90], ['AVANT MI-2028', YELLOW, 90]], { y: 320, t: t - 0.15, align: 'center' });
-      chip(g, 'PRÉVISION, pas certitude', { y: 510, size: 36, t: t - at[2], fill: '#fff' });
-    });
+    s.cam([{ k: 0, pos: [-0.3, 0.23, 0.82], look: [0.01, 0.11, 0.02], fov: 30 }, { k: 0.45, pos: [-0.02, 0.22, 0.76], look: [0.025, 0.112, 0.04] }, { k: 1, pos: [0.16, 0.18, 0.66], look: [0.035, 0.108, 0.05] }]);
     return s;
   },
 

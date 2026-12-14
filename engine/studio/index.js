@@ -1,12 +1,10 @@
 // Studio La Notif : de vraies scènes 3D (éclairage HDR, matières, ombres, profondeur de champ, caméra animée) + habillage 2D.
 // Unités : mètres (les modèles Poly Haven et les appareils de devices.js sont à l'échelle réelle).
-// Une scène : const s = await shot({...}); s.scene.add(...); s.cam([...]); s.on((t,p,dur)=>{}); s.ui((g,t,dur)=>{}); return s;
+// Une scène : const s = await shot({...}); s.scene.add(...); s.cam([...]); s.on((t,p,dur)=>{}); return s;
+// Aucun texte incrusté : à l'écran il n'y a que les sous-titres (posés par le moteur) et ce qui est inscrit sur les objets.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
-import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
-import { Font } from 'three/addons/loaders/FontLoader.js';
-import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { W, H, SAFE, rng, clamp, easeOut, back, glow } from '/engine/kit.js';
 export { THREE, W, H, SAFE, rng, clamp, easeOut, back, glow };
@@ -69,14 +67,18 @@ export function canvasTexture(w, h, draw) {
   t.redraw(0); return t;
 }
 
-// ---------- texte en volume ----------
-let fontP;
-const loadFont = () => (fontP ??= new TTFLoader().loadAsync('/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff').then((j) => new Font(j)));
-/** Texte Montserrat en 3D, centré en x, base posée sur y=0. `size` = hauteur des capitales en mètres. */
-export async function text3d(str, { size = 0.1, depth = size * 0.3, material = mat.plastic('#ffd54a'), side } = {}) {
-  const g = new TextGeometry(str, { font: await loadFont(), size, depth, curveSegments: 8, bevelEnabled: true, bevelThickness: size * 0.025, bevelSize: size * 0.016, bevelSegments: 3 });
-  g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -depth / 2);
-  const m = mesh(g, side ? [material, side] : material); m.userData.width = b.max.x - b.min.x; return m;
+// ---------- inscriptions sur les objets ----------
+/** Objet plat qui PORTE une inscription (étiquette, plaque, panneau fixé). `draw(g, t, w, h)` dessine la face ; userData.tick(t) la redessine.
+ *  L'objet doit être posé, suspendu ou fixé dans la scène : jamais un panneau flottant qui ferait office de titre. */
+export function sign(w, h, draw, { depth = Math.min(w, h) * 0.08, color = '#1a1d26', lit = 0, roughness = 0.5, wires = 0 } = {}) {
+  const px = 640, py = Math.round(px * h / w), tex = canvasTexture(px, py, (g, t = 0) => draw(g, t, px, py));
+  const face = new THREE.MeshStandardMaterial(lit ? { color: '#000000', emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: lit, roughness } : { map: tex, roughness });
+  const g = new THREE.Group();
+  g.add(mesh(slab(w, h, depth, Math.min(w, h) * 0.08), mat.plastic(color, 0.45)), mesh(new THREE.PlaneGeometry(w * 0.92, h * 0.9), face, [0, 0, depth / 2 + depth * 0.03], false));
+  // wires : longueur des deux câbles de suspension (panneau accroché au plafond)
+  if (wires) for (const x of [-w * 0.36, w * 0.36]) g.add(mesh(new THREE.CylinderGeometry(w * 0.004, w * 0.004, wires, 8), mat.metal('#aab0c0', 0.35), [x, h / 2 + wires / 2, 0], false));
+  g.userData.tick = (t) => tex.redraw(t);
+  return g;
 }
 
 // ---------- décors ----------
@@ -129,7 +131,7 @@ export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation
   }
   if (rim) { const l = new THREE.DirectionalLight(rim.color, rim.intensity); l.position.set(...rim.pos).multiplyScalar(size * 2); scene.add(l); }
 
-  const updates = [], overlays = [], look = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const updates = [], look = new THREE.Vector3();
   let keys = [{ k: 0, pos: [0, size * 0.6, size * 2.2], look: [0, size * 0.25, 0] }], shake = 0.0025;
   const s = {
     scene, camera, post: { exposure, bloom, dof, vignette, grain, saturation, focus: size }, transition, accent, veil: true,
@@ -137,12 +139,6 @@ export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation
     /** caméra : [{k: 0..1 (moment dans le plan), pos, look, fov?, roll?, ease?}], tremblé = respiration d'une caméra portée */
     cam(list, { tremble = 0.0025 } = {}) { keys = list; shake = tremble; return s; },
     on: (f) => (updates.push(f), s),
-    ui: (f) => (overlays.push(f), s),
-    /** position à l'écran d'un point 3D (ou d'un objet) : pour accrocher un repère 2D à un objet */
-    project(p) {
-      if (p.isObject3D) p = p.getWorldPosition(tmp); else p = tmp.set(...p);
-      const v = p.clone().project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z < 1];
-    },
     update(t, p, dur) {
       updates.forEach((f) => f(t, p, dur));
       let i = keys.findIndex((key) => key.k > p); if (i === -1) i = keys.length - 1;
@@ -155,7 +151,6 @@ export async function shot({ hdri: h = 'studio_small_08', env = 0.5, envRotation
       camera.lookAt(look); camera.rotateZ(lerp(a.roll ?? 0, b.roll ?? 0, u)); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
       s.post.focus = d;
     },
-    overlay(g, t, dur) { overlays.forEach((f) => { g.save(); f(g, t, dur); g.restore(); }); },
   };
   return s;
 }

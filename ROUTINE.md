@@ -42,18 +42,21 @@ en 3D, filmées, avec des infographies quand elles apportent quelque chose. Pas 
 - Lis les `storyboard.md` des 6 dernières vidéos (s'il y en a) pour faire AUTRE CHOSE : autre univers, autre accroche, autre type d'infographie,
   autre plan de fin. N'ouvre pas les anciens `scenes.js` pour les recopier.
 - Écris `episodes/<slug>/storyboard.md` : l'idée visuelle de la vidéo en une phrase (l'univers, la palette, la lumière), puis pour chaque plan :
-  le décor et les objets 3D, le mouvement de caméra, ce qui bouge, le texte à l'écran, la transition.
+  le décor et les objets 3D, le mouvement de caméra, ce qui bouge, les inscriptions portées par les objets, la transition.
+- **AUCUN TEXTE INCRUSTÉ (règle du propriétaire, sans exception)** : à l'écran, seulement les sous-titres et ce qui est inscrit sur les objets eux-mêmes
+  (écran, étiquette, plaque, afficheur, panneau fixé ou suspendu, calendrier, document). Ni titre, ni surtitre, ni pastille de source, ni bulle,
+  ni légende, ni compteur, ni lettres qui flottent, y compris sur le premier plan. Les sources vont dans la légende du post.
 - Règles de qualité, pour chaque plan :
   1. Un lieu ou un plateau en 3D (sol, lumière, profondeur) avec des objets modelés. Jamais de texte seul sur un fond uni.
-  2. Test « sans le texte » : l'image raconte encore quelque chose du sujet.
+  2. Test « sans les sous-titres ni les inscriptions » : l'image raconte encore quelque chose du sujet.
   3. La caméra bouge et un élément bouge. Mouvement fort dès la première image.
-  4. Au plus un titre et une ou deux étiquettes. Pas de listes à puces ni de cartes empilées.
+  4. Peu d'inscriptions : un ou deux objets qui en portent, grands et lisibles. Pas de listes ni de cartes empilées.
   5. Une infographie se construit avec des objets (piles, échelle, carte, coupe, éclaté, comparaison de tailles…), inventée pour le sujet.
 
 ## 4. Les visuels : `episodes/<slug>/scenes.js`
 - Lis `engine/studio/GUIDE.md` en entier, puis écris la scène à partir de ton storyboard (`export const scenes = { id: async (at, subs, dur) => shot }`,
   un plan par entrée de `episode.json`). Le dernier plan (`cta`) est une scène originale liée au sujet, qui montre « La Notif » : jamais le même écran de fin.
-- ZONES SÛRES TIKTOK (obligatoire) : tout texte et tout élément important reste entre x 120 et 900, y 250 et 1260 (image 1080x1920).
+- ZONES SÛRES TIKTOK (obligatoire) : toute inscription et tout élément important reste entre x 120 et 900, y 250 et 1260 (image 1080x1920).
   Les sous-titres sont posés par le moteur, centrés à y=1110 : rien d'utile à lire entre y 960 et 1260.
 - Logos : autorisés quand la vidéo compare ou cite des marques. Jamais dessinés à la main : icônes officielles du paquet npm `simple-icons` (CC0),
   voir `episodes/2026-12-09-soir-quitter-icloud-google/`. Pas de reproduction d'un produit précis présenté comme la vraie photo, ni personnage connu, ni visage réel.
