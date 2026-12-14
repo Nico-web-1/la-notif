@@ -34,6 +34,9 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
 - Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
+- Écris pour l'oral : phrases parlées, de longueurs variées, avec des relances. Lis le texte à voix haute dans ta tête avant de valider.
+- Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[amused, energetic]`, `[playful]`, `[curious, storytelling]`),
+  uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Deux ou trois par vidéo, dont une au début de l'accroche, adaptées au sujet (ton sobre si le sujet est grave).
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
 
 ## 3 bis. Direction artistique (avant d'écrire une ligne de code)

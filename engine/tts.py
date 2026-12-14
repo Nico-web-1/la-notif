@@ -1,11 +1,12 @@
-"""Synthèse d'une phrase découpée en morceaux de sous-titres -> (audio mono 24 kHz, [(t0, t1) par morceau])."""
-import base64, hashlib, json, os, pathlib, subprocess
+"""Synthèse d'un texte découpé en morceaux de sous-titres -> (audio mono 24 kHz, [(t0, t1) par morceau])."""
+import base64, hashlib, json, os, pathlib, re, subprocess
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SR = 24000
 API = "https://api.elevenlabs.io"
 _kokoro = None
+TAG = re.compile(r"\[[^\]]*\]\s*")  # indication de jeu (Eleven v3 et v4), jamais affichée
 
 def bounds(a):  # début et fin utiles (sans les silences)
     idx = np.where(np.abs(a) > 0.012)[0]
@@ -45,7 +46,8 @@ def elevenlabs(spoken, cfg):
     lo, hi = bounds(audio)
     spans, off = [], 0
     for s in spoken:
-        spans.append((max(0.0, start[off] - lo / SR), max(0.0, end[off + len(s) - 1] - lo / SR)))
+        skip = re.match(rf"(?:{TAG.pattern})*", s).end()  # le sous-titre part au premier mot, pas à l'indication
+        spans.append((max(0.0, start[off + skip] - lo / SR), max(0.0, end[off + len(s) - 1] - lo / SR)))
         off += len(s) + 1
     return audio[lo:hi], spans
 
@@ -72,4 +74,6 @@ def essai(spoken, cfg):  # TTS=essai : bip minuté sur la longueur du texte, pou
     return (0.1 * np.sin(2 * np.pi * 220 * t)).astype(np.float32), spans
 
 def synth(spoken, cfg):
+    if cfg["tts"] != "elevenlabs" or cfg["elevenlabs_model"] not in ("eleven_v3", "eleven_v4"):
+        spoken = [TAG.sub("", s) for s in spoken]  # les autres voix liraient les indications à haute voix
     return {"elevenlabs": elevenlabs, "kokoro": kokoro, "essai": essai}[cfg["tts"]](spoken, cfg)
