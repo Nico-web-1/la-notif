@@ -59,9 +59,18 @@ if (stills) {
   const queue = tl.scenes.map((s, i) => [s, i]).filter(([s, i]) => !only || only.includes(s.id) || !fs.existsSync(files[i])).sort((a, b) => b[0].frames - a[0].frames);
   // --chunk=N : chaque plan est calculé par tranches de N images (un long plan se partage entre navigateurs ; une tranche finie n'est pas refaite)
   const chunk = Number(process.argv.find((a) => a.startsWith('--chunk='))?.slice(8) ?? Infinity);
-  const parts = queue.flatMap(([s, i]) => Array.from({ length: Math.ceil(s.frames / chunk) || 1 }, (_, p) => ({ s, i, from: p * chunk || 0, to: Math.min(s.frames, (p + 1) * chunk), file: chunk < s.frames ? path.join(OUT, `scene-${i}.part-${p}.mp4`) : files[i] })));
+  // --tranche=k/n : cette machine ne calcule que la k-ième des n parts de chaque plan (rendu réparti, assemblé ensuite)
+  const tranche = process.argv.find((a) => a.startsWith('--tranche='))?.slice(10).split('/').map(Number);
+  const nav = Number(process.argv.find((a) => a.startsWith('--jobs='))?.slice(7) ?? 2);
+  const cut = (a, b, k, n) => a + Math.floor(((b - a) * k) / n);
+  const parts = tranche
+    ? tl.scenes.flatMap((s, i) => {
+        const a = cut(0, s.frames, tranche[0], tranche[1]), b = cut(0, s.frames, tranche[0] + 1, tranche[1]);
+        return Array.from({ length: nav }, (_, j) => ({ s, i, from: cut(a, b, j, nav), to: cut(a, b, j + 1, nav) })).filter((p) => p.to > p.from).map((p) => ({ ...p, file: path.join(OUT, `scene-${i}.from-${String(p.from).padStart(5, '0')}.mp4`) }));
+      })
+    : queue.flatMap(([s, i]) => Array.from({ length: Math.ceil(s.frames / chunk) || 1 }, (_, p) => ({ s, i, from: p * chunk || 0, to: Math.min(s.frames, (p + 1) * chunk), file: chunk < s.frames ? path.join(OUT, `scene-${i}.part-${p}.mp4`) : files[i] })));
   const todo = parts.filter((p) => p.file === files[p.i] || !fs.existsSync(p.file));
-  const jobs = Math.min(Number(process.argv.find((a) => a.startsWith('--jobs='))?.slice(7) ?? 2), todo.length);
+  const jobs = Math.min(nav, todo.length);
   const work = async (w) => {
     while (todo.length) {
       const { s, i, from, to, file } = todo.shift(), tmp = `${file}.tmp.mp4`, t0 = Date.now();
@@ -75,14 +84,16 @@ if (stills) {
   const extra = await Promise.all(Array.from({ length: Math.max(0, jobs - 1) }, open));
   await Promise.all([first, ...extra].slice(0, jobs).map(work));
   await Promise.all(extra.map((w) => w.browser.close()));
-  for (const { s, i } of parts.filter((p) => p.from === 0 && p.file !== files[p.i])) {
-    const list = path.join(OUT, `scene-${i}.parts.txt`);
-    fs.writeFileSync(list, parts.filter((p) => p.i === i).map((p) => `file '${p.file}'`).join('\n'));
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', files[i]]);
+  if (!tranche) {
+    for (const { s, i } of parts.filter((p) => p.from === 0 && p.file !== files[p.i])) {
+      const list = path.join(OUT, `scene-${i}.parts.txt`);
+      fs.writeFileSync(list, parts.filter((p) => p.i === i).map((p) => `file '${p.file}'`).join('\n'));
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', files[i]]);
+    }
+    fs.writeFileSync(path.join(OUT, 'concat.txt'), files.map((f) => `file '${f}'`).join('\n'));
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'concat.txt'), '-i', path.join(OUT, 'audio.wav'),
+      '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', path.join(OUT, `la-notif-${ep}.mp4`)]);
   }
-  fs.writeFileSync(path.join(OUT, 'concat.txt'), files.map((f) => `file '${f}'`).join('\n'));
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'concat.txt'), '-i', path.join(OUT, 'audio.wav'),
-    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', path.join(OUT, `la-notif-${ep}.mp4`)]);
 }
 // personne ne relit : la moindre erreur JavaScript doit faire échouer le rendu
 if (errors.length) { console.log('ERREURS:', [...new Set(errors)].join('\n')); process.exitCode = 2; }

@@ -1,0 +1,103 @@
+# Rendu réparti : chaque machine calcule une tranche des images, une dernière assemble la vidéo.
+# Se déclenche quand .github/rendu.json change sur studio3d. Résultat poussé sur la branche rendu-essai.
+name: rendu
+on:
+  push:
+    branches: [studio3d]
+    paths: ['.github/rendu.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      episode: ${{ steps.lire.outputs.episode }}
+      machines: ${{ steps.lire.outputs.machines }}
+      tranches: ${{ steps.lire.outputs.tranches }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: lire
+        run: |
+          echo "episode=$(jq -r .episode .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "machines=$(jq -r .machines .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "tranches=$(jq -c '[range(.machines)]' .github/rendu.json)" >> "$GITHUB_OUTPUT"
+  calcul:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tranche: ${{ fromJSON(needs.plan.outputs.tranches) }}
+    env:
+      EPISODE: ${{ needs.plan.outputs.episode }}
+      MACHINES: ${{ needs.plan.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          pip install --quiet numpy scipy soundfile
+      - name: Calculer la tranche
+        run: |
+          python3 engine/muet.py "episodes/$EPISODE" "out/$EPISODE"
+          node engine/render.mjs "$EPISODE" --tranche=${{ matrix.tranche }}/$MACHINES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tranche-${{ matrix.tranche }}
+          path: out/${{ env.EPISODE }}/scene-*.from-*.mp4
+          retention-days: 1
+  assemblage:
+    needs: [plan, calcul]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      EPISODE: ${{ needs.plan.outputs.episode }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          pip install --quiet numpy scipy soundfile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tranche-*
+          path: out/${{ env.EPISODE }}
+          merge-multiple: true
+      - name: Assembler et ajouter le son
+        run: |
+          python3 engine/muet.py "episodes/$EPISODE" "out/$EPISODE"
+          cd "out/$EPISODE"
+          for i in $(seq 0 $(( $(jq '.scenes | length' timeline.json) - 1 ))); do
+            ls scene-$i.from-*.mp4 | sort | sed "s/^/file '/; s/$/'/" > liste-$i.txt
+            ffmpeg -y -loglevel error -f concat -safe 0 -i liste-$i.txt -c copy scene-$i.mp4
+          done
+          cd ../..
+          node engine/render.mjs "$EPISODE" --only=rien
+      - name: Publier le résultat sur la branche rendu-essai
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+            --jq '[.jobs[] | select(.completed_at != null) | {nom: .name, debut: .started_at, fin: .completed_at, processeurs: 4}]' > /tmp/durees.json
+          cp "out/$EPISODE/la-notif-$EPISODE.mp4" /tmp/video.mp4
+          git config user.name "rendu" && git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan rendu-essai && git rm -rfq --cached . 
+          mkdir -p resultat && cp /tmp/video.mp4 "resultat/$EPISODE.mp4" && cp /tmp/durees.json resultat/durees.json
+          git add -f resultat && git commit -qm "Rendu $EPISODE (exécution $GITHUB_RUN_ID)"
+          git push -qf origin rendu-essai
