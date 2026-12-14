@@ -1,9 +1,9 @@
-# Rendu réparti : chaque machine calcule une tranche des images, une dernière assemble la vidéo.
-# Se déclenche quand .github/rendu.json change sur studio3d. Résultat poussé sur la branche rendu-essai.
+# Rendu réparti : chaque machine calcule une tranche des images, une dernière les assemble (sans le son).
+# Se déclenche quand .github/rendu.json change (voir engine/distant.sh). Résultat : branche resultat-<creneau>.
 name: rendu
 on:
   push:
-    branches: [studio3d]
+    branches: [main, studio3d]
     paths: ['.github/rendu.json']
 permissions:
   contents: read
@@ -13,20 +13,23 @@ jobs:
     outputs:
       episode: ${{ steps.lire.outputs.episode }}
       machines: ${{ steps.lire.outputs.machines }}
+      creneau: ${{ steps.lire.outputs.creneau }}
       tranches: ${{ steps.lire.outputs.tranches }}
     steps:
       - uses: actions/checkout@v4
       - id: lire
         run: |
+          jq -e '(.episode | test("^[A-Za-z0-9._-]+$")) and (.creneau | test("^[a-z]+$")) and (.machines | type == "number")' .github/rendu.json
           echo "episode=$(jq -r .episode .github/rendu.json)" >> "$GITHUB_OUTPUT"
           echo "machines=$(jq -r .machines .github/rendu.json)" >> "$GITHUB_OUTPUT"
+          echo "creneau=$(jq -r .creneau .github/rendu.json)" >> "$GITHUB_OUTPUT"
           echo "tranches=$(jq -c '[range(.machines)]' .github/rendu.json)" >> "$GITHUB_OUTPUT"
   calcul:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         tranche: ${{ fromJSON(needs.plan.outputs.tranches) }}
     env:
@@ -36,18 +39,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
       - name: Installer
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm ci --no-audit --no-fund
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
-          pip install --quiet numpy scipy soundfile
       - name: Calculer la tranche
         run: |
-          python3 engine/muet.py "episodes/$EPISODE" "out/$EPISODE"
+          mkdir -p "out/$EPISODE" && cp "episodes/$EPISODE/timeline.json" "out/$EPISODE/timeline.json"
           node engine/render.mjs "$EPISODE" --tranche=${{ matrix.tranche }}/$MACHINES
       - uses: actions/upload-artifact@v4
         with:
@@ -59,46 +59,31 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: read
     env:
       EPISODE: ${{ needs.plan.outputs.episode }}
-      GH_TOKEN: ${{ github.token }}
+      CRENEAU: ${{ needs.plan.outputs.creneau }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - name: Installer
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          npm ci --no-audit --no-fund
-          npm install --no-save --no-audit --no-fund playwright@1.63.0
-          npx playwright install --with-deps chromium
-          pip install --quiet numpy scipy soundfile
       - uses: actions/download-artifact@v4
         with:
           pattern: tranche-*
-          path: out/${{ env.EPISODE }}
+          path: tranches
           merge-multiple: true
-      - name: Assembler et ajouter le son
+      - name: Assembler
         run: |
-          python3 engine/muet.py "episodes/$EPISODE" "out/$EPISODE"
-          cd "out/$EPISODE"
-          for i in $(seq 0 $(( $(jq '.scenes | length' timeline.json) - 1 ))); do
-            ls scene-$i.from-*.mp4 | sort | sed "s/^/file '/; s/$/'/" > liste-$i.txt
-            ffmpeg -y -loglevel error -f concat -safe 0 -i liste-$i.txt -c copy scene-$i.mp4
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          cd tranches
+          : > tout.txt
+          for i in $(seq 0 $(( $(jq '.scenes | length' "../episodes/$EPISODE/timeline.json") - 1 ))); do
+            ls scene-$i.from-*.mp4 | sort | sed "s/^/file '/; s/$/'/" >> tout.txt
           done
-          cd ../..
-          node engine/render.mjs "$EPISODE" --only=rien
-      - name: Publier le résultat sur la branche rendu-essai
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
-            --jq '[.jobs[] | select(.completed_at != null) | {nom: .name, debut: .started_at, fin: .completed_at, processeurs: 4}]' > /tmp/durees.json
           # GitHub refuse les fichiers de plus de 100 Mo : débit plafonné (≈ 50 Mo pour 45 s)
-          ffmpeg -y -loglevel error -i "out/$EPISODE/la-notif-$EPISODE.mp4" -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/video.mp4
+          ffmpeg -y -loglevel error -f concat -safe 0 -i tout.txt -c:v libx264 -preset slow -crf 19 -maxrate 9M -bufsize 18M -pix_fmt yuv420p /tmp/images.mp4
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 /tmp/images.mp4)" = "$(jq '[.scenes[].frames] | add' "../episodes/$EPISODE/timeline.json")"
+      - name: Publier sur la branche resultat
+        run: |
           git config user.name "rendu" && git config user.email "actions@users.noreply.github.com"
-          git checkout --orphan rendu-essai && git rm -rfq --cached . 
-          mkdir -p resultat && cp /tmp/video.mp4 "resultat/$EPISODE.mp4" && cp /tmp/durees.json resultat/durees.json
-          git add -f resultat && git commit -qm "Rendu $EPISODE (exécution $GITHUB_RUN_ID)"
-          git push -qf origin rendu-essai
+          git checkout -q --orphan resultat && git rm -rfq --cached .
+          mkdir -p resultat && cp /tmp/images.mp4 resultat/images.mp4
+          git add -f resultat && git commit -qm "Rendu $EPISODE $GITHUB_SHA"
+          git push -qf origin "resultat:resultat-$CRENEAU"

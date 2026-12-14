@@ -59,7 +59,29 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 - Une face claire sous un soleil fort devient illisible : fond foncé et texte clair, ou `roughness` élevée.
 - Un plan de plus de 4 s doit évoluer (nouvel élément, grande orbite) : sinon il paraît figé.
 
+## Rendu poussé (obligatoire pour La Notif)
+Chaque image est la moyenne de 24 à 32 sous-images : vrai flou d'objectif et de mouvement, ombres douces, ombres de contact, reflets diffus.
+```js
+const s = await shot({
+  beauty: { samples: 24, apertureRel: 0.006, sunSize: 0.2, gloss: 0.012, shutter: 0.3 },
+  sky: { color: '#c9d4ff', intensity: 0.6 },          // lumière d'ambiance qui projette les ombres de contact
+  light: softbox(PRESETS.cyan, '#02030a'), env: 0.45, // voir fx.js
+  ...
+});
+```
+- `apertureRel` = ouverture proportionnelle à la distance de mise au point (le point visé par la caméra). 0,003 à 0,004 pour un décor profond ou une
+  inscription loin derrière le sujet ; 0,006 à 0,009 pour un gros plan sur un objet. Un texte à lire doit rester net : vérifie-le sur `still-*.jpg`.
+- `samples: 32` quand des objets détaillés passent vite (sinon ils se répètent en échos) ; préfère aussi des mouvements un peu plus lents.
+- Les options `blur` et `dof` sont sans effet ici.
+
+Outils (`engine/studio/`) :
+- `fx.js` : `softbox(PRESETS…)` (éclairage et reflets), `beams()` (faisceaux), `swarm(geo, matière, n, place)` (milliers d'objets), `sparks(n, move)` (étincelles).
+- `coins.js` : `struckCoin(rayon, épaisseur)` → pièces frappées en relief. Le même principe (relief et gravures dessinés sur un canvas, en `bumpMap`)
+  vaut pour toute matière : c'est ce détail qui fait la différence, plus que le nombre d'échantillons.
+- `physics.js` : `await rain({...})` simulation d'objets qui tombent et s'empilent (exemple : `episodes/essai-plaque/scenes.js`).
+- Tout nouvel outil utile s'ajoute ici.
+
 ## Vérifier
 `node engine/render.mjs <slug> --stills` écrit `out/<slug>/storyboard.jpg` (début, milieu, fin de chaque plan) ; `--only=prix,cta` pour quelques plans.
-Compte environ 2 à 3 s par image au rendu final, deux plans en parallèle : 30 à 50 minutes pour 40 s de vidéo.
-Un plan trop lourd (> 4 s par image) : moins d'objets qui projettent des ombres, pas de second miroir, instances.
+La durée affichée est celle d'une image : en rendu poussé compte 10 à 30 s ici ; au-delà de 60 s, allège (moins d'objets qui projettent des ombres,
+un seul miroir, instances). Les images finales sont calculées sur des machines distantes (`engine/distant.sh`, voir ROUTINE.md).

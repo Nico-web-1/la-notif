@@ -28,7 +28,7 @@ async function open() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(`http://localhost:${server.address().port}/engine/index.html?ep=${ep}`);
+  await page.goto(`http://localhost:${server.address().port}/engine/index.html?ep=${ep}${process.argv.includes('--rapide') ? '&rapide=1' : ''}`);
   try { await page.waitForFunction(() => window.timeline, null, { timeout: 420000 }); }
   catch { console.error([...errors, ...assetErrors].join('\n')); process.exit(1); }
   const frame = async (i, f) => Buffer.from(await page.evaluate(([i, f]) => window.renderFrame(i, f), [i, f]), 'base64');
