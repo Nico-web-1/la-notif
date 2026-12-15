@@ -56,6 +56,11 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
 - 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre (5 à 10 en général).
+- **Parle au spectateur, au « tu », le plus possible (demande du propriétaire du 15 décembre).** Chaque fait est ramené à LUI : « ta connexion internet », « ton téléphone »,
+  « ton forfait », « tes données », « ta batterie », « ta facture », « tu paies », « tu reçois », « ça te concerne ». Exemple : pas « 99 % du trafic Internet passe par des câbles »
+  mais « 99 % de ta connexion passe par des câbles au fond de l'océan ». Pas « les utilisateurs d'iPhone », mais « toi qui as un iPhone ». Pas de « on » ni de « les gens » quand
+  « tu » est possible. Au moins une phrase sur deux contient « tu », « ton », « ta » ou « tes », accroche et dernière phrase comprises. Si le sujet semble lointain
+  (une sonde, un satellite), trouve le lien avec lui : ce que ça change pour son téléphone, son argent, son quotidien, et dis-le. Reste exact : ne prétends pas qu'un fait le touche s'il ne le touche pas.
 - **Accroche (règle du propriétaire du 15 décembre, appuyée sur les statistiques TikTok : les spectateurs décrochent en moyenne vers 5 s) :**
   1. La première phrase fait 8 mots au plus (environ 2 s) : un **chiffre énorme** ou une **question concrète** (« Pourquoi… », « Combien… »), jamais un contexte
      (pas de « Le cabinet X prévoit… », « Selon une étude… » : le chiffre d'abord, la source ensuite).
