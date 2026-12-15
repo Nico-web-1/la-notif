@@ -1,0 +1,14 @@
+{
+ "slug": "essai-animaux",
+ "title": "Essai animaux peluche",
+ "caption": "Essai visuel, non publié.",
+ "sources": [],
+ "muet": {
+  "scenes": [
+   {"id": "quatre", "dur": 4.0, "subs": [[0.2, 1.8, "Ils *t’attendent*"], [1.9, 3.8, "tous les *soirs*."]]},
+   {"id": "triste", "dur": 4.0, "subs": [[0.2, 1.8, "Sa gamelle est *vide*,"], [1.9, 3.8, "il *espère* toujours."]]}
+  ],
+  "impacts": [2.0],
+  "montees": []
+ }
+}
