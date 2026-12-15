@@ -20,10 +20,10 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   scientifiques médiatisés). Repère-les d'abord : recherches web sur l'actualité du jour (français puis anglais), ce qui domine les sites généralistes et les réseaux.
   Un sujet de niche, même fascinant, passe après une actu que des millions de gens ont vue passer. Les faits intemporels ne servent que si aucune actu tendance ne tient.
   Lien avec les chiffres TikTok (36 vidéos, nov.-déc.) : les mieux regardées étaient des questions concrètes ou de gros chiffres sur des objets connus de tous.
-- **UNE VIDÉO SUR TROIS EST « ÉMOTION » (essai voulu par le propriétaire le 15 décembre) : trois thèmes, LA PEUR, L'ARGENT, L'AMOUR.** Pour savoir si c'est le tour :
-  regarde les DEUX dernières lignes de `historique.md`. Si aucune des deux ne commence par `[ÉMOTION` dans la colonne Sujet, cette vidéo est « émotion » ;
-  sinon, sujet normal (actu tendance, règle ci-dessus). Thème : prends celui des trois qui n'a pas servi depuis le plus longtemps (regarde les `[ÉMOTION·PEUR]`,
-  `[ÉMOTION·ARGENT]`, `[ÉMOTION·AMOUR]` de l'historique ; au tout début, ordre PEUR, ARGENT, AMOUR). Le thème est l'émotion, le sujet reste la technologie.
+- **TOUTES LES VIDÉOS SONT « ÉMOTION » (décision du propriétaire du 15 décembre, pour tester à fond) : trois thèmes, LA PEUR, L'ARGENT, L'AMOUR.**
+  Chaque vidéo prend l'actualité tendance (règle ci-dessus) sous l'angle d'un de ces trois thèmes. Thème : prends celui des trois qui n'a pas servi depuis le plus longtemps
+  (regarde les `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]`, `[ÉMOTION·AMOUR]` de `historique.md` ; au tout début, ordre PEUR, ARGENT, AMOUR). Si aucune actu tendance ne tient pour ce thème,
+  prends le suivant dans l'ordre plutôt que de forcer un sujet faible. Le thème est l'émotion, le sujet reste la technologie.
   Mêmes règles que toutes les vidéos : accroche en 8 mots, plan-choc, bruitages.
   - **PEUR** : arnaques par SMS ou appel, faux sites, clonage de voix, fuites de données, piratage, « mon téléphone m'écoute-t-il ? », ce que savent vos applications.
     Ton factuel, jamais alarmiste. Donne l'état des faits et ce que recommandent les organismes officiels (en les citant) ; n'explique JAMAIS à un spectateur comment réaliser
@@ -37,8 +37,8 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
     aux plus de 18 ans et le sort du fil « Pour toi », donc de la diffusion. Dis « dépendance », « habitude », « boucle de récompense ».
   - Ton factuel et bienveillant : aucun conseil de santé, aucun diagnostic, rien qui culpabilise ; pas de généralité sur les hommes ou les femmes ; pas de particulier nommé
     (une victime d'arnaque non plus) ; pas de scène de violence conjugale ; pas de mineur à l'image. Une étude se présente comme une étude (qui, combien de personnes).
-  - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer leur temps regardé aux autres
-    (le propriétaire suit les statistiques TikTok).
+  - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer les thèmes entre eux
+    et aux vidéos d'avant le 16 décembre (le propriétaire suit les statistiques TikTok).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
   Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
   proximité avec le spectateur, force visuelle en 3D, fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
