@@ -34,7 +34,7 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
   `ExtrudeGeometry`, `LatheGeometry`, `TubeGeometry`, `slab()`, instances, `MeshPhysicalMaterial` (métal, verre, vernis). Vise la silhouette juste
   et les détails (chanfreins, joints, vis, gravures) ; des sphères et des cylindres empilés font jouet. Mets-le dans `episodes/<slug>/objets.js` ;
   s'il resservira, dans `engine/studio/` (ajout seulement).
-- **Animaux de compagnie** (`engine/studio/animaux.js`, rien de tel dans la bibliothèque) : `animal('chiot'|'chaton'|'hamster'|'cochon', { at, ry, taille, humeur: 'content'|'triste'|'curieux', look })`
+- **Animaux de compagnie**, pour les vidéos qui en parlent (environ une sur quatre, voir ROUTINE.md ; `engine/studio/animaux.js`, rien de tel dans la bibliothèque) : `animal('chiot'|'chaton'|'hamster'|'cochon', { at, ry, taille, humeur: 'content'|'triste'|'curieux', look })`
   renvoie un groupe en style peluche (poil suggéré, grands yeux brillants). Appelle `bête.userData.tick(t)` dans `s.on` : respiration, clignements, oreilles, queue, regard.
   `bête.userData.regard = [x, y, z]` fait regarder un point du monde (écran, gamelle, porte). `triste` : tête basse, oreilles tombantes, queue immobile (pitié) ; `curieux` : tête penchée.
   Taille réelle par défaut (chiot 0,30 m, chaton 0,24, hamster 0,075, cochon d'Inde 0,10) ; en cadre vertical, au plus 3 animaux par plan, rapprochés, caméra à hauteur des yeux (z ≈ 0,9 à 1,5 m).

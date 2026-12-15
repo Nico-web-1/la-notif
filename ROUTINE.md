@@ -39,15 +39,16 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
     (une victime d'arnaque non plus) ; pas de scène de violence conjugale ; pas de mineur à l'image. Une étude se présente comme une étude (qui, combien de personnes).
   - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer les thèmes entre eux
     et aux vidéos d'avant le 16 décembre (le propriétaire suit les statistiques TikTok).
-- **UN ANIMAL MIGNON À L'IMAGE DANS CHAQUE VIDÉO (demande du propriétaire du 15 décembre).** Uniquement des animaux qu'on a chez soi : chien/chiot, chat/chaton, hamster, cochon d'Inde
-  (le lapin, le furet ou d'autres se modélisent à la main, sur le même modèle). On les voit à l'image, en 3D, jamais en photo ni en vidéo réelle.
+- **DE TEMPS EN TEMPS, UNE VIDÉO AVEC DES ANIMAUX MIGNONS (demande du propriétaire du 15 décembre, précisée à 14 h 18 : PAS dans chaque vidéo).** Uniquement des animaux qu'on a chez soi :
+  chien/chiot, chat/chaton, hamster, cochon d'Inde (le lapin, le furet ou d'autres se modélisent à la main, sur le même modèle). On les voit à l'image, en 3D, jamais en photo ni en vidéo réelle.
+  0. **Fréquence : environ une vidéo sur quatre.** Compte les `+ANIMAL` de `historique.md` : s'il y en a eu dans les 3 dernières vidéos, il n'y en a PAS cette fois. Sinon, fais-en une seulement si une actu
+     tech × animaux vraie et forte existe (voir 2) ; à défaut, pas d'animal, on ne force rien. Les autres vidéos n'en contiennent pas.
   1. **Fabrication** : `import { animal } from '/engine/studio/animaux.js'` (voir « Animaux » dans `engine/studio/GUIDE.md`) : `animal('chiot'|'chaton'|'hamster'|'cochon', { at, ry, humeur, taille })`,
      puis `s.on((t) => bête.userData.tick(t))`. Style peluche volontaire. Lis le GUIDE avant : cadre vertical étroit (au plus 3 animaux par plan, serrés), animal regardant l'objet ou l'écran du sujet.
   2. **Le lien avec le sujet doit être vrai.** Priorité aux vrais sujets « tech × animaux » quand l'actualité en offre : IA qui décode les sons d'animaux, puces et traceurs pour animaux perdus,
      gamelles, caméras et colliers connectés et leurs abonnements, fuites de données de ces applis, fausses annonces de chiots (arnaque), faux vétérinaires en ligne, vidéos d'animaux générées par IA.
-     Sans actu animale qui tienne, l'animal est un **témoin ou un personnage** dans le décor (devant l'écran qui sonne, près de la facture, sur le canapé pendant la notification) : on ne prétend pas
-     que le sujet concerne les animaux. Jamais de lien inventé ni forcé : si l'animal n'apporte rien au plan, il reste discret, mais il apparaît au moins dans un plan.
-  3. **La PITIÉ est autorisée comme émotion cible** (avec la peur, l'argent, l'amour), sous ces garde-fous :
+     Sans actu animale qui tienne, on ne met pas d'animal : jamais de lien inventé ni forcé, jamais d'animal posé dans le décor pour faire joli.
+  3. **La PITIÉ est autorisée comme émotion cible**, surtout dans ces vidéos d'animaux (en plus de la peur, l'argent, l'amour), sous ces garde-fous :
      - elle vient d'un **fait vrai et vérifiable** (abandon, animal perdu, arnaque qui ruine des familles, données volées) ; on la dit comme un fait, sans l'embellir ;
      - **jamais** de cruauté, de blessure, de sang, de maladie visible ni de mort d'animal, en image comme en mot. La pitié passe par l'**implicite** : gamelle vide, laisse qui attend, roue de hamster arrêtée, coussin vide, regard vers la porte ;
      - **aucun appel aux dons**, aucun lien ni nom de collecte, aucune demande d'argent ; pas de conseil vétérinaire ni de santé ;
