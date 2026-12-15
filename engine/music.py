@@ -134,6 +134,21 @@ def whoosh(rng):
     low = np.convolve(rng.standard_normal(len(t)), np.ones(28) / 28, mode="same")
     return low * np.sin(np.pi * t / t[-1]) ** 3 * 0.13
 
+def impact(rng):
+    """coup sourd et sec : à poser sur un choc visible (casse, chute, explosion)."""
+    t = secs(1.6)
+    boom = np.sin(2 * np.pi * np.cumsum(34 + 70 * np.exp(-t * 9)) / SR) * np.exp(-t * 3)
+    crack = lp(hp(rng.standard_normal(len(t)), 500), 6000) * np.exp(-t * 14) * 0.45
+    return (boom + crack) * np.clip(t / 0.003, 0, 1)
+
+def riser(rng, d):
+    """montée de tension de d secondes, qui se termine sur la coupe."""
+    t = secs(d)
+    k = t / d
+    noise = hp(rng.standard_normal(len(t)), 1500) * k**2.5 * 0.5
+    tone = np.sin(2 * np.pi * np.cumsum(180 + 900 * k**2) / SR) * k**3 * 0.35
+    return (noise + tone) * np.clip((d - t) / 0.02, 0, 1)
+
 def duck_curve(voice):
     """1 quand la voix parle, 0 dans les silences ; descend un peu avant elle, remonte doucement."""
     hop = SR // 100
@@ -173,6 +188,18 @@ def mix_episode(out_dir):
     add(mix, voice, 0)
     for s in starts[1:-1]:
         add(mix, whoosh(rng), s - 0.22)
+    # bruitages d'épisode : episode.json, par plan, "impacts": [secondes depuis le début du plan] et "montee": durée (s) d'une montée avant la coupe
+    meta_file = pathlib.Path(__file__).resolve().parent.parent / "episodes" / tl["slug"] / "episode.json"
+    plans = json.loads(meta_file.read_text()).get("scenes", []) if meta_file.exists() else []
+    fps, n_impacts = tl.get("fps", 30), 0
+    for sc_meta, sc in zip(plans, tl["scenes"]):
+        for at in sc_meta.get("impacts", []):
+            add(mix, impact(rng), sc["start"] + at, 0.4); n_impacts += 1
+        d = float(sc_meta.get("montee") or 0)
+        if d > 0:
+            fin = sc["start"] + sc["frames"] / fps
+            add(mix, riser(rng, d), fin - d, 0.22)
+    print(f"bruitages d'épisode : {n_impacts} impacts, {sum(1 for m in plans if m.get('montee'))} montées")
     add(mix, ding(st["key"]), starts[-1])
     sf.write(out / "music.wav", music, SR)
     sf.write(out / "audio.wav", mix / max(1.0, np.abs(mix).max() / 0.97), SR)

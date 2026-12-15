@@ -50,6 +50,7 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 - La caméra bouge dans chaque plan (avance, orbite, grue, travelling) ET quelque chose bouge dans la scène.
 - `transition` : `whip`, `zoom`, `flash`, `fondu`, `cut` : varie-les.
 - Cale les apparitions sur `at[...]` (la voix).
+- Le plan-choc (voir ROUTINE.md, « LE PIMENT ») : débris et poussière avec `swarm` et `sparks`, chute et casse avec `physics.js` (Rapier). Pour un ralenti, fais passer le temps de ta scène par une courbe (rapide, puis étiré autour du choc, puis reprise) ; le flou de mouvement suit.
 
 ## Pièges vus au premier essai
 - Une face `DoubleSide` avec du texte se lit en miroir quand elle se retourne : texte en face avant seulement, dos uni.

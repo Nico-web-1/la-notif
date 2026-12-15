@@ -39,6 +39,10 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[amused, energetic]`, `[playful]`, `[curious, storytelling]`),
   uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Deux ou trois par vidéo, dont une au début de l'accroche, adaptées au sujet (ton sobre si le sujet est grave).
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
+- Bruitages (obligatoire, c'est ce qui donne du punch) : dans chaque plan de `scenes`, `"impacts": [secondes depuis le début du plan]` pour chaque choc visible
+  (casse, chute, explosion, claquement) et, avant une coupe forte, `"montee": 0.8` (durée en secondes d'une montée de tension qui finit sur la coupe).
+  Au moins 4 impacts par vidéo. Pose-les APRÈS `voice.py` en lisant le minutage dans `out/<slug>/timeline.json`, puis relance seulement le mixage :
+  `cd engine && python3 music.py ../out/<slug>` (aucun nouvel appel à la voix).
 
 ## 3 bis. Direction artistique : tu réalises un court métrage (avant d'écrire une ligne de code)
 Tu es réalisateur, chef décorateur et chef opérateur à la fois, avec une **liberté d'action immense**. Demande du propriétaire : des vidéos
@@ -57,6 +61,17 @@ Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni p
 - **AUCUN TEXTE INCRUSTÉ (règle du propriétaire, sans exception)** : à l'écran, seulement les sous-titres et ce qui est inscrit sur les objets eux-mêmes
   (écran, étiquette, plaque, afficheur, panneau fixé ou suspendu, calendrier, document). Ni titre, ni surtitre, ni pastille de source, ni bulle,
   ni légende, ni compteur, ni lettres qui flottent, y compris sur le premier plan. Les sources vont dans la légende du post.
+- **LE PIMENT (demande du propriétaire du 15 décembre : « pas assez spectaculaire, ça manque de piment »).** Une vidéo belle mais calme est refusée.
+  1. **Un plan-choc par vidéo** : un événement violent ou démesuré, filmé en gros plan et qui dure (4 à 6 s) : casse, explosion, effondrement, collision, déferlante,
+     chute d'un objet géant, surcharge. C'est le sommet de la vidéo : il a le meilleur décor, le plus de matière (débris, étincelles, poussière, onde de choc),
+     la physique simulée (Rapier) et, quand c'est possible, un ralenti (étire le temps de la scène autour du choc ; `shutter` donne le flou de mouvement). Ne le raccourcis pas.
+  2. **Accroche violente** : les 1,5 premières secondes contiennent déjà un événement (choc, surgissement, rupture), jamais une approche douce ou un plan de présentation.
+  3. **Rythme** : aucun plan ne dépasse 4 s sans événement nouveau à l'image ; coupes calées sur les mots forts de la voix ; alterne grand et petit, calme et choc.
+  4. **Enjeu à chaque plan** : quelque chose est menacé, casse, grandit, bascule ou explose. Un plan où l'on ne fait que montrer un objet est à repenser.
+  5. **Contrastes d'échelle** : passe du minuscule au gigantesque (ou l'inverse) d'un plan à l'autre ; l'infini ou l'énorme se montre, pas se dit.
+  6. **Le son frappe** : impacts sur chaque choc, montée avant la coupe forte (voir « Bruitages » au point 3). Un choc sans son ne compte pas.
+  7. **Fin en crescendo** : le plan avant `cta` ne retombe pas ; le `cta` garde du mouvement et une dernière image forte.
+  Dans `storyboard.md`, nomme explicitement le plan-choc et l'accroche violente. S'il manque, la vidéo n'est pas prête.
 - Règles de qualité, pour chaque plan :
   1. Un lieu ou un plateau en 3D (sol, lumière, profondeur) avec des objets modelés. Jamais de texte seul sur un fond uni.
   2. Test « sans les sous-titres ni les inscriptions » : l'image raconte encore quelque chose du sujet.
