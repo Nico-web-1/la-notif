@@ -15,6 +15,11 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - D'abord, lis `sujets-imposes.md` : s'il y a un sujet « À faire », c'est CE sujet-là (demande du propriétaire), sans liste de candidats. Écris l'épisode dessus, vérifie-le (étape 2) et déplace-le dans « Fait » avec la date et le dossier. Si la vérification échoue, ne publie rien et note la raison dans `historique.md`. Sinon, choix libre ci-dessous.
 - Thème : tech et sciences, au sens large, avec un tri voulu par Nicolas : MOINS D'ESPACE (pas plus d'un sujet spatial sur cinq vidéos), PLUS de sujets qui parlent au plus grand nombre (téléphone, internet, argent du quotidien côté tech, vie privée, objets, corps, animaux, records). Au moins un sujet très grand public sur deux. Tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
   physique, animaux, corps humain, ingénierie, records, histoire des inventions).
+- **PRIORITÉ (demande du propriétaire du 15 décembre) : les sujets d'actualité tendance qui parlent au plus grand monde.** Ce dont tout le monde parle aujourd'hui
+  en tech et sciences (géants du numérique, téléphones, applications utilisées par des millions de gens, IA grand public, pannes, prix, jeux très attendus, événements
+  scientifiques médiatisés). Repère-les d'abord : recherches web sur l'actualité du jour (français puis anglais), ce qui domine les sites généralistes et les réseaux.
+  Un sujet de niche, même fascinant, passe après une actu que des millions de gens ont vue passer. Les faits intemporels ne servent que si aucune actu tendance ne tient.
+  Lien avec les chiffres TikTok (36 vidéos, nov.-déc.) : les mieux regardées étaient des questions concrètes ou de gros chiffres sur des objets connus de tous.
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
   Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
   proximité avec le spectateur, force visuelle en 3D, fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
@@ -32,13 +37,21 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
 - 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre (5 à 10 en général).
+- **Accroche (règle du propriétaire du 15 décembre, appuyée sur les statistiques TikTok : les spectateurs décrochent en moyenne vers 5 s) :**
+  1. La première phrase fait 8 mots au plus (environ 2 s) : un **chiffre énorme** ou une **question concrète** (« Pourquoi… », « Combien… »), jamais un contexte
+     (pas de « Le cabinet X prévoit… », « Selon une étude… » : le chiffre d'abord, la source ensuite).
+  2. Pose dans les 5 premières secondes une **question ouverte** (une promesse dont la réponse n'arrive qu'à la toute fin) ; la dernière phrase y répond.
+  3. **Test des 5 secondes** avant de valider : « si je ne voyais que ces 5 secondes (voix, image, son), est-ce que je resterais ? » Sinon, réécris l'accroche.
 - La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
 - Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
 - Écris pour l'oral : phrases parlées, de longueurs variées, avec des relances. Lis le texte à voix haute dans ta tête avant de valider.
 - Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[amused, energetic]`, `[playful]`, `[curious, storytelling]`),
   uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Deux ou trois par vidéo, dont une au début de l'accroche, adaptées au sujet (ton sobre si le sujet est grave).
-- Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet.
+- Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet, **sans tunnel** : la phrase d'abonnement est glissée dans la toute dernière phrase,
+  sur une image forte et en mouvement, et ce plan reste court (moins de 3 s de parole en tout). Le plan d'abonnement est le moment où l'on décroche : ne le fais pas durer.
+- **Boucle, seulement si le sujet s'y prête** (jamais forcée) : quand la fin peut se raccorder à l'accroche, fais en sorte que la dernière phrase se prolonge naturellement
+  sur la première et que la dernière image rejoigne le plan d'ouverture. Dans le storyboard, note « boucle : oui » ou « boucle : non ».
 - Bruitages (obligatoire, c'est ce qui donne du punch) : dans chaque plan de `scenes`, `"impacts": [secondes depuis le début du plan]` pour chaque choc visible
   (casse, chute, explosion, claquement) et, avant une coupe forte, `"montee": 0.8` (durée en secondes d'une montée de tension qui finit sur la coupe).
   Au moins 4 impacts par vidéo. Pose-les APRÈS `voice.py` en lisant le minutage dans `out/<slug>/timeline.json`, puis relance seulement le mixage :
