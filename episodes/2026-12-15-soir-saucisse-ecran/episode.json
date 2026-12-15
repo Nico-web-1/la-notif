@@ -1,0 +1,24 @@
+{
+ "slug": "2026-12-15-soir-saucisse-ecran",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {"id": "hook", "say": [[["Une *saucisse*", "[amused, energetic] Une saucisse"], "peut *déverrouiller* ton téléphone.", "Ton *gant*, non."]]},
+  {"id": "stand", "say": [[["Corée du Sud, *hiver 2010*.", "[curious, storytelling] Corée du Sud, hiver deux mille dix."]], ["Trop froid pour *enlever ses gants* ?", "Certains sortent... *la saucisse* !"]]},
+  {"id": "ventes", "say": [["Un fabricant en aurait vendu", ["près de *40 % de plus*.", "près de quarante pour cent de plus."]]]},
+  {"id": "pression", "say": [["Parce que ton écran", "ne sent *pas la pression*."], ["Il sent *l'électricité*."]]},
+  {"id": "grille", "say": [["Sous le verre, une *grille de fils*", "transparents."], ["Ton doigt lui pique", "un peu de *charge*. Touché !"]]},
+  {"id": "sel", "say": [["Ton doigt conduit", "grâce à son *eau salée*."], [["Exactement comme *la saucisse* !", "[amused] Exactement comme la saucisse !"]]]},
+  {"id": "laine", "say": [["La *laine*, elle, ne conduit pas."], ["Sauf si on coud, au bout du gant,", "un *fil conducteur*."]]},
+  {"id": "pluie", "say": [["Et sous la *pluie* ?", "Chaque goutte peut passer", "pour *un doigt*."]]},
+  {"id": "cta", "say": [["Abonne-toi à *La Notif* :", ["avec le doigt,", "[playful] avec le doigt,"], "ou avec *la saucisse*."]]}
+ ],
+ "title": "Pourquoi une saucisse marche sur ton écran (et pas ton gant) 🌭",
+ "caption": "Ton écran tactile ne sent pas la pression mais la charge électrique : un doigt ou une saucisse conduisent, la laine non. En 2010, la presse rapportait près de 40 % de ventes en plus pour un fabricant de saucisses coréen. #telephone #hiver #science #tech",
+ "sources": [
+  "https://www.sciencealert.com/how-does-a-touchscreen-actually-work",
+  "https://www.mcgill.ca/oss/node/11574",
+  "https://www.ted.com/talks/charles_wallace_and_sajan_saini_why_a_sausage_can_do_what_your_gloves_cannot",
+  "https://www.nbcbayarea.com/news/local/sausage-stylus-a-meaty-must-have/1860135/"
+ ]
+}
