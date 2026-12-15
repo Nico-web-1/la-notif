@@ -61,6 +61,19 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   mais « 99 % de ta connexion passe par des câbles au fond de l'océan ». Pas « les utilisateurs d'iPhone », mais « toi qui as un iPhone ». Pas de « on » ni de « les gens » quand
   « tu » est possible. Au moins une phrase sur deux contient « tu », « ton », « ta » ou « tes », accroche et dernière phrase comprises. Si le sujet semble lointain
   (une sonde, un satellite), trouve le lien avec lui : ce que ça change pour son téléphone, son argent, son quotidien, et dis-le. Reste exact : ne prétends pas qu'un fait le touche s'il ne le touche pas.
+- **Attise l'émotion du spectateur (demande du propriétaire du 15 décembre).** Une vidéo qui informe sans faire ressentir est refusée.
+  1. **Choisis UNE émotion cible** avant d'écrire, une seule : peur, inquiétude, surprise, indignation, émerveillement, fierté, amusement, soulagement, curiosité brûlante.
+     Écris-la en tête de `storyboard.md` (« émotion : … ») ; tout (texte, voix, image, son) sert cette émotion.
+  2. **Dessine l'arc en trois temps** : (a) un enjeu personnel dès la première phrase, ce que le spectateur risque ou gagne ; (b) la tension qui monte, avec un fait qui aggrave
+     ou renverse l'attente ; (c) le dénouement, chute ou révélation, dans la TOUTE dernière phrase (c'est la réponse à la question ouverte de l'accroche). Pas de plateau.
+  3. **Le concret frappe plus que l'abstrait** : un chiffre ramené à un objet ou à une somme de sa vie (« 682 dollars, c'est ton prochain téléphone »), un détail précis et visuel,
+     jamais une généralité.
+  4. **Joue la voix** : trois à cinq indications entre crochets par vidéo (`[whispering]`, `[tense]`, `[shocked]`, `[warm]`, `[excited]`, `[serious]`), une pour chaque changement d'émotion ;
+     ponctuation orale pour les silences (`…`, `—`) juste avant la révélation. Phrases courtes dans la tension, un peu plus longues dans le soulagement.
+  5. **Image et son au service du moment** : le plan-choc tombe sur le sommet émotionnel ; impact sonore sur la révélation, montée juste avant, calme visuel et sonore juste avant le choc
+     pour le faire ressortir.
+  6. **Reste vrai** : l'émotion vient des faits, jamais d'une exagération. Pas de fausse urgence, pas de catastrophisme, pas de promesse que la vidéo ne tient pas, pas de culpabilisation.
+     Un fait incertain reste annoncé comme incertain, même si cela refroidit le moment.
 - **Accroche (règle du propriétaire du 15 décembre, appuyée sur les statistiques TikTok : les spectateurs décrochent en moyenne vers 5 s) :**
   1. La première phrase fait 8 mots au plus (environ 2 s) : un **chiffre énorme** ou une **question concrète** (« Pourquoi… », « Combien… »), jamais un contexte
      (pas de « Le cabinet X prévoit… », « Selon une étude… » : le chiffre d'abord, la source ensuite).
@@ -71,7 +84,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
 - Écris pour l'oral : phrases parlées, de longueurs variées, avec des relances. Lis le texte à voix haute dans ta tête avant de valider.
 - Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[amused, energetic]`, `[playful]`, `[curious, storytelling]`),
-  uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Deux ou trois par vidéo, dont une au début de l'accroche, adaptées au sujet (ton sobre si le sujet est grave).
+  uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Trois à cinq par vidéo, dont une au début de l'accroche, une par changement d'émotion, adaptées au sujet (ton sobre si le sujet est grave).
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet, **sans tunnel** : la phrase d'abonnement est glissée dans la toute dernière phrase,
   sur une image forte et en mouvement, et ce plan reste court (moins de 3 s de parole en tout). Le plan d'abonnement est le moment où l'on décroche : ne le fais pas durer.
 - **Boucle, seulement si le sujet s'y prête** (jamais forcée) : quand la fin peut se raccorder à l'accroche, fais en sorte que la dernière phrase se prolonge naturellement
