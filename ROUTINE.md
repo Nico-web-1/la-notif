@@ -20,6 +20,18 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   scientifiques médiatisés). Repère-les d'abord : recherches web sur l'actualité du jour (français puis anglais), ce qui domine les sites généralistes et les réseaux.
   Un sujet de niche, même fascinant, passe après une actu que des millions de gens ont vue passer. Les faits intemporels ne servent que si aucune actu tendance ne tient.
   Lien avec les chiffres TikTok (36 vidéos, nov.-déc.) : les mieux regardées étaient des questions concrètes ou de gros chiffres sur des objets connus de tous.
+- **UNE VIDÉO SUR TROIS EST « ÉMOTION » (essai voulu par le propriétaire le 15 décembre).** Pour savoir si c'est le tour : regarde les DEUX dernières lignes de `historique.md`.
+  Si aucune des deux ne commence par `[ÉMOTION]` dans la colonne Sujet, cette vidéo est « émotion » ; sinon, sujet normal (actu tendance, règle ci-dessus).
+  Une vidéo « émotion » relie la technologie à ce qui accroche les gens dans la vie : **les relations amoureuses** (applications de rencontre et leurs algorithmes, ghosting,
+  jalousie et notifications, IA « compagnon », ce que le téléphone fait aux couples, couples et réseaux sociaux) ou **la dépendance** (scroll infini, notifications, jeux,
+  paris en ligne, dopamine, temps d'écran). Mêmes règles que toutes les vidéos : accroche en 8 mots, plan-choc, bruitages.
+  - Il faut un **fait récent et vérifiable** (étude, rapport, mise à jour d'une appli, décision d'une plateforme, loi, chiffre officiel) : pas d'opinion ni de généralité.
+    Deux sources indépendantes, comme pour tout sujet. Le thème est l'amour ou la dépendance, le sujet reste la technologie.
+  - **N'évoque JAMAIS la drogue, l'alcool ni le tabac, ni en mot ni en image**, même par comparaison (« comme une drogue », « shoot de dopamine » compris). TikTok réserve ce contenu
+    aux plus de 18 ans et le sort du fil « Pour toi », donc de la diffusion. Dis « dépendance », « habitude », « boucle de récompense ».
+  - Ton factuel et bienveillant : aucun conseil de santé, aucun diagnostic, rien qui culpabilise ; pas de généralité sur les hommes ou les femmes ; pas de particulier nommé ;
+    pas de scène de violence conjugale. Une étude se présente comme une étude (qui, combien de personnes).
+  - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION]` pour ces vidéos : c'est ce qui permet de comparer leur temps regardé aux autres (le propriétaire suit les statistiques TikTok).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
   Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
   proximité avec le spectateur, force visuelle en 3D, fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
