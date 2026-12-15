@@ -18,3 +18,5 @@ moquette métallique anti-choc 3/3/3/4 ; IA gratuite pour tous en Corée 3/3/2/5
 9. **cta** : aube sur la neige, la main nue d'un côté, la saucisse de l'autre, façon plafond de chapelle ; le bouton « S'abonner » du téléphone « La Notif » bascule. Fondu.
 
 Inscriptions portées par des objets : enseigne, calendrier, ardoise, écrans.
+
+Émotion : amusement. Boucle : non. Vidéo conçue et envoyée au calcul avant les règles du 15 décembre après-midi (plan-choc, thèmes émotion) : seuls les bruitages ont été ajoutés ensuite.

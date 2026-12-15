@@ -88,6 +88,8 @@ Outils (`engine/studio/`) :
 - `ocean.js` : `seabed()` (fond marin en relief, `userData.height(x, z)` pour y poser des objets), `caustics(matière)` (soleil à travers l'eau), `marineSnow()`, `godRays()`,
   `water()` (houle, `userData.height(x, z, t)` pour faire flotter), `duskSky()` (ciel de crépuscule au large), `cable(points)` (câble parcouru d'impulsions lumineuses, forme modifiable
   avec `userData.set`), `shark()`. Exemple : `episodes/2026-12-15-midi-cables-sous-marins/`.
+- `sdf.js` : `sdfMesh(f, boîte, résolution, { uv })` transforme une fonction de distance (`capsule`, `ellipsoid`, `roundBox`, unions lissées `smin`) en maillage lisse : mains, moufles, aliments.
+  Exemples (doigt à empreinte, main, moufle en laine, saucisse, tricot géant, neige, vapeur, arcs électriques) : `episodes/2026-12-15-soir-saucisse-ecran/objets.js`.
 - Tout nouvel outil utile s'ajoute ici.
 
 ## Vérifier

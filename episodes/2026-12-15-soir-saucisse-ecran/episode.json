@@ -3,15 +3,15 @@
  "voice": "ff_siwis",
  "speed": 1.12,
  "scenes": [
-  {"id": "hook", "say": [[["Une *saucisse*", "[amused, energetic] Une saucisse"], "peut *déverrouiller* ton téléphone.", "Ton *gant*, non."]]},
-  {"id": "stand", "say": [[["Corée du Sud, *hiver 2010*.", "[curious, storytelling] Corée du Sud, hiver deux mille dix."]], ["Trop froid pour *enlever ses gants* ?", "Certains sortent... *la saucisse* !"]]},
-  {"id": "ventes", "say": [["Un fabricant en aurait vendu", ["près de *40 % de plus*.", "près de quarante pour cent de plus."]]]},
-  {"id": "pression", "say": [["Parce que ton écran", "ne sent *pas la pression*."], ["Il sent *l'électricité*."]]},
-  {"id": "grille", "say": [["Sous le verre, une *grille de fils*", "transparents."], ["Ton doigt lui pique", "un peu de *charge*. Touché !"]]},
-  {"id": "sel", "say": [["Ton doigt conduit", "grâce à son *eau salée*."], [["Exactement comme *la saucisse* !", "[amused] Exactement comme la saucisse !"]]]},
+  {"id": "hook", "impacts": [1.65], "say": [[["Une *saucisse*", "[amused, energetic] Une saucisse"], "peut *déverrouiller* ton téléphone.", "Ton *gant*, non."]]},
+  {"id": "stand", "impacts": [5.47], "say": [[["Corée du Sud, *hiver 2010*.", "[curious, storytelling] Corée du Sud, hiver deux mille dix."]], ["Trop froid pour *enlever ses gants* ?", "Certains sortent... *la saucisse* !"]]},
+  {"id": "ventes", "impacts": [1.69, 2.2], "montee": 0.7, "say": [["Un fabricant en aurait vendu", ["près de *40 % de plus*.", "près de quarante pour cent de plus."]]]},
+  {"id": "pression", "impacts": [0.69, 1.29, 2.8], "montee": 0.7, "say": [["Parce que ton écran", "ne sent *pas la pression*."], ["Il sent *l'électricité*."]]},
+  {"id": "grille", "impacts": [3.16], "say": [["Sous le verre, une *grille de fils*", "transparents."], ["Ton doigt lui pique", "un peu de *charge*. Touché !"]]},
+  {"id": "sel", "impacts": [2.43], "say": [["Ton doigt conduit", "grâce à son *eau salée*."], [["Exactement comme *la saucisse* !", "[amused] Exactement comme la saucisse !"]]]},
   {"id": "laine", "say": [["La *laine*, elle, ne conduit pas."], ["Sauf si on coud, au bout du gant,", "un *fil conducteur*."]]},
   {"id": "pluie", "say": [["Et sous la *pluie* ?", "Chaque goutte peut passer", "pour *un doigt*."]]},
-  {"id": "cta", "say": [["Abonne-toi à *La Notif* :", ["avec le doigt,", "[playful] avec le doigt,"], "ou avec *la saucisse*."]]}
+  {"id": "cta", "impacts": [3.22], "say": [["Abonne-toi à *La Notif* :", ["avec le doigt,", "[playful] avec le doigt,"], "ou avec *la saucisse*."]]}
  ],
  "title": "Pourquoi une saucisse marche sur ton écran (et pas ton gant) 🌭",
  "caption": "Ton écran tactile ne sent pas la pression mais la charge électrique : un doigt ou une saucisse conduisent, la laine non. En 2010, la presse rapportait près de 40 % de ventes en plus pour un fabricant de saucisses coréen. #telephone #hiver #science #tech",
