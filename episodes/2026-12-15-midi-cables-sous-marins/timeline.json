@@ -1,0 +1,197 @@
+{
+ "fps": 30,
+ "slug": "2026-12-15-midi-cables-sous-marins",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 133,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.188,
+     "t1": 2.188,
+     "text": "Un câble gros comme un *tuyau d'arrosage*"
+    },
+    {
+     "t0": 2.268,
+     "t1": 3.148,
+     "text": "porte *ton Internet*"
+    },
+    {
+     "t0": 3.268,
+     "t1": 4.588,
+     "text": "au *fond de l'océan*."
+    }
+   ]
+  },
+  {
+   "id": "plongee",
+   "frames": 180,
+   "start": 4.433333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.677,
+     "text": "Tu imaginais des *satellites* ?"
+    },
+    {
+     "t0": 1.717,
+     "t1": 2.577,
+     "text": "Raté !"
+    },
+    {
+     "t0": 2.637,
+     "t1": 4.677,
+     "text": "*99 %* du trafic international"
+    },
+    {
+     "t0": 4.837,
+     "t1": 6.117,
+     "text": "passe *sous la mer*."
+    }
+   ]
+  },
+  {
+   "id": "coupe",
+   "frames": 141,
+   "start": 10.433333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.2,
+     "text": "À l'intérieur, des *fibres de verre*"
+    },
+    {
+     "t0": 2.28,
+     "t1": 3.44,
+     "text": "fines comme un *cheveu*,"
+    },
+    {
+     "t0": 3.48,
+     "t1": 5.0,
+     "text": "où filent des *lasers*."
+    }
+   ]
+  },
+  {
+   "id": "lune",
+   "frames": 181,
+   "start": 15.133333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.073,
+     "text": "Mis bout à bout,"
+    },
+    {
+     "t0": 1.193,
+     "t1": 3.313,
+     "text": "plus d'*1,5 million* de kilomètres."
+    },
+    {
+     "t0": 3.393,
+     "t1": 4.593,
+     "text": "Presque *deux allers-retours*"
+    },
+    {
+     "t0": 4.713,
+     "t1": 6.353,
+     "text": "entre la Terre et la *Lune*."
+    }
+   ]
+  },
+  {
+   "id": "requin",
+   "frames": 130,
+   "start": 21.166666666666668,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.164,
+     "text": "Et les *requins* ?"
+    },
+    {
+     "t0": 1.19,
+     "t1": 2.737,
+     "text": "Ils en ont *mordu* quelques-uns."
+    },
+    {
+     "t0": 2.857,
+     "t1": 4.337,
+     "text": "Mais ce n'est *pas eux*, le problème."
+    }
+   ]
+  },
+  {
+   "id": "ancre",
+   "frames": 154,
+   "start": 25.5,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.364,
+     "text": "Les vrais coupables :"
+    },
+    {
+     "t0": 1.391,
+     "t1": 3.111,
+     "text": "les *ancres* et la *pêche*."
+    },
+    {
+     "t0": 3.151,
+     "t1": 3.871,
+     "text": "Il y a environ"
+    },
+    {
+     "t0": 3.911,
+     "t1": 5.391,
+     "text": "*200 pannes* par an."
+    }
+   ]
+  },
+  {
+   "id": "navire",
+   "frames": 144,
+   "start": 30.633333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.474,
+     "text": "À chaque fois, un *navire*"
+    },
+    {
+     "t0": 1.554,
+     "t1": 2.674,
+     "text": "doit *remonter* le câble"
+    },
+    {
+     "t0": 2.714,
+     "t1": 5.314,
+     "text": "et le *ressouder*, en pleine mer."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 182,
+   "start": 35.43333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.641,
+     "text": "Abonne-toi à *La Notif* :"
+    },
+    {
+     "t0": 1.71,
+     "t1": 2.91,
+     "text": "cette vidéo a peut-être"
+    },
+    {
+     "t0": 2.99,
+     "t1": 4.83,
+     "text": "traversé un *océan* pour toi."
+    }
+   ]
+  }
+ ]
+}

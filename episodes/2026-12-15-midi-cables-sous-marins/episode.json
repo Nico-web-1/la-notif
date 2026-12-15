@@ -1,0 +1,23 @@
+{
+ "slug": "2026-12-15-midi-cables-sous-marins",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {"id": "hook", "say": [[["Un câble gros comme un *tuyau d'arrosage*", "[amazed, energetic] Un câble gros comme un tuyau d'arrosage"], "porte *ton Internet*", "au *fond de l'océan*."]]},
+  {"id": "plongee", "say": [[["Tu imaginais des *satellites* ?", "[playful] Tu imaginais des satellites ?"], "Raté !"], [["*99 %* du trafic international", "Quatre-vingt-dix-neuf pour cent du trafic international"], "passe *sous la mer*."]]},
+  {"id": "coupe", "say": [["À l'intérieur, des *fibres de verre*", "fines comme un *cheveu*,", "où filent des *lasers*."]]},
+  {"id": "lune", "say": [["Mis bout à bout,", ["plus d'*1,5 million* de kilomètres.", "plus d'un million et demi de kilomètres."]], ["Presque *deux allers-retours*", "entre la Terre et la *Lune*."]]},
+  {"id": "requin", "say": [[["Et les *requins* ?", "[curious, storytelling] Et les requins ?"]], ["Ils en ont *mordu* quelques-uns.", "Mais ce n'est *pas eux*, le problème."]]},
+  {"id": "ancre", "say": [["Les vrais coupables :", "les *ancres* et la *pêche*."], ["Il y a environ", ["*200 pannes* par an.", "deux cents pannes par an."]]]},
+  {"id": "navire", "say": [["À chaque fois, un *navire*", "doit *remonter* le câble", "et le *ressouder*, en pleine mer."]]},
+  {"id": "cta", "say": [["Abonne-toi à *La Notif* :", ["cette vidéo a peut-être", "[amused] cette vidéo a peut-être"], "traversé un *océan* pour toi."]]}
+ ],
+ "title": "Ton Internet passe par un câble au fond de l'océan 🌊",
+ "caption": "99 % du trafic Internet international passe par des câbles sous-marins, à peu près gros comme un tuyau d'arrosage. Environ 200 pannes par an, surtout à cause des ancres et de la pêche. #internet #ocean #tech #science",
+ "sources": [
+  "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+  "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx",
+  "https://news.un.org/en/story/2026/02/1166867",
+  "https://leclaireur.fnac.com/article/558321-cables-sous-marins-les-nerfs-de-linternet-mondial-sous-tension/"
+ ]
+}
