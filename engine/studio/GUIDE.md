@@ -79,6 +79,9 @@ Outils (`engine/studio/`) :
 - `coins.js` : `struckCoin(rayon, épaisseur)` → pièces frappées en relief. Le même principe (relief et gravures dessinés sur un canvas, en `bumpMap`)
   vaut pour toute matière : c'est ce détail qui fait la différence, plus que le nombre d'échantillons.
 - `physics.js` : `await rain({...})` simulation d'objets qui tombent et s'empilent (exemple : `episodes/essai-plaque/scenes.js`).
+- `ocean.js` : `seabed()` (fond marin en relief, `userData.height(x, z)` pour y poser des objets), `caustics(matière)` (soleil à travers l'eau), `marineSnow()`, `godRays()`,
+  `water()` (houle, `userData.height(x, z, t)` pour faire flotter), `duskSky()` (ciel de crépuscule au large), `cable(points)` (câble parcouru d'impulsions lumineuses, forme modifiable
+  avec `userData.set`), `shark()`. Exemple : `episodes/2026-12-15-midi-cables-sous-marins/`.
 - Tout nouvel outil utile s'ajoute ici.
 
 ## Vérifier
