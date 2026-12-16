@@ -48,7 +48,7 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 - Le point visé (`look`) apparaît à `y = 960 − lift` (740 par défaut). Sujet entre 300 et 1000, sous-titres à 1110 (bande 1040-1180) :
   une inscription à lire se place au-dessus de y 1000 (`lift` remonte ou descend tout le plan).
 - Le sujet doit occuper au moins la moitié de la largeur sûre : gros plans, pas de petit objet perdu au milieu.
-- Fonds clairs + objets brillants = image délavée : préfère des fonds sombres ou colorés ; `dof`, `bloom`, `env` se baissent si l'image est laiteuse.
+- Look JOYEUX obligatoire (ROUTINE.md, « Couleurs joyeuses ») : fonds colorés vifs et clairs, presets `soleil` / `bonbon`, jamais de fond noir. Fonds blancs ou pâles + objets brillants = image délavée : prends un fond franchement coloré ; `dof`, `bloom`, `env` se baissent si l'image est laiteuse, `saturation` ≈ 1.3, `exposure` ≈ 0.9 (réglages de `episodes/essai-joyeux`).
 - `size` = rayon utile de la scène (ombres) : 0,3 pour un objet posé, 2 à 5 pour une pièce.
 
 ## Mouvement et montage
