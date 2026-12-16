@@ -1,0 +1,187 @@
+{
+ "slug": "2026-12-16-midi-cdiscount-mot-de-passe",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Cdiscount : ton *mot de passe* volé ?",
+      "[tense] Cdiscount : ton mot de passe volé ?"
+     ]
+    ],
+    [
+     "Le pire, c'est *tout ce qu'il ouvre*",
+     "d'autre chez toi."
+    ]
+   ],
+   "impacts": [
+    0.42,
+    2.83,
+    4.2
+   ]
+  },
+  {
+   "id": "aimant",
+   "say": [
+    [
+     "Si tu as reçu *leur mail* hier,"
+    ],
+    [
+     "ton nom, ton adresse,",
+     "ta date de naissance",
+     "et ton *mot de passe*"
+    ],
+    [
+     "ont pu être *captés*."
+    ]
+   ],
+   "impacts": [
+    0.34,
+    2.27,
+    2.97,
+    3.83,
+    4.82
+   ]
+  },
+  {
+   "id": "carte",
+   "say": [
+    [
+     "Ta *carte bancaire* ?",
+     "Pas concernée, dit Cdiscount."
+    ],
+    [
+     "Et ton mot de passe",
+     "est *déjà réinitialisé*."
+    ],
+    [
+     [
+      "Ouf ?",
+      "[warm] Ouf ?"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.5,
+    1.15,
+    2.2,
+    2.85,
+    4.76
+   ]
+  },
+  {
+   "id": "robots",
+   "say": [
+    [
+     [
+      "Pas si vite.",
+      "[whispering] Pas si vite..."
+     ]
+    ],
+    [
+     "Des *robots* peuvent essayer",
+     "ce mot de passe volé",
+     "sur *tes autres comptes*."
+    ]
+   ],
+   "impacts": [
+    1.45
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "dominos",
+   "say": [
+    [
+     "Et si tu as mis *le même partout*…",
+     [
+      "*tout s'ouvre*.",
+      "[shocked] tout s'ouvre !"
+     ]
+    ],
+    [
+     "Tes photos. Tes achats.",
+     "Et surtout… *ta boîte mail*."
+    ]
+   ],
+   "impacts": [
+    2.25,
+    2.85,
+    3.35,
+    3.85,
+    4.4,
+    6.18
+   ]
+  },
+  {
+   "id": "courrier",
+   "say": [
+    [
+     "Avec elle, un pirate peut",
+     "*réinitialiser*",
+     "les mots de passe",
+     "de *beaucoup de tes comptes*."
+    ]
+   ],
+   "impacts": [
+    0.05,
+    1.57
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "presse",
+   "say": [
+    [
+     [
+      "La parade ?",
+      "[warm] La parade ?"
+     ],
+     "Un mot de passe *différent*",
+     "pour chacun de tes comptes."
+    ],
+    [
+     "En commençant par *ton mail*."
+    ]
+   ],
+   "impacts": [
+    0.26,
+    1.23,
+    1.83,
+    2.43,
+    2.98,
+    3.57,
+    4.15
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif*,",
+     "et ta clé n'ouvrira plus",
+     "qu'*une seule porte*."
+    ]
+   ],
+   "impacts": [
+    0.44,
+    0.92,
+    1.4,
+    1.88,
+    2.5
+   ]
+  }
+ ],
+ "title": "Cdiscount : ton mot de passe volé ? Le vrai danger est ailleurs 🔑",
+ "caption": "Cdiscount a prévenu des clients le 15 décembre : nom, adresse, date de naissance et mot de passe ont pu être captés (pas les données bancaires, selon l'entreprise). Si tu utilisais le même ailleurs, change-le partout, en commençant par ta messagerie. #cdiscount #motdepasse #cybersecurite #tech",
+ "sources": [
+  "https://www.cyberattaque.org/cdiscount-victime-dune-cyberattaque-les-mots-de-passe-de-ses-clients-derobes/",
+  "https://kulturegeek.fr/news-366185/cdiscount-pirate-donnees-clients-volees-dont-mots-passe",
+  "https://cnil.fr/fr/definition/credential-stuffing-attaque-informatique",
+  "https://cnil.fr/fr/conseils-fuite-vol-donnees",
+  "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/bonnes-pratiques/mots-de-passe"
+ ]
+}
