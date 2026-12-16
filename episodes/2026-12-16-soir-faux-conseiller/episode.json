@@ -1,0 +1,166 @@
+{
+ "slug": "2026-12-16-soir-faux-conseiller",
+ "voice": "ff_siwis",
+ "speed": 1.12,
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Un faux conseiller vide *ton compte*.",
+      "[tense] Un faux conseiller vide ton compte."
+     ],
+     "*Qui paie* ?"
+    ],
+    [
+     "L'Europe a tranché *hier*."
+    ]
+   ],
+   "impacts": [
+    0.35
+   ]
+  },
+  {
+   "id": "appel",
+   "say": [
+    [
+     [
+      "Ton téléphone affiche",
+      "[whispering] Ton téléphone affiche"
+     ],
+     "*le vrai numéro* de ta banque."
+    ]
+   ]
+  },
+  {
+   "id": "valide",
+   "say": [
+    [
+     "On te presse, tu paniques…",
+     "et tu *valides*."
+    ]
+   ]
+  },
+  {
+   "id": "compteur",
+   "say": [
+    [
+     [
+      "En France, la fraude *par manipulation*,",
+      "[serious] En France, la fraude par manipulation,"
+     ],
+     [
+      "c'est *516 millions* d'euros en 2025.",
+      "c'est cinq cent seize millions d'euros en deux mille vingt-cinq."
+     ]
+    ],
+    [
+     [
+      "*16 euros* par seconde.",
+      "Seize euros par seconde."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "refus",
+   "say": [
+    [
+     "Et comme *tu as validé*,",
+     "ta banque peut *refuser*",
+     "de te rembourser."
+    ]
+   ],
+   "impacts": [
+    1.81
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "vague",
+   "say": [
+    [
+     [
+      "Mais hier, le Parlement européen",
+      "[excited] Mais hier, le Parlement européen"
+     ],
+     "a voté une *nouvelle règle*."
+    ],
+    [
+     "Si un escroc *imite ta banque*,",
+     [
+      "elle devra te rendre… *tout*.",
+      "elle devra te rendre… [shocked] tout !"
+     ]
+    ]
+   ],
+   "impacts": [
+    4.24
+   ]
+  },
+  {
+   "id": "balance",
+   "say": [
+    [
+     "À *deux conditions* :",
+     "tu préviens vite ta banque,",
+     "et tu *portes plainte*."
+    ],
+    [
+     "Sauf *négligence grave* de ta part."
+    ]
+   ],
+   "impacts": [
+    4.95
+   ]
+  },
+  {
+   "id": "attente",
+   "say": [
+    [
+     [
+      "Le hic ?",
+      "[whispering] Le hic ?"
+     ],
+     [
+      "Ce sera *pas avant 2028*.",
+      "Ce sera pas avant deux mille vingt-huit."
+     ]
+    ],
+    [
+     "D'ici là, celui qui risque de payer…",
+     "c'est *toi*."
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "Abonne-toi à *La Notif*,",
+      "[warm] Abonne-toi à La Notif,"
+     ],
+     [
+      "et si « ta banque » t'appelle,",
+      "et si ta banque t'appelle,"
+     ],
+     "*raccroche* !"
+    ]
+   ],
+   "impacts": [
+    3.28
+   ]
+  }
+ ],
+ "title": "Faux conseiller bancaire : ta banque devra-t-elle tout te rembourser ? 📞",
+ "caption": "Le Parlement européen a voté le 15 décembre : si un escroc se fait passer pour ta banque, elle devra te rembourser en totalité, à condition de la prévenir et de porter plainte sans tarder (sauf négligence grave). Application attendue pas avant 2028. #arnaque #banque #argent #tech",
+ "sources": [
+  "https://sofiaglobe.com/2026/12/15/european-parliament-approves-new-eu-payment-rules-for-better-protection-against-fraud-hidden-fees/",
+  "https://www.neoteo.com/en/european-parliament-approves-eu-payment-fraud-refund-rules",
+  "https://stephanelarue.com/faux-conseiller-bancaire-les-eurodeputes-votent-le-remboursement-total-pas-avant-2028/",
+  "https://www.moneyvox.fr/banque/actualites/110566/faux-conseillers-bancaires-les-chiffres-chocs-de-explosion-de-la-fraude-par-manipulation"
+ ]
+}
