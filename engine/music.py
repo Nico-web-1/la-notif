@@ -134,13 +134,67 @@ def whoosh(rng):
     low = np.convolve(rng.standard_normal(len(t)), np.ones(28) / 28, mode="same")
     return low * np.sin(np.pi * t / t[-1]) ** 3 * 0.13
 
-def impact(rng):
-    """coup sourd et sec : à poser sur un choc visible (casse, chute, explosion)."""
-    t = secs(1.6)
-    boom = np.sin(2 * np.pi * np.cumsum(34 + 70 * np.exp(-t * 9)) / SR) * np.exp(-t * 3)
-    crack = lp(hp(rng.standard_normal(len(t)), 500), 6000) * np.exp(-t * 14) * 0.45
-    return (boom + crack) * np.clip(t / 0.003, 0, 1)
+# --- bruits de transition (variés, discrets ; le souffle « whoosh » d'origine lassait le propriétaire) ---
+def tr_tic(rng, key):
+    """petit tic de bois, sec."""
+    t = secs(0.18)
+    f = 520 + 60 * rng.random()
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t * 55) + lp(rng.standard_normal(len(t)), 3500) * np.exp(-t * 90) * 0.4) * 0.25
 
+def tr_cloche(rng, key):
+    """une note de cloche douce, dans la tonalité de l'épisode."""
+    t = secs(0.8)
+    f = hz(76 + key + int(rng.choice([0, 3, 7, 10])))
+    return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2.76 * f * t)) * np.exp(-t * 6) * 0.09
+
+def tr_souffle(rng, key):
+    """souffle inversé : monte doucement et se coupe sur la coupe."""
+    t = secs(0.55)
+    n = hp(lp(rng.standard_normal(len(t)), 7000), 900)
+    return n * (t / t[-1]) ** 2.2 * np.clip((t[-1] - t) / 0.03, 0, 1) * 0.09
+
+def tr_glisse(rng, key):
+    """glissando de sinus, très léger (vers le haut ou le bas)."""
+    t = secs(0.4)
+    sens = rng.choice([-1, 1])
+    f = np.cumsum(500 * 2 ** (sens * t / t[-1] * 1.2)) / SR
+    return np.sin(2 * np.pi * f) * np.sin(np.pi * t / t[-1]) ** 2 * 0.07
+
+def tr_pouf(rng, key):
+    """petit « pouf » sourd et rond, comme un coussin."""
+    t = secs(0.35)
+    return np.sin(2 * np.pi * np.cumsum(90 + 40 * np.exp(-t * 18)) / SR) * np.exp(-t * 11) * 0.28 * np.clip(t / 0.004, 0, 1)
+
+def tr_pluck(rng, key):
+    """pincement de corde court."""
+    t = secs(0.5)
+    f = hz(64 + key + int(rng.choice([0, 3, 5, 7, 10])))
+    return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 9) * 0.1
+
+TRANSITIONS = {"tic": tr_tic, "cloche": tr_cloche, "souffle": tr_souffle, "glisse": tr_glisse, "pouf": tr_pouf, "pluck": tr_pluck}
+
+def impact(rng, kind="sourd"):
+    """coup à poser sur un choc visible. kind : sourd (défaut), verre, metal, bois, souffle ; la hauteur varie à chaque appel."""
+    d = {"sourd": 1.4, "verre": 1.0, "metal": 1.3, "bois": 0.6, "souffle": 1.2}[kind]
+    t = secs(d)
+    k = 0.85 + 0.35 * rng.random()  # hauteur variable
+    att = np.clip(t / 0.003, 0, 1)
+    if kind == "sourd":
+        boom = np.sin(2 * np.pi * np.cumsum(34 * k + 70 * np.exp(-t * 9)) / SR) * np.exp(-t * 3.2)
+        crack = lp(hp(rng.standard_normal(len(t)), 500), 6000) * np.exp(-t * 14) * 0.45
+        return (boom + crack) * att
+    if kind == "verre":
+        tinte = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * dc) for f, dc in [(2300, 9), (3400, 12), (5100, 16)]) * 0.18
+        eclat = hp(rng.standard_normal(len(t)), 3500) * np.exp(-t * 25) * 0.5
+        return (tinte + eclat) * att
+    if kind == "metal":
+        r = sum(np.sin(2 * np.pi * f * k * t) * np.exp(-t * dc) for f, dc in [(310, 5), (480, 6), (870, 8), (1330, 11)]) * 0.28
+        return (r + hp(rng.standard_normal(len(t)), 2000) * np.exp(-t * 40) * 0.3) * att
+    if kind == "bois":
+        return (np.sin(2 * np.pi * 150 * k * t) * np.exp(-t * 28) + lp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 45) * 0.5) * att * 0.9
+    return lp(rng.standard_normal(len(t)), 600 * k) * np.exp(-t * 4) * np.sin(np.minimum(t * 40, np.pi / 2)) * 2.4  # souffle : onde de pression sourde
+
+IMPACT_KINDS = ["sourd", "verre", "metal", "bois", "souffle"]
 def riser(rng, d):
     """montée de tension de d secondes, qui se termine sur la coupe."""
     t = secs(d)
@@ -183,23 +237,38 @@ def mix_episode(out_dir):
     fade = np.clip(t / 0.05, 0, 1) * np.clip((t[-1] - t) / 1.2, 0, 1)
     music *= (10 ** (gain_db / 20) * fade)[:, None]
 
-    rng = np.random.default_rng(7)
+    rng = np.random.default_rng(int(hashlib.md5(tl["slug"].encode()).hexdigest()[:8], 16))
     mix = music.copy()
     add(mix, voice, 0)
+    # transitions : un bruit sur une coupe sur deux environ (jamais la première), jamais deux fois le même d'affilée, tirés au hasard de l'épisode ; les autres coupes restent silencieuses
+    dernier, depuis = None, 1
     for s in starts[1:-1]:
-        add(mix, whoosh(rng), s - 0.22)
+        depuis += 1
+        if depuis < 2 and rng.random() < 0.85:
+            continue
+        kind = str(rng.choice([k for k in TRANSITIONS if k != dernier]))
+        add(mix, TRANSITIONS[kind](rng, st["key"]), s - 0.05)
+        dernier, depuis = kind, 0
     # bruitages d'épisode : episode.json, par plan, "impacts": [secondes depuis le début du plan] et "montee": durée (s) d'une montée avant la coupe
     meta_file = pathlib.Path(__file__).resolve().parent.parent / "episodes" / tl["slug"] / "episode.json"
     plans = json.loads(meta_file.read_text()).get("scenes", []) if meta_file.exists() else []
     fps, n_impacts = tl.get("fps", 30), 0
+    # impacts : garde-fou, 5 au plus par vidéo et 4 s au moins entre deux (un coup toutes les 5 s rendait fou) ; le type change à chaque coup
+    voulus = sorted(sc["start"] + at for sc_meta, sc in zip(plans, tl["scenes"]) for at in sc_meta.get("impacts", []))
+    gardes = []
+    for at in voulus:
+        if (not gardes or at - gardes[-1] >= 4.0) and len(gardes) < 5:
+            gardes.append(at)
+    precedent = None
+    for at in gardes:
+        kind = str(rng.choice([k for k in IMPACT_KINDS if k != precedent])); precedent = kind
+        add(mix, impact(rng, kind), at, 0.3); n_impacts += 1
     for sc_meta, sc in zip(plans, tl["scenes"]):
-        for at in sc_meta.get("impacts", []):
-            add(mix, impact(rng), sc["start"] + at, 0.4); n_impacts += 1
         d = float(sc_meta.get("montee") or 0)
         if d > 0:
             fin = sc["start"] + sc["frames"] / fps
             add(mix, riser(rng, d), fin - d, 0.22)
-    print(f"bruitages d'épisode : {n_impacts} impacts, {sum(1 for m in plans if m.get('montee'))} montées")
+    print(f"bruitages d'épisode : {n_impacts} impacts gardés sur {len(voulus)} demandés, {sum(1 for m in plans if m.get('montee'))} montées")
     add(mix, ding(st["key"]), starts[-1])
     sf.write(out / "music.wav", music, SR)
     sf.write(out / "audio.wav", mix / max(1.0, np.abs(mix).max() / 0.97), SR)

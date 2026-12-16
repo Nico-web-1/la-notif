@@ -106,9 +106,9 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   sur une image forte et en mouvement, et ce plan reste court (moins de 3 s de parole en tout). Le plan d'abonnement est le moment où l'on décroche : ne le fais pas durer.
 - **Boucle, seulement si le sujet s'y prête** (jamais forcée) : quand la fin peut se raccorder à l'accroche, fais en sorte que la dernière phrase se prolonge naturellement
   sur la première et que la dernière image rejoigne le plan d'ouverture. Dans le storyboard, note « boucle : oui » ou « boucle : non ».
-- Bruitages (obligatoire, c'est ce qui donne du punch) : dans chaque plan de `scenes`, `"impacts": [secondes depuis le début du plan]` pour chaque choc visible
-  (casse, chute, explosion, claquement) et, avant une coupe forte, `"montee": 0.8` (durée en secondes d'une montée de tension qui finit sur la coupe).
-  Au moins 4 impacts par vidéo. Pose-les APRÈS `voice.py` en lisant le minutage dans `out/<slug>/timeline.json`, puis relance seulement le mixage :
+- Bruitages (rareté voulue : le propriétaire a trouvé « insupportable » un coup toutes les 5 s, le 16 décembre) : `"impacts": [secondes depuis le début du plan]` UNIQUEMENT pour les 3 à 5 vrais temps forts de la vidéo
+  (le plan-choc, la révélation, le sommet émotionnel), jamais pour chaque contact entre deux objets ; au moins 4 s entre deux. Avant une coupe forte, `"montee": 0.8` (durée d'une montée de tension, 1 ou 2 par vidéo).
+  Le mixage garde de toute façon 5 impacts au plus, espacés de 4 s, et varie le son (sourd, verre, métal, bois, souffle) ; les bruits de transition sont aussi variés et ne marquent qu'une coupe sur deux environ. Ne touche pas à ces réglages. Pose-les APRÈS `voice.py` en lisant le minutage dans `out/<slug>/timeline.json`, puis relance seulement le mixage :
   `cd engine && python3 music.py ../out/<slug>` (aucun nouvel appel à la voix).
 
 ## 3 bis. Direction artistique : tu réalises un court métrage (avant d'écrire une ligne de code)
@@ -136,7 +136,7 @@ Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni p
   3. **Rythme** : aucun plan ne dépasse 4 s sans événement nouveau à l'image ; coupes calées sur les mots forts de la voix ; alterne grand et petit, calme et choc.
   4. **Enjeu à chaque plan** : quelque chose est menacé, casse, grandit, bascule ou explose. Un plan où l'on ne fait que montrer un objet est à repenser.
   5. **Contrastes d'échelle** : passe du minuscule au gigantesque (ou l'inverse) d'un plan à l'autre ; l'infini ou l'énorme se montre, pas se dit.
-  6. **Le son frappe** : impacts sur chaque choc, montée avant la coupe forte (voir « Bruitages » au point 3). Un choc sans son ne compte pas.
+  6. **Le son frappe, mais rarement** : impact sur le plan-choc et 2 ou 3 autres temps forts seulement, montée avant la coupe forte (voir « Bruitages » au point 3). Le silence entre deux coups fait leur force.
   7. **Fin en crescendo** : le plan avant `cta` ne retombe pas ; le `cta` garde du mouvement et une dernière image forte.
   Dans `storyboard.md`, nomme explicitement le plan-choc et l'accroche violente. S'il manque, la vidéo n'est pas prête.
 - Règles de qualité, pour chaque plan :

@@ -61,8 +61,8 @@ if not meta.get("fiction"):  # histoire inventée (Les Épaves) : pas de sources
     need(len(domains) >= 2, "moins de 2 sources de sites différents")
 
 nb_impacts = sum(len(m.get("impacts", [])) for m in meta.get("scenes", []))
-if nb_impacts < 4:
-    print(f"ATTENTION : {nb_impacts} impact(s) sonore(s) déclaré(s) dans episode.json (au moins 4 voulus : voir ROUTINE.md, « Bruitages »)")
+if nb_impacts < 2 or nb_impacts > 6:
+    print(f"ATTENTION : {nb_impacts} impact(s) sonore(s) déclaré(s) dans episode.json (3 à 5 voulus, seulement sur les temps forts : voir ROUTINE.md, « Bruitages »)")
 if "plan-choc" not in (ROOT / "episodes" / ep / "storyboard.md").read_text().lower() if (ROOT / "episodes" / ep / "storyboard.md").exists() else True:
     print("ATTENTION : le storyboard ne nomme pas de « plan-choc » (voir ROUTINE.md, « LE PIMENT »)")
 
