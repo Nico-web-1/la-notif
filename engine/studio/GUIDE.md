@@ -90,6 +90,9 @@ Outils (`engine/studio/`) :
   avec `userData.set`), `shark()`. Exemple : `episodes/2026-12-15-midi-cables-sous-marins/`.
 - `sdf.js` : `sdfMesh(f, boîte, résolution, { uv })` transforme une fonction de distance (`capsule`, `ellipsoid`, `roundBox`, unions lissées `smin`) en maillage lisse : mains, moufles, aliments.
   Exemples (doigt à empreinte, main, moufle en laine, saucisse, tricot géant, neige, vapeur, arcs électriques) : `episodes/2026-12-15-soir-saucisse-ecran/objets.js`.
+- `corps.js` : `await simule({ corps, fixes, dur })` physique Rapier générale (boîtes ou éclats convexes, naissance différée) : casse, dominos, avalanche. Exemple : `episodes/2026-12-16-midi-cdiscount-mot-de-passe/` (cadenas en éclats, portes, coffre, robots en essaim).
+- `rng(graine)` : deux graines voisines donnent des premières valeurs presque égales (objets en tas) ; disperser la graine pour un hasard par objet.
+- `engine/apercu.mjs <slug> plan:seconde,plan:seconde… sortie.jpg [--rapide]` : planche d'instants précis, plus rapide que `--stills`.
 - Tout nouvel outil utile s'ajoute ici.
 
 ## Vérifier
