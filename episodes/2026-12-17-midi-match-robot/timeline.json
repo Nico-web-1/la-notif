@@ -1,0 +1,207 @@
+{
+ "fps": 30,
+ "slug": "2026-12-17-midi-match-robot",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 132,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.266,
+     "t1": 2.22,
+     "text": "Et si ton match était *un robot* ?"
+    },
+    {
+     "t0": 2.3,
+     "t1": 4.62,
+     "text": "Un *signe* doit t'alerter… lequel ?"
+    }
+   ]
+  },
+  {
+   "id": "minute",
+   "frames": 230,
+   "start": 4.4,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.273,
+     "text": "Sur Tinder, Hinge et d'autres,"
+    },
+    {
+     "t0": 2.353,
+     "t1": 4.113,
+     "text": "*plus de 50 comptes* sautent"
+    },
+    {
+     "t0": 4.193,
+     "t1": 5.233,
+     "text": "chaque *minute*."
+    },
+    {
+     "t0": 5.313,
+     "t1": 7.793,
+     "text": "Faux profils, fraude, spam."
+    }
+   ]
+  },
+  {
+   "id": "marionnettes",
+   "frames": 161,
+   "start": 12.066666666666666,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.776,
+     "text": "Mais le pire est ailleurs :"
+    },
+    {
+     "t0": 1.856,
+     "t1": 3.456,
+     "text": "sur *plus de 20* petites applis,"
+    },
+    {
+     "t0": 3.509,
+     "t1": 4.416,
+     "text": "c'est *l'appli elle-même*"
+    },
+    {
+     "t0": 4.496,
+     "t1": 5.456,
+     "text": "qui te piégeait."
+    }
+   ]
+  },
+  {
+   "id": "quatre",
+   "frames": 201,
+   "start": 17.433333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.641,
+     "text": "Trois profils sur quatre ?"
+    },
+    {
+     "t0": 1.708,
+     "t1": 3.508,
+     "text": "Une *intelligence artificielle*."
+    },
+    {
+     "t0": 3.548,
+     "t1": 5.428,
+     "text": "Le quatrième ? Un humain…"
+    },
+    {
+     "t0": 5.468,
+     "t1": 6.988,
+     "text": "*payé* pour te répondre."
+    }
+   ]
+  },
+  {
+   "id": "deluge",
+   "frames": 117,
+   "start": 24.133333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.992,
+     "text": "En deux semaines,"
+    },
+    {
+     "t0": 1.072,
+     "t1": 2.112,
+     "text": "ces faux profils ont parlé"
+    },
+    {
+     "t0": 2.352,
+     "t1": 4.112,
+     "text": "à *25 000 personnes*."
+    }
+   ]
+  },
+  {
+   "id": "coeur",
+   "frames": 281,
+   "start": 28.033333333333335,
+   "subs": [
+    {
+     "t0": 0.177,
+     "t1": 1.249,
+     "text": "Ton cœur s'emballe,"
+    },
+    {
+     "t0": 1.329,
+     "t1": 3.569,
+     "text": "et là… plus de messages gratuits."
+    },
+    {
+     "t0": 3.649,
+     "t1": 5.409,
+     "text": "Pour lui répondre, tu paies."
+    },
+    {
+     "t0": 5.529,
+     "t1": 6.929,
+     "text": "Encore. Et encore."
+    },
+    {
+     "t0": 7.329,
+     "t1": 9.569,
+     "text": "Jusqu'à ce que *ça éclate*."
+    }
+   ]
+  },
+  {
+   "id": "signe",
+   "frames": 140,
+   "start": 37.4,
+   "subs": [
+    {
+     "t0": 0.177,
+     "t1": 1.817,
+     "text": "Le voilà, *ton signe* :"
+    },
+    {
+     "t0": 1.857,
+     "t1": 2.657,
+     "text": "si chaque message"
+    },
+    {
+     "t0": 2.737,
+     "t1": 3.777,
+     "text": "te coûte *des pièces*,"
+    },
+    {
+     "t0": 3.857,
+     "t1": 4.817,
+     "text": "méfie-toi."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 145,
+   "start": 42.06666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.551,
+     "text": "Abonne-toi à *La Notif*,"
+    },
+    {
+     "t0": 1.632,
+     "t1": 2.512,
+     "text": "et garde ton cœur"
+    },
+    {
+     "t0": 2.592,
+     "t1": 3.712,
+     "text": "pour *un vrai humain*."
+    }
+   ]
+  }
+ ]
+}

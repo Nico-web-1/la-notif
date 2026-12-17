@@ -1,0 +1,151 @@
+{
+ "slug": "2026-12-17-midi-match-robot",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Et si ton match était *un robot* ?",
+      "[shocked] Et si ton match était un robot ?"
+     ]
+    ],
+    [
+     [
+      "Un *signe* doit t'alerter… lequel ?",
+      "Un signe doit t'alerter… lequel ?"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "minute",
+   "say": [
+    [
+     "Sur Tinder, Hinge et d'autres,",
+     [
+      "*plus de 50 comptes* sautent",
+      "plus de cinquante comptes sautent"
+     ],
+     "chaque *minute*."
+    ],
+    [
+     "Faux profils, fraude, spam."
+    ]
+   ]
+  },
+  {
+   "id": "marionnettes",
+   "say": [
+    [
+     [
+      "Mais le pire est ailleurs :",
+      "[whispering] Mais le pire est ailleurs :"
+     ],
+     [
+      "sur *plus de 20* petites applis,",
+      "sur plus de vingt petites applis,"
+     ],
+     "c'est *l'appli elle-même*",
+     "qui te piégeait."
+    ]
+   ],
+   "impacts": [
+    3.41
+   ]
+  },
+  {
+   "id": "quatre",
+   "say": [
+    [
+     "Trois profils sur quatre ?",
+     [
+      "Une *intelligence artificielle*.",
+      "[serious] Une intelligence artificielle."
+     ]
+    ],
+    [
+     "Le quatrième ? Un humain…",
+     "*payé* pour te répondre."
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "deluge",
+   "say": [
+    [
+     "En deux semaines,",
+     [
+      "ces faux profils ont parlé",
+      "ces faux profils ont parlé"
+     ],
+     [
+      "à *25 000 personnes*.",
+      "à vingt-cinq mille personnes."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "coeur",
+   "say": [
+    [
+     [
+      "Ton cœur s'emballe,",
+      "[tense] Ton cœur s'emballe,"
+     ],
+     "et là… plus de messages gratuits."
+    ],
+    [
+     "Pour lui répondre, tu paies.",
+     "Encore. Et encore.",
+     [
+      "Jusqu'à ce que *ça éclate*.",
+      "Jusqu'à ce que… ça éclate !"
+     ]
+    ]
+   ],
+   "impacts": [
+    8.53
+   ]
+  },
+  {
+   "id": "signe",
+   "say": [
+    [
+     [
+      "Le voilà, *ton signe* :",
+      "[warm] Le voilà, ton signe :"
+     ],
+     "si chaque message",
+     "te coûte *des pièces*,",
+     "méfie-toi."
+    ]
+   ],
+   "impacts": [
+    3.9
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Abonne-toi à *La Notif*,",
+     "et garde ton cœur",
+     "pour *un vrai humain*."
+    ]
+   ]
+  }
+ ],
+ "title": "Et si ton match était un robot ? Le signe qui doit t'alerter 💔",
+ "caption": "Tinder, Hinge et les autres applis de Match Group suppriment plus de 50 comptes par minute, dit leur maison mère. Et une enquête de septembre d'Anthropic, dont l'IA Claude était utilisée, décrit plus de 20 petites applis où trois profils sur quatre étaient des IA et où il fallait payer pour continuer à écrire. #rencontre #tinder #ia #tech",
+ "sources": [
+  "https://finance.yahoo.com/technology/ai/articles/match-group-spends-125-million-231206974.html",
+  "https://www.digitaltrends.com/computing/looking-for-love-these-ai-dating-apps-were-charging-people-to-talk-to-bots/",
+  "https://money.com/ai-powered-dating-apps-romance-scams/"
+ ]
+}
