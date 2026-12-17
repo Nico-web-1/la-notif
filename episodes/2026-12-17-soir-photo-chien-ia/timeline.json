@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "slug": "2026-12-17-soir-photo-chien-ia",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 117,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.202,
+     "t1": 1.962,
+     "text": "Cette photo de ton chien est *fausse*."
+    },
+    {
+     "t0": 2.202,
+     "t1": 4.122,
+     "text": "Mais alors… *où est le vrai* ?"
+    }
+   ]
+  },
+  {
+   "id": "fugue",
+   "frames": 146,
+   "start": 3.9,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.88,
+     "text": "Imagine : ton chien *file*"
+    },
+    {
+     "t0": 1.92,
+     "t1": 3.24,
+     "text": "par un trou du grillage."
+    },
+    {
+     "t0": 3.32,
+     "t1": 5.08,
+     "text": "Tu postes sa photo *partout*."
+    }
+   ]
+  },
+  {
+   "id": "usine",
+   "frames": 175,
+   "start": 8.766666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.666,
+     "text": "Un escroc la copie…"
+    },
+    {
+     "t0": 1.706,
+     "t1": 4.066,
+     "text": "et une *IA* fabrique un faux cliché :"
+    },
+    {
+     "t0": 4.126,
+     "t1": 6.266,
+     "text": "ton chien, *chez le vétérinaire*."
+    }
+   ]
+  },
+  {
+   "id": "appel",
+   "frames": 132,
+   "start": 14.6,
+   "subs": [
+    {
+     "t0": 0.177,
+     "t1": 1.009,
+     "text": "Ton téléphone *sonne*."
+    },
+    {
+     "t0": 1.409,
+     "t1": 2.396,
+     "text": "« On l'a retrouvé !"
+    },
+    {
+     "t0": 2.422,
+     "t1": 4.689,
+     "text": "Mais il faut payer l'opération… *vite* ! »"
+    }
+   ]
+  },
+  {
+   "id": "caisse",
+   "frames": 127,
+   "start": 19.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.297,
+     "text": "En Floride, un maître a vécu ça :"
+    },
+    {
+     "t0": 2.317,
+     "t1": 4.417,
+     "text": "on lui réclamait *1 900 dollars*."
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 144,
+   "start": 23.233333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.717,
+     "text": "Il était prêt à payer."
+    },
+    {
+     "t0": 1.787,
+     "t1": 3.638,
+     "text": "Sauf que sur la photo…"
+    },
+    {
+     "t0": 3.707,
+     "t1": 4.987,
+     "text": "*tout était faux* !"
+    }
+   ]
+  },
+  {
+   "id": "ciseaux",
+   "frames": 139,
+   "start": 28.033333333333335,
+   "subs": [
+    {
+     "t0": 0.161,
+     "t1": 1.873,
+     "text": "Ton réflexe : *ne paie rien*."
+    },
+    {
+     "t0": 2.113,
+     "t1": 3.073,
+     "text": "Cherche *toi-même* le numéro"
+    },
+    {
+     "t0": 3.113,
+     "t1": 4.513,
+     "text": "de la clinique, et rappelle."
+    }
+   ]
+  },
+  {
+   "id": "secret",
+   "frames": 80,
+   "start": 32.666666666666664,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.227,
+     "text": "Et dans ton annonce,"
+    },
+    {
+     "t0": 1.307,
+     "t1": 2.827,
+     "text": "garde *un détail secret*."
+    }
+   ]
+  },
+  {
+   "id": "jardin",
+   "frames": 126,
+   "start": 35.333333333333336,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.263,
+     "text": "Et le vrai chien ?"
+    },
+    {
+     "t0": 1.303,
+     "t1": 3.183,
+     "text": "Il l'attendait… *sain et sauf*,"
+    },
+    {
+     "t0": 3.223,
+     "t1": 4.503,
+     "text": "dans son jardin !"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 129,
+   "start": 39.53333333333333,
+   "subs": [
+    {
+     "t0": 0.17,
+     "t1": 1.45,
+     "text": "Abonne-toi à *La Notif*…"
+    },
+    {
+     "t0": 1.61,
+     "t1": 3.13,
+     "text": "et ne mords pas *à l'hameçon* !"
+    }
+   ]
+  }
+ ]
+}

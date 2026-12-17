@@ -1,0 +1,168 @@
+{
+ "slug": "2026-12-17-soir-photo-chien-ia",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Cette photo de ton chien est *fausse*.",
+      "[shocked] Cette photo de ton chien est fausse."
+     ]
+    ],
+    [
+     [
+      "Mais alors… *où est le vrai* ?",
+      "Mais alors… où est le vrai ?"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "fugue",
+   "say": [
+    [
+     [
+      "Imagine : ton chien *file*",
+      "[storytelling] Imagine : ton chien file"
+     ],
+     "par un trou du grillage."
+    ],
+    [
+     "Tu postes sa photo *partout*."
+    ]
+   ]
+  },
+  {
+   "id": "usine",
+   "say": [
+    [
+     "Un escroc la copie…",
+     [
+      "et une *IA* fabrique un faux cliché :",
+      "et une I.A. fabrique un faux cliché :"
+     ],
+     "ton chien, *chez le vétérinaire*."
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "appel",
+   "say": [
+    [
+     [
+      "Ton téléphone *sonne*.",
+      "[tense] Ton téléphone sonne."
+     ]
+    ],
+    [
+     "« On l'a retrouvé !",
+     "Mais il faut payer l'opération… *vite* ! »"
+    ]
+   ]
+  },
+  {
+   "id": "caisse",
+   "say": [
+    [
+     "En Floride, un maître a vécu ça :",
+     [
+      "on lui réclamait *1 900 dollars*.",
+      "on lui réclamait mille neuf cents dollars."
+     ]
+    ]
+   ],
+   "impacts": [
+    3.18
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     "Il était prêt à payer."
+    ],
+    [
+     [
+      "Sauf que sur la photo…",
+      "[whispering] Sauf que, sur la photo…"
+     ],
+     [
+      "*tout était faux* !",
+      "[shocked] tout était faux !"
+     ]
+    ]
+   ],
+   "impacts": [
+    3.66
+   ]
+  },
+  {
+   "id": "ciseaux",
+   "say": [
+    [
+     [
+      "Ton réflexe : *ne paie rien*.",
+      "[serious] Ton réflexe : ne paie rien."
+     ]
+    ],
+    [
+     "Cherche *toi-même* le numéro",
+     "de la clinique, et rappelle."
+    ]
+   ]
+  },
+  {
+   "id": "secret",
+   "say": [
+    [
+     "Et dans ton annonce,",
+     "garde *un détail secret*."
+    ]
+   ]
+  },
+  {
+   "id": "jardin",
+   "say": [
+    [
+     [
+      "Et le vrai chien ?",
+      "[warm] Et le vrai chien ?"
+     ]
+    ],
+    [
+     "Il l'attendait… *sain et sauf*,",
+     "dans son jardin !"
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "Abonne-toi à *La Notif*…",
+      "[playful] Abonne-toi à La Notif…"
+     ],
+     "et ne mords pas *à l'hameçon* !"
+    ]
+   ],
+   "impacts": [
+    2.56
+   ]
+  }
+ ],
+ "title": "Cette photo de ton chien est fausse : l'arnaque à l'animal perdu 🐶",
+ "caption": "Des escrocs copient les annonces d'animaux perdus, fabriquent une fausse photo par IA et réclament des frais de vétérinaire : en Floride, 1 900 dollars demandés à un maître dont la chienne a été retrouvée saine et sauve chez lui. Le 16 décembre, un refuge américain a encore donné l'alerte : ne paie rien et rappelle la clinique avec un numéro trouvé par toi-même. #chien #arnaque #ia #tech",
+ "sources": [
+  "https://www.popsci.com/technology/ai-dog-photos-scam/",
+  "https://www.tampabay28.com/news/local-news/st-petersburg-couple-says-scammers-used-ai-photo-of-their-missing-dog-to-steal-money",
+  "https://www.malwarebytes.com/fr/blog/ai/2026/11/scammers-use-ai-generated-images-of-missing-pets-to-extort-owners",
+  "https://www.wvtm13.com/article/birmingham-humane-society-lost-pet-scam/74724666"
+ ]
+}
