@@ -92,6 +92,7 @@ Outils (`engine/studio/`) :
   Exemples (doigt à empreinte, main, moufle en laine, saucisse, tricot géant, neige, vapeur, arcs électriques) : `episodes/2026-12-15-soir-saucisse-ecran/objets.js`.
 - `corps.js` : `await simule({ corps, fixes, dur })` physique Rapier générale (boîtes ou éclats convexes, naissance différée) : casse, dominos, avalanche. Exemple : `episodes/2026-12-16-midi-cdiscount-mot-de-passe/` (cadenas en éclats, portes, coffre, robots en essaim).
 - `coins.js` accepte `signe: "€"`. Tirelire en porcelaine (entière, éclats épais, fissures ou kintsugi), combiné rouge et cordon, balance, façade de banque, plaques gravées : `episodes/2026-12-16-soir-faux-conseiller/objets.js`.
+- Grillage troué, hameçon, affiches et tirages photo, éclats d'une photo crevée (`eclatsPhoto`), chiot à collier ou médaille (`toutou`), chiot en cubes (`cubes`), niche, caisse enregistreuse, palmier, quartier-jouet, lumière de plein jour sans dominante orange (`JOUR`) : `episodes/2026-12-17-soir-photo-chien-ia/objets.js`.
 - `rng(graine)` : deux graines voisines donnent des premières valeurs presque égales (objets en tas) ; disperser la graine pour un hasard par objet.
 - `engine/apercu.mjs <slug> plan:seconde,plan:seconde… sortie.jpg [--rapide]` : planche d'instants précis, plus rapide que `--stills`.
 - Tout nouvel outil utile s'ajoute ici.
