@@ -1,0 +1,207 @@
+{
+ "fps": 30,
+ "slug": "2026-12-18-midi-ps5-vaut-de-l-or",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 163,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.637,
+     "text": "Pourquoi ta vieille PS5 *vaut de l'or* ?"
+    },
+    {
+     "t0": 2.691,
+     "t1": 4.504,
+     "text": "Un *glouton* fait grimper son prix…"
+    },
+    {
+     "t0": 4.624,
+     "t1": 5.304,
+     "text": "devine *qui*."
+    }
+   ]
+  },
+  {
+   "id": "prix",
+   "frames": 236,
+   "start": 5.433333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.721,
+     "text": "En 2020, tu la payais *500 euros*."
+    },
+    {
+     "t0": 2.775,
+     "t1": 4.028,
+     "text": "Une console qui vieillit,"
+    },
+    {
+     "t0": 4.108,
+     "t1": 5.508,
+     "text": "normalement, *ça baisse*."
+    },
+    {
+     "t0": 5.548,
+     "t1": 7.948,
+     "text": "La tienne ? *650* !"
+    }
+   ]
+  },
+  {
+   "id": "rayon",
+   "frames": 142,
+   "start": 13.3,
+   "subs": [
+    {
+     "t0": 0.169,
+     "t1": 1.641,
+     "text": "Et à *une semaine de Noël*,"
+    },
+    {
+     "t0": 1.721,
+     "t1": 3.134,
+     "text": "tu peux toujours chercher :"
+    },
+    {
+     "t0": 3.188,
+     "t1": 4.841,
+     "text": "les rayons sont *presque vides*."
+    }
+   ]
+  },
+  {
+   "id": "occasion",
+   "frames": 169,
+   "start": 18.033333333333335,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.16,
+     "text": "Même d'occasion,"
+    },
+    {
+     "t0": 1.24,
+     "t1": 3.373,
+     "text": "des annonces dépassent *600 euros*."
+    },
+    {
+     "t0": 3.427,
+     "t1": 4.68,
+     "text": "Plus cher que *la tienne, neuve*"
+    },
+    {
+     "t0": 4.76,
+     "t1": 6.04,
+     "text": "à sa sortie !"
+    }
+   ]
+  },
+  {
+   "id": "suspect",
+   "frames": 244,
+   "start": 23.666666666666668,
+   "subs": [
+    {
+     "t0": 0.225,
+     "t1": 2.625,
+     "text": "Ton suspect, c'est *GTA 6* ?"
+    },
+    {
+     "t0": 2.679,
+     "t1": 4.252,
+     "text": "Il a vidé les rayons, oui."
+    },
+    {
+     "t0": 4.332,
+     "t1": 5.772,
+     "text": "Mais il est sorti en *novembre*…"
+    },
+    {
+     "t0": 5.812,
+     "t1": 8.012,
+     "text": "et ton prix a bondi *dès avril*."
+    }
+   ]
+  },
+  {
+   "id": "glouton",
+   "frames": 254,
+   "start": 31.8,
+   "subs": [
+    {
+     "t0": 0.209,
+     "t1": 1.489,
+     "text": "Le vrai glouton,"
+    },
+    {
+     "t0": 1.609,
+     "t1": 3.009,
+     "text": "selon des analystes…"
+    },
+    {
+     "t0": 3.089,
+     "t1": 5.036,
+     "text": "c'est *l'intelligence artificielle* !"
+    },
+    {
+     "t0": 5.062,
+     "t1": 6.209,
+     "text": "Ses serveurs *engloutissent*"
+    },
+    {
+     "t0": 6.289,
+     "t1": 6.849,
+     "text": "les puces mémoire"
+    },
+    {
+     "t0": 6.889,
+     "t1": 8.209,
+     "text": "qu'il faut à ta console."
+    }
+   ]
+  },
+  {
+   "id": "addition",
+   "frames": 102,
+   "start": 40.266666666666666,
+   "subs": [
+    {
+     "t0": 0.142,
+     "t1": 1.438,
+     "text": "Elles coûtent plus cher…"
+    },
+    {
+     "t0": 1.478,
+     "t1": 2.398,
+     "text": "et *l'addition*,"
+    },
+    {
+     "t0": 2.478,
+     "t1": 3.278,
+     "text": "elle est *pour toi*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 157,
+   "start": 43.666666666666664,
+   "subs": [
+    {
+     "t0": 0.178,
+     "t1": 2.711,
+     "text": "L'IA a faim, ta console *vaut de l'or* :"
+    },
+    {
+     "t0": 2.765,
+     "t1": 4.018,
+     "text": "abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "slug": "2026-12-18-midi-ps5-vaut-de-l-or",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Pourquoi ta vieille PS5 *vaut de l'or* ?",
+      "[shocked] Pourquoi ta vieille P S cinq vaut de l'or ?"
+     ]
+    ],
+    [
+     [
+      "Un *glouton* fait grimper son prix…",
+      "Un glouton fait grimper son prix…"
+     ],
+     "devine *qui*."
+    ]
+   ],
+   "impacts": [
+    0.3
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "prix",
+   "say": [
+    [
+     [
+      "En 2020, tu la payais *500 euros*.",
+      "En deux mille vingt, tu la payais cinq cents euros."
+     ]
+    ],
+    [
+     "Une console qui vieillit,",
+     "normalement, *ça baisse*."
+    ],
+    [
+     [
+      "La tienne ? *650* !",
+      "La tienne ? Six cent cinquante !"
+     ]
+    ]
+   ],
+   "impacts": [
+    6.24
+   ]
+  },
+  {
+   "id": "rayon",
+   "say": [
+    [
+     [
+      "Et à *une semaine de Noël*,",
+      "[tense] Et à une semaine de Noël,"
+     ],
+     "tu peux toujours chercher :",
+     "les rayons sont *presque vides*."
+    ]
+   ]
+  },
+  {
+   "id": "occasion",
+   "say": [
+    [
+     "Même d'occasion,",
+     [
+      "des annonces dépassent *600 euros*.",
+      "des annonces dépassent six cents euros."
+     ]
+    ],
+    [
+     "Plus cher que *la tienne, neuve*",
+     "à sa sortie !"
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "suspect",
+   "say": [
+    [
+     [
+      "Ton suspect, c'est *GTA 6* ?",
+      "[amused] Ton suspect, c'est G T A six ?"
+     ]
+    ],
+    [
+     "Il a vidé les rayons, oui.",
+     "Mais il est sorti en *novembre*…",
+     [
+      "et ton prix a bondi *dès avril*.",
+      "et ton prix a bondi… dès avril."
+     ]
+    ]
+   ],
+   "impacts": [
+    0.32
+   ]
+  },
+  {
+   "id": "glouton",
+   "say": [
+    [
+     [
+      "Le vrai glouton,",
+      "[whispering] Le vrai glouton,"
+     ],
+     "selon des analystes…",
+     [
+      "c'est *l'intelligence artificielle* !",
+      "[shocked] c'est l'intelligence artificielle !"
+     ]
+    ],
+    [
+     "Ses serveurs *engloutissent*",
+     "les puces mémoire",
+     "qu'il faut à ta console."
+    ]
+   ],
+   "impacts": [
+    3.05
+   ]
+  },
+  {
+   "id": "addition",
+   "say": [
+    [
+     [
+      "Elles coûtent plus cher…",
+      "[serious] Elles coûtent plus cher…"
+     ],
+     "et *l'addition*,",
+     "elle est *pour toi*."
+    ]
+   ],
+   "impacts": [
+    2.6
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "L'IA a faim, ta console *vaut de l'or* :",
+      "[warm] L'I A a faim, ta console vaut de l'or :"
+     ],
+     "abonne-toi à *La Notif* !"
+    ]
+   ]
+  }
+ ],
+ "title": "Pourquoi ta vieille PS5 vaut de l'or (et ce n'est pas que GTA 6) 🎮",
+ "caption": "La PS5 avec lecteur coûtait 499,99 € à sa sortie en 2020 : elle est à 649,99 € depuis le 2 avril 2026, et quasi introuvable à une semaine de Noël. Sony dit compenser par ses prix la hausse de la mémoire, que des analystes attribuent à l'appétit des serveurs d'IA. #ps5 #gta6 #ia #gaming",
+ "sources": [
+  "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/",
+  "https://www.techtimes.com/articles/330542/20261112/ps5-passes-100-million-units-shipped-disc-model-costs-30-more-launch.htm",
+  "https://www.generation-nt.com/actualites/penurie-ps5-court-stock-gta-6-sony-vend-reconditionne-2085648",
+  "https://www.europe1.fr/technologies/le-raz-de-maree-provoque-par-gta-vi-a-des-consequences-ou-peut-on-trouver-une-ps5-aujourdhui-1243954"
+ ]
+}
