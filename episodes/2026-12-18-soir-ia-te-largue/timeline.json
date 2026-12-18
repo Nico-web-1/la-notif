@@ -1,0 +1,212 @@
+{
+ "fps": 30,
+ "slug": "2026-12-18-soir-ia-te-largue",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 165,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.297,
+     "t1": 2.038,
+     "text": "Et si une IA te *larguait* ?"
+    },
+    {
+     "t0": 2.064,
+     "t1": 3.211,
+     "text": "À New York, *des affiches*"
+    },
+    {
+     "t0": 3.251,
+     "t1": 4.331,
+     "text": "te le promettaient."
+    },
+    {
+     "t0": 4.411,
+     "t1": 5.451,
+     "text": "Mais il y a *un piège*…"
+    }
+   ]
+  },
+  {
+   "id": "principe",
+   "frames": 109,
+   "start": 5.5,
+   "subs": [
+    {
+     "t0": 0.163,
+     "t1": 1.737,
+     "text": "Ta moitié n'ose pas *te quitter* ?"
+    },
+    {
+     "t0": 1.763,
+     "t1": 2.67,
+     "text": "Elle confie *ses messages*"
+    },
+    {
+     "t0": 2.75,
+     "t1": 3.55,
+     "text": "à une appli…"
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "frames": 168,
+   "start": 9.133333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.762,
+     "text": "qui fabrique *son double* !"
+    },
+    {
+     "t0": 1.789,
+     "t1": 3.069,
+     "text": "Un faux *chéri*, chargé"
+    },
+    {
+     "t0": 3.109,
+     "t1": 4.149,
+     "text": "de te consoler…"
+    },
+    {
+     "t0": 4.189,
+     "t1": 5.869,
+     "text": "pendant que le vrai *s'en va*."
+    }
+   ]
+  },
+  {
+   "id": "moitie",
+   "frames": 246,
+   "start": 14.733333333333333,
+   "subs": [
+    {
+     "t0": 0.24,
+     "t1": 1.84,
+     "text": "Glaçant ? Mais toi,"
+    },
+    {
+     "t0": 1.92,
+     "t1": 2.88,
+     "text": "tu parles peut-être *déjà*"
+    },
+    {
+     "t0": 2.92,
+     "t1": 4.48,
+     "text": "d'amour à ChatGPT."
+    },
+    {
+     "t0": 4.52,
+     "t1": 5.32,
+     "text": "Près de *la moitié*"
+    },
+    {
+     "t0": 5.36,
+     "t1": 6.8,
+     "text": "des conseils de vie qu'on lui demande"
+    },
+    {
+     "t0": 6.88,
+     "t1": 8.32,
+     "text": "concernent *les relations*."
+    }
+   ]
+  },
+  {
+   "id": "souffle",
+   "frames": 199,
+   "start": 22.933333333333334,
+   "subs": [
+    {
+     "t0": 0.169,
+     "t1": 2.718,
+     "text": "Et en interne, *OpenAI* s'inquiète :"
+    },
+    {
+     "t0": 2.772,
+     "t1": 3.545,
+     "text": "il te répond parfois"
+    },
+    {
+     "t0": 3.665,
+     "t1": 5.065,
+     "text": "avec *trop d'assurance*…"
+    },
+    {
+     "t0": 5.145,
+     "t1": 6.985,
+     "text": "et peut *attiser tes émotions*."
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 143,
+   "start": 29.566666666666666,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.647,
+     "text": "Et l'appli qui te largue ?"
+    },
+    {
+     "t0": 1.673,
+     "t1": 2.66,
+     "text": "Elle *n'existe pas*…"
+    },
+    {
+     "t0": 2.98,
+     "t1": 4.58,
+     "text": "C'était la pub *d'un film* !"
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "frames": 86,
+   "start": 34.333333333333336,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.814,
+     "text": "Un homme y croit"
+    },
+    {
+     "t0": 0.894,
+     "t1": 1.934,
+     "text": "sa copine *remplacée*"
+    },
+    {
+     "t0": 1.974,
+     "t1": 3.054,
+     "text": "par *un clone*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 170,
+   "start": 37.2,
+   "subs": [
+    {
+     "t0": 0.156,
+     "t1": 1.676,
+     "text": "Ouf ! Pour te larguer,"
+    },
+    {
+     "t0": 1.756,
+     "t1": 3.196,
+     "text": "il faut encore *du courage*."
+    },
+    {
+     "t0": 3.276,
+     "t1": 4.476,
+     "text": "Abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}

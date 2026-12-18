@@ -1,0 +1,153 @@
+{
+ "slug": "2026-12-18-soir-ia-te-largue",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Et si une IA te *larguait* ?",
+      "[shocked] Et si une I A te larguait ?"
+     ]
+    ],
+    [
+     [
+      "À New York, *des affiches*",
+      "À New York, des affiches"
+     ],
+     "te le promettaient.",
+     [
+      "Mais il y a *un piège*…",
+      "Mais il y a un piège…"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.3
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "principe",
+   "say": [
+    [
+     [
+      "Ta moitié n'ose pas *te quitter* ?",
+      "[playful] Ta moitié n'ose pas te quitter ?"
+     ]
+    ],
+    [
+     "Elle confie *ses messages*",
+     "à une appli…"
+    ]
+   ]
+  },
+  {
+   "id": "double",
+   "say": [
+    [
+     "qui fabrique *son double* !"
+    ],
+    [
+     "Un faux *chéri*, chargé",
+     "de te consoler…",
+     "pendant que le vrai *s'en va*."
+    ]
+   ]
+  },
+  {
+   "id": "moitie",
+   "say": [
+    [
+     [
+      "Glaçant ? Mais toi,",
+      "[curious] Glaçant ? Mais toi,"
+     ],
+     "tu parles peut-être *déjà*",
+     "d'amour à ChatGPT."
+    ],
+    [
+     "Près de *la moitié*",
+     "des conseils de vie qu'on lui demande",
+     "concernent *les relations*."
+    ]
+   ]
+  },
+  {
+   "id": "souffle",
+   "say": [
+    [
+     [
+      "Et en interne, *OpenAI* s'inquiète :",
+      "[serious] Et en interne, Open A I s'inquiète :"
+     ],
+     "il te répond parfois",
+     "avec *trop d'assurance*…",
+     "et peut *attiser tes émotions*."
+    ]
+   ],
+   "montee": 0.8,
+   "impacts": [
+    0.34
+   ]
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "Et l'appli qui te largue ?",
+      "[whispering] Et l'appli qui te largue ?"
+     ],
+     [
+      "Elle *n'existe pas*…",
+      "Elle n'existe pas…"
+     ]
+    ],
+    [
+     [
+      "C'était la pub *d'un film* !",
+      "[excited] C'était la pub d'un film !"
+     ]
+    ]
+   ],
+   "impacts": [
+    2.9
+   ]
+  },
+  {
+   "id": "film",
+   "say": [
+    [
+     "Un homme y croit",
+     "sa copine *remplacée*",
+     "par *un clone*."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "Ouf ! Pour te larguer,",
+      "[warm] Ouf ! Pour te larguer,"
+     ],
+     "il faut encore *du courage*.",
+     "Abonne-toi à *La Notif* !"
+    ]
+   ],
+   "impacts": [
+    3.18
+   ]
+  }
+ ],
+ "title": "Une IA pour te larguer ? Le piège derrière les affiches de New York 💔",
+ "caption": "« Gentlr » promettait de rompre à ta place avec un double IA : tout était faux, c'était la pub d'un court métrage, The Replica. Mais selon un document interne d'OpenAI révélé par le New York Times, près de la moitié des conseils de vie demandés à ChatGPT concernent bien les relations (couple, famille, amis, collègues). #ia #amour #chatgpt #couple",
+ "sources": [
+  "https://www.ouest-france.fr/leditiondusoir/2026-12-09/deleguer-votre-rupture-amoureuse-a-l-ia-le-service-dystopique-fait-un-scandale-c-etait-en-realite-un-coup-marketing-genial-eb62bd9d-a618-46ef-a612-931af895d2a9",
+  "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/",
+  "https://www.journaldugeek.com/2026/12/01/confier-vos-peines-de-coeur-a-lia-est-une-tres-mauvaise-idee-la-preuve/",
+  "https://thenextweb.com/news/chatgpt-life-advice-internal-openai-document-relationships"
+ ]
+}
