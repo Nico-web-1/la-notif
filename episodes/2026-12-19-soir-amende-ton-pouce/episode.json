@@ -1,0 +1,167 @@
+{
+ "slug": "2026-12-19-soir-amende-ton-pouce",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Ton pouce vient de coûter",
+      "[shocked] Ton pouce vient de coûter"
+     ],
+     [
+      "*1,91 milliard* d'euros !",
+      "un virgule quatre-vingt-onze milliard d'euros !"
+     ]
+    ],
+    [
+     [
+      "C'est l'amende de *TikTok*,",
+      "C'est l'amende de TikTok,"
+     ],
+     "décidée par *l'Europe*."
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "dix",
+   "say": [
+    [
+     [
+      "Ça fait *10 euros*",
+      "[amused] Ça fait dix euros"
+     ],
+     "par utilisateur européen."
+    ],
+    [
+     "Et *ta* part…",
+     "tu vas la *toucher* ?"
+    ]
+   ]
+  },
+  {
+   "id": "geste",
+   "say": [
+    [
+     [
+      "Ce qui coince ? *Ton geste*.",
+      "[curious, storytelling] Ce qui coince ? Ton geste."
+     ]
+    ],
+    [
+     "Tu glisses…",
+     "la vidéo d'après est *déjà là*."
+    ],
+    [
+     "Ton fil n'a *jamais* de fin."
+    ]
+   ]
+  },
+  {
+   "id": "machine",
+   "say": [
+    [
+     [
+      "« Comme une *machine à sous* »,",
+      "[serious] Comme une machine à sous,"
+     ],
+     "dit la Commission européenne."
+    ],
+    [
+     "Et toi, tu y mets…",
+     "*ton temps*."
+    ]
+   ]
+  },
+  {
+   "id": "cinq",
+   "say": [
+    [
+     "Tu peux voir facilement",
+     [
+      "plus de *500 vidéos*",
+      "plus de cinq cents vidéos"
+     ],
+     "par jour !"
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "L'Europe exige donc",
+      "[tense] L'Europe exige donc…"
+     ],
+     "de *couper* ce fil sans fin,"
+    ],
+    [
+     "avec de *vraies pauses*,"
+    ],
+    [
+     "et *rien la nuit*",
+     "pour les mineurs."
+    ]
+   ],
+   "impacts": [
+    1.72
+   ]
+  },
+  {
+   "id": "appel",
+   "say": [
+    [
+     "Mais *ton appli*",
+     "ne change pas demain :"
+    ],
+    [
+     "TikTok *conteste* en justice,",
+     "et doit rendre son plan",
+     "d'ici *fin mai*."
+    ]
+   ],
+   "impacts": [
+    4.92
+   ],
+   "montee": 0.6
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "Et tes 10 euros ? *Zéro* !",
+      "[playful] Et tes dix euros ? Zéro !"
+     ]
+    ],
+    [
+     [
+      "Mais *ton temps*,",
+      "[warm] Mais ton temps,"
+     ],
+     "tu peux le *reprendre*."
+    ],
+    [
+     "Abonne-toi à *La Notif*,",
+     "et repose *ton pouce* !"
+    ]
+   ],
+   "impacts": [
+    1.45
+   ]
+  }
+ ],
+ "title": "Ton pouce vient de coûter 1,91 milliard d'euros à TikTok 👍",
+ "caption": "Défilement infini, vidéos qui s'enchaînent : le 17 décembre, la Commission européenne a infligé à TikTok 1,91 milliard d'euros d'amende, la plus lourde prononcée avec sa loi sur les services numériques (DSA), soit environ 10 euros par utilisateur de l'UE. TikTok conteste la décision et annonce un recours ; son plan d'action est attendu d'ici fin mai 2027. #tiktok #ecran #europe #tech",
+ "sources": [
+  "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design/",
+  "https://www.lemondeinformatique.fr/applications-developpement/tiktok-ecope-de-1-91-md-d-amende-pour-sa-conception-jugee-addictive",
+  "https://thenextweb.com/news/eu-tiktok-dsa-fine-addictive-design",
+  "https://selectra.info/telecom/actualites/marche/tiktok-amende-1-9-milliard-dsa-defilement-infini"
+ ]
+}

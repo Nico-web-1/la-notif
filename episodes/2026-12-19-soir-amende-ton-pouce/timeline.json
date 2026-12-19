@@ -1,0 +1,232 @@
+{
+ "fps": 30,
+ "slug": "2026-12-19-soir-amende-ton-pouce",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 183,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.262,
+     "t1": 1.256,
+     "text": "Ton pouce vient de coûter"
+    },
+    {
+     "t0": 1.296,
+     "t1": 3.923,
+     "text": "*1,91 milliard* d'euros !"
+    },
+    {
+     "t0": 3.949,
+     "t1": 5.096,
+     "text": "C'est l'amende de *TikTok*,"
+    },
+    {
+     "t0": 5.149,
+     "t1": 6.296,
+     "text": "décidée par *l'Europe*."
+    }
+   ]
+  },
+  {
+   "id": "dix",
+   "frames": 143,
+   "start": 6.1,
+   "subs": [
+    {
+     "t0": 0.193,
+     "t1": 1.233,
+     "text": "Ça fait *10 euros*"
+    },
+    {
+     "t0": 1.273,
+     "t1": 2.913,
+     "text": "par utilisateur européen."
+    },
+    {
+     "t0": 2.953,
+     "t1": 3.793,
+     "text": "Et *ta* part…"
+    },
+    {
+     "t0": 3.833,
+     "t1": 4.913,
+     "text": "tu vas la *toucher* ?"
+    }
+   ]
+  },
+  {
+   "id": "geste",
+   "frames": 200,
+   "start": 10.866666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.25,
+     "text": "Ce qui coince ? *Ton geste*."
+    },
+    {
+     "t0": 2.304,
+     "t1": 3.21,
+     "text": "Tu glisses…"
+    },
+    {
+     "t0": 3.264,
+     "t1": 4.997,
+     "text": "la vidéo d'après est *déjà là*."
+    },
+    {
+     "t0": 5.077,
+     "t1": 6.917,
+     "text": "Ton fil n'a *jamais* de fin."
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "frames": 162,
+   "start": 17.533333333333335,
+   "subs": [
+    {
+     "t0": 0.176,
+     "t1": 1.408,
+     "text": "« Comme une *machine à sous* »,"
+    },
+    {
+     "t0": 1.488,
+     "t1": 3.088,
+     "text": "dit la Commission européenne."
+    },
+    {
+     "t0": 3.128,
+     "t1": 4.688,
+     "text": "Et toi, tu y mets…"
+    },
+    {
+     "t0": 4.808,
+     "t1": 5.648,
+     "text": "*ton temps*."
+    }
+   ]
+  },
+  {
+   "id": "cinq",
+   "frames": 115,
+   "start": 22.933333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.159,
+     "text": "Tu peux voir facilement"
+    },
+    {
+     "t0": 1.239,
+     "t1": 2.519,
+     "text": "plus de *500 vidéos*"
+    },
+    {
+     "t0": 2.639,
+     "t1": 3.639,
+     "text": "par jour !"
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 179,
+   "start": 26.766666666666666,
+   "subs": [
+    {
+     "t0": 0.131,
+     "t1": 1.544,
+     "text": "L'Europe exige donc"
+    },
+    {
+     "t0": 1.598,
+     "t1": 3.131,
+     "text": "de *couper* ce fil sans fin,"
+    },
+    {
+     "t0": 3.171,
+     "t1": 4.424,
+     "text": "avec de *vraies pauses*,"
+    },
+    {
+     "t0": 4.478,
+     "t1": 5.171,
+     "text": "et *rien la nuit*"
+    },
+    {
+     "t0": 5.211,
+     "t1": 6.371,
+     "text": "pour les mineurs."
+    }
+   ]
+  },
+  {
+   "id": "appel",
+   "frames": 171,
+   "start": 32.733333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.68,
+     "text": "Mais *ton appli*"
+    },
+    {
+     "t0": 0.76,
+     "t1": 1.987,
+     "text": "ne change pas demain :"
+    },
+    {
+     "t0": 2.013,
+     "t1": 3.72,
+     "text": "TikTok *conteste* en justice,"
+    },
+    {
+     "t0": 3.76,
+     "t1": 4.68,
+     "text": "et doit rendre son plan"
+    },
+    {
+     "t0": 4.76,
+     "t1": 5.88,
+     "text": "d'ici *fin mai*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 234,
+   "start": 38.43333333333333,
+   "subs": [
+    {
+     "t0": 0.225,
+     "t1": 2.132,
+     "text": "Et tes 10 euros ? *Zéro* !"
+    },
+    {
+     "t0": 2.3,
+     "t1": 2.972,
+     "text": "Mais *ton temps*,"
+    },
+    {
+     "t0": 3.052,
+     "t1": 4.092,
+     "text": "tu peux le *reprendre*."
+    },
+    {
+     "t0": 4.172,
+     "t1": 5.372,
+     "text": "Abonne-toi à *La Notif*,"
+    },
+    {
+     "t0": 5.412,
+     "t1": 6.572,
+     "text": "et repose *ton pouce* !"
+    }
+   ]
+  }
+ ]
+}
