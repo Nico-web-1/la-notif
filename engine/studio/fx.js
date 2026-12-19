@@ -27,9 +27,14 @@ export function softbox(panels = PRESETS.keynote, base = '#05060c') {
 export const PRESETS = {
   keynote: [{ az: -55, el: 10, w: 14, h: 110, color: '#ffffff', power: 9 }, { az: 75, el: 0, w: 8, h: 120, color: '#7fb4ff', power: 12 }, { az: 150, el: 20, w: 40, h: 40, color: '#ff7a3a', power: 5 }, { az: 0, el: 78, w: 120, h: 24, color: '#ffffff', power: 3 }],
   or: [{ az: -40, el: 25, w: 30, h: 70, color: '#ffd9a0', power: 8 }, { az: 80, el: 0, w: 10, h: 130, color: '#ff8a2a', power: 10 }, { az: -130, el: 5, w: 12, h: 100, color: '#5a7dff', power: 8 }, { az: 0, el: 80, w: 160, h: 18, color: '#fff2dd', power: 4 }],
-  // looks JOYEUX (demande du 16 décembre) : lumière chaude et saturée, fonds colorés vifs, ombres teintées (jamais noires)
+  // looks JOYEUX (demande du 16 décembre) : ABANDONNÉS le 19 décembre, ne plus utiliser (soleil, bonbon)
   soleil: [{ az: -45, el: 28, w: 34, h: 70, color: '#fff0c2', power: 9 }, { az: 85, el: 5, w: 12, h: 120, color: '#ff9a5a', power: 9 }, { az: -140, el: 8, w: 14, h: 100, color: '#4fd6e8', power: 8 }, { az: 0, el: 80, w: 160, h: 20, color: '#ffffff', power: 5 }],
   bonbon: [{ az: -50, el: 25, w: 30, h: 80, color: '#fff4e0', power: 9 }, { az: 80, el: 0, w: 12, h: 120, color: '#ff6fae', power: 9 }, { az: -135, el: 10, w: 14, h: 100, color: '#4fc8ff', power: 9 }, { az: 160, el: 35, w: 60, h: 40, color: '#ffe45e', power: 5 }, { az: 0, el: 80, w: 160, h: 20, color: '#ffffff', power: 5 }],
+  // looks PREMIUM ET SÉRIEUX (demande du 19 décembre) : clé dure, contre-jour de couleur, base sombre ('#05060c'), reflets nets
+  studio: [{ az: -50, el: 22, w: 16, h: 90, color: '#ffffff', power: 11 }, { az: 100, el: 4, w: 7, h: 120, color: '#9fc4ff', power: 13 }, { az: 175, el: 18, w: 40, h: 30, color: '#ffe2bf', power: 3 }, { az: 0, el: 78, w: 120, h: 18, color: '#ffffff', power: 2 }],
+  acier: [{ az: -45, el: 30, w: 22, h: 80, color: '#e8f0ff', power: 10 }, { az: 80, el: 0, w: 8, h: 130, color: '#b9c7da', power: 11 }, { az: -150, el: 10, w: 10, h: 110, color: '#6f86a6', power: 7 }, { az: 0, el: 80, w: 140, h: 16, color: '#ffffff', power: 3 }],
+  ambre: [{ az: -50, el: 20, w: 18, h: 90, color: '#fff1dc', power: 10 }, { az: 85, el: 2, w: 8, h: 130, color: '#ff8a1f', power: 13 }, { az: -140, el: 8, w: 12, h: 100, color: '#3b4a6b', power: 5 }, { az: 0, el: 80, w: 120, h: 16, color: '#ffe6c4', power: 2 }],
+  glace: [{ az: -55, el: 18, w: 18, h: 90, color: '#f2fbff', power: 10 }, { az: 85, el: 3, w: 8, h: 130, color: '#4cc9ff', power: 13 }, { az: 170, el: 25, w: 50, h: 30, color: '#9fb4ff', power: 4 }, { az: 0, el: 80, w: 120, h: 16, color: '#dff4ff', power: 2 }],
   cyan: [{ az: -60, el: 15, w: 20, h: 90, color: '#5fe6ff', power: 8 }, { az: 70, el: 5, w: 10, h: 120, color: '#8a5bff', power: 11 }, { az: 180, el: 30, w: 80, h: 30, color: '#ffffff', power: 3 }, { az: 0, el: 80, w: 100, h: 20, color: '#cfe8ff', power: 3 }],
 };
 

@@ -39,6 +39,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
     (une victime d'arnaque non plus) ; pas de scène de violence conjugale ; pas de mineur à l'image. Une étude se présente comme une étude (qui, combien de personnes).
   - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer les thèmes entre eux
     et aux vidéos d'avant le 16 décembre (le propriétaire suit les statistiques TikTok).
+- **[SUSPENDU depuis le 19 décembre : look premium et sérieux, voir « LOOK PREMIUM ET SÉRIEUX » ; ne fais plus de vidéo avec animaux tant que le propriétaire ne les réautorise pas.]**
 - **DE TEMPS EN TEMPS, UNE VIDÉO AVEC DES ANIMAUX MIGNONS (demande du propriétaire du 15 décembre, précisée à 14 h 18 : PAS dans chaque vidéo).** Uniquement des animaux qu'on a chez soi :
   chien/chiot, chat/chaton, hamster, cochon d'Inde (le lapin, le furet ou d'autres se modélisent à la main, sur le même modèle). On les voit à l'image, en 3D, jamais en photo ni en vidéo réelle.
   0. **Fréquence : environ une vidéo sur quatre.** Compte les `+ANIMAL` de `historique.md` : s'il y en a eu dans les 3 dernières vidéos, il n'y en a PAS cette fois. Sinon, fais-en une seulement si une actu
@@ -72,7 +73,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 ## 3. Écrire `episodes/<slug>/episode.json` (slug = AAAA-MM-JJ-midi|soir-sujet)
 - Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
-- 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre (5 à 10 en général).
+- 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre, mais le montage est NERVEUX (voir « DYNAMISME ») : 12 à 18 plans en général, chacun portant une phrase courte ou un morceau de phrase.
 - **Parle au spectateur, au « tu », le plus possible (demande du propriétaire du 15 décembre).** Chaque fait est ramené à LUI : « ta connexion internet », « ton téléphone »,
   « ton forfait », « tes données », « ta batterie », « ta facture », « tu paies », « tu reçois », « ça te concerne ». Exemple : pas « 99 % du trafic Internet passe par des câbles »
   mais « 99 % de ta connexion passe par des câbles au fond de l'océan ». Pas « les utilisateurs d'iPhone », mais « toi qui as un iPhone ». Pas de « on » ni de « les gens » quand
@@ -85,7 +86,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
      ou renverse l'attente ; (c) le dénouement, chute ou révélation, dans la TOUTE dernière phrase (c'est la réponse à la question ouverte de l'accroche). Pas de plateau.
   3. **Le concret frappe plus que l'abstrait** : un chiffre ramené à un objet ou à une somme de sa vie (« 682 dollars, c'est ton prochain téléphone »), un détail précis et visuel,
      jamais une généralité.
-  4. **Joue la voix** : trois à cinq indications entre crochets par vidéo (`[whispering]`, `[tense]`, `[shocked]`, `[warm]`, `[excited]`, `[serious]`), une pour chaque changement d'émotion ;
+  4. **Joue la voix** : trois à cinq indications entre crochets par vidéo (`[whispering]`, `[tense]`, `[shocked]`, `[calm]`, `[serious]`, `[grave]`) ; pas de `[playful]` ni `[amused]` (ton sérieux), une pour chaque changement d'émotion ;
      ponctuation orale pour les silences (`…`, `—`) juste avant la révélation. Phrases courtes dans la tension, un peu plus longues dans le soulagement.
   5. **Image et son au service du moment** : le plan-choc tombe sur le sommet émotionnel ; impact sonore sur la révélation, montée juste avant, calme visuel et sonore juste avant le choc
      pour le faire ressortir.
@@ -100,8 +101,8 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
 - Écris pour l'oral : phrases parlées, de longueurs variées, avec des relances. Lis le texte à voix haute dans ta tête avant de valider.
-- Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[amused, energetic]`, `[playful]`, `[curious, storytelling]`),
-  uniquement dans la version prononcée : ["Le but :", "[playful] Le but :"]. Trois à cinq par vidéo, dont une au début de l'accroche, une par changement d'émotion, adaptées au sujet (ton sobre si le sujet est grave).
+- Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[serious]`, `[tense]`, `[calm, authoritative]`, `[curious, storytelling]`),
+  uniquement dans la version prononcée : ["Le but :", "[serious] Le but :"]. Trois à cinq par vidéo, dont une au début de l'accroche, une par changement d'émotion, adaptées au sujet (ton sobre et posé, un débit soutenu).
 - Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet, **sans tunnel** : la phrase d'abonnement est glissée dans la toute dernière phrase,
   sur une image forte et en mouvement, et ce plan reste court (moins de 3 s de parole en tout). Le plan d'abonnement est le moment où l'on décroche : ne le fais pas durer.
 - **Boucle, seulement si le sujet s'y prête** (jamais forcée) : quand la fin peut se raccorder à l'accroche, fais en sorte que la dernière phrase se prolonge naturellement
@@ -114,14 +115,21 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 ## 3 bis. Direction artistique : tu réalises un court métrage (avant d'écrire une ligne de code)
 Tu es réalisateur, chef décorateur et chef opérateur à la fois, avec une **liberté d'action immense**. Demande du propriétaire : des vidéos
 magnifiques, qui provoquent un « waouw », aux scènes propres à chacune, presque comme un court métrage, aussi crédibles que celles de Numerama ou Frandroid.
-Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni palette, ni structure, ni type d'infographie, ni plan de fin.
-- **COULEURS JOYEUSES (instruction du propriétaire, 16 décembre, valable pour TOUTES les vidéos, même sur un sujet de peur ou d'argent).** L'ambiance visuelle est gaie, lumineuse et saturée :
-  - Palette vive et chaude : jaune soleil, orange, corail, rose bonbon, turquoise, bleu ciel, vert menthe, violet vif. Deux ou trois couleurs franches par vidéo, pas un arc-en-ciel.
-  - Fonds colorés et clairs ou moyens (dégradés vifs), lumière chaude et généreuse, ombres teintées. INTERDIT : fonds noirs ou quasi noirs, bruns boueux, gris, verts sombres, ambiance « nuit », « film noir » ou « cyberpunk sombre ».
-    Pas de fond blanc délavé non plus : couleur franche, contraste par la lumière et la matière.
-  - Presets prêts à l'emploi dans `engine/studio/fx.js` : `PRESETS.soleil` et `PRESETS.bonbon` (voir `episodes/essai-joyeux/scenes.js`, réglages éprouvés : fond vif en dégradé, sol franchement coloré (violet, turquoise…) plutôt que pastel, `exposure` ≈ 0.9, `env` ≈ 0.55, `saturation` ≈ 1.3, `vignette` ≈ 0.3, base du softbox `'#2a1f3a'` et non `'#02030a'`). Pièges vus à l'essai : tout en pastel = image laiteuse et personnages sans contraste ; garde un sol ou un fond plus saturé que l'objet principal.
-  - Le sujet reste honnête : une arnaque ou une menace ne devient pas drôle. On la montre dans un monde coloré et vivant (le contraste colore/danger fait l'effet), jamais en l'enfermant dans le noir.
-  - Mention dans `storyboard.md` : écris la palette (2 ou 3 couleurs) sur la ligne d'ambiance.
+Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni structure, ni type d'infographie, ni plan de fin ; seul le cadre « LOOK PREMIUM ET SÉRIEUX » ci-dessous et le « DYNAMISME » s'appliquent à toutes les vidéos.
+- **LOOK PREMIUM ET SÉRIEUX (instruction du propriétaire, 19 décembre, valable pour TOUTES les vidéos ; il REMPLACE le look « joyeux » du 16 décembre, abandonné).**
+  Fini le style mignon et coloré : l'image doit ressembler à un reportage ou à une publicité haut de gamme (Apple, Bloomberg, Numerama, Frandroid). Le ton est sérieux, l'émotion vient
+  de la lumière, de l'échelle et du rythme, jamais de la mignonnerie ni de l'humour.
+  - **Palette** : une base neutre (noir profond, anthracite, graphite, bleu nuit, gris pierre, blanc cassé) et UNE couleur d'accent franche (deux au plus) qui porte le sujet :
+    ambre, cuivre, cyan glacé, rouge sang pour une menace, vert signal pour un soulagement. Contraste fort, noirs profonds permis (l'interdiction des fonds noirs est levée),
+    `saturation` 0.9 à 1.0, `exposure` ≈ 1.0, `vignette` ≈ 0.4. Les fonds clairs sobres (béton, pierre, blanc de galerie) restent permis pour varier, jamais saturés.
+  - **Matières et lumière** : métal brossé, verre, béton, pierre, cuir, bois sombre, laque, carbone ; lumière de studio contrastée (clé dure + contre-jour de couleur), reflets nets,
+    sol miroir ou satiné, brume ou poussière dans les faisceaux (`beams()`), vraie profondeur de champ, grain fin. Presets d'éclairage dans `engine/studio/fx.js` : `studio`, `acier`, `ambre`, `glace`
+    (et `keynote`, `or`, `cyan`) ; base du softbox sombre (`'#05060c'`).
+  - **INTERDIT** : pastel, rose bonbon, jaune soleil, turquoise, arc-en-ciel, dégradés vifs, presets `soleil` et `bonbon`, sol coloré, ciel d'été ; et tout ce qui fait jouet ou dessin animé :
+    figurines et personnages à visage, objets à pattes ou à yeux, peluches, cubes empilés, quartier-jouet, formes dodues, émoticônes, humour visuel. Les objets sont réalistes, à l'échelle, bien modelés.
+  - **Animaux de compagnie : SUSPENDUS** tant qu'aucun rendu sobre n'existe (`animaux.js` fabrique des peluches). Ne fais plus de vidéo `+ANIMAL` ; la règle plus haut reste là pour une reprise éventuelle.
+  - Le sujet reste honnête : une menace n'est ni minimisée ni rendue ludique.
+  - Mention dans `storyboard.md` : écris la palette (base + accent) sur la ligne d'ambiance.
 - **Invente.** Un fil visuel propre au sujet, qui traverse la vidéo : un voyage d'échelle, une maquette qui se construit, un plan-séquence à travers
   des décors, un monde miniature, une coupe géante d'un objet, une ville, un océan, un laboratoire, un théâtre d'objets… Ces exemples ne sont pas une liste
   dans laquelle piocher : trouve mieux.
@@ -135,12 +143,21 @@ Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni p
 - **AUCUN TEXTE INCRUSTÉ (règle du propriétaire, sans exception)** : à l'écran, seulement les sous-titres et ce qui est inscrit sur les objets eux-mêmes
   (écran, étiquette, plaque, afficheur, panneau fixé ou suspendu, calendrier, document). Ni titre, ni surtitre, ni pastille de source, ni bulle,
   ni légende, ni compteur, ni lettres qui flottent, y compris sur le premier plan. Les sources vont dans la légende du post.
+- **DYNAMISME (demande du propriétaire du 19 décembre : « beaucoup plus dynamique »).** Le montage et la caméra sont nerveux ; le look sérieux n'est pas un look lent.
+  1. **Plans courts** : 1,5 à 3 s en moyenne, jamais plus de 3 s sans coupe ou sans nouvel événement à l'image (plus strict que la règle des 4 s du « piment »). Seule exception : le plan-choc (4 à 6 s), qui enchaîne lui-même casse, débris et ralenti. Un plan = une phrase courte
+     ou un morceau de phrase, donc beaucoup de plans (voir point 3). Coupe sur le mot fort, pas à la fin de la phrase.
+  2. **Caméra toujours en mouvement rapide** : poussée, travelling latéral, orbite, chute, arrachement (whip) ; jamais une caméra qui dérive doucement. Au moins un plan sur trois commence en plein mouvement.
+  3. **Transitions** : `whip`, `zoom` et `flash` en priorité, `cut` sec sur les temps forts, `fondu` presque jamais. Varie-les, une transition différente de la précédente.
+  4. **Variation d'échelle et d'axe à chaque coupe** : gros plan, puis très large, puis plongée ; deux plans qui se suivent ne partagent ni cadrage ni direction de mouvement.
+  5. **Rampes de vitesse** : accélération vers le choc, ralenti sur le choc, reprise (le temps de la scène passe par une courbe, voir GUIDE, « Mouvement et montage »).
+  6. **Le dynamisme vient de l'image, pas du bruit** : on n'ajoute AUCUN impact sonore de plus (le propriétaire les a trouvés insupportables si fréquents, voir « Bruitages ») ; ce sont les coupes, la caméra
+     et les rampes qui font le rythme. Voix posée mais débit soutenu, sans blancs inutiles entre les phrases.
 - **LE PIMENT (demande du propriétaire du 15 décembre : « pas assez spectaculaire, ça manque de piment »).** Une vidéo belle mais calme est refusée.
   1. **Un plan-choc par vidéo** : un événement violent ou démesuré, filmé en gros plan et qui dure (4 à 6 s) : casse, explosion, effondrement, collision, déferlante,
      chute d'un objet géant, surcharge. C'est le sommet de la vidéo : il a le meilleur décor, le plus de matière (débris, étincelles, poussière, onde de choc),
      la physique simulée (Rapier) et, quand c'est possible, un ralenti (étire le temps de la scène autour du choc ; `shutter` donne le flou de mouvement). Ne le raccourcis pas.
   2. **Accroche violente** : les 1,5 premières secondes contiennent déjà un événement (choc, surgissement, rupture), jamais une approche douce ou un plan de présentation.
-  3. **Rythme** : aucun plan ne dépasse 4 s sans événement nouveau à l'image ; coupes calées sur les mots forts de la voix ; alterne grand et petit, calme et choc.
+  3. **Rythme** : voir « DYNAMISME » (aucun plan ne dépasse 3 s sans coupe ou événement nouveau) ; coupes calées sur les mots forts de la voix ; alterne grand et petit, calme et choc.
   4. **Enjeu à chaque plan** : quelque chose est menacé, casse, grandit, bascule ou explose. Un plan où l'on ne fait que montrer un objet est à repenser.
   5. **Contrastes d'échelle** : passe du minuscule au gigantesque (ou l'inverse) d'un plan à l'autre ; l'infini ou l'énorme se montre, pas se dit.
   6. **Le son frappe, mais rarement** : impact sur le plan-choc et 2 ou 3 autres temps forts seulement, montée avant la coupe forte (voir « Bruitages » au point 3). Le silence entre deux coups fait leur force.

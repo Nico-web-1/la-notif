@@ -48,12 +48,12 @@ Tout est fonction de `t` (rendu image par image) : jamais de `Math.random` (util
 - Le point visé (`look`) apparaît à `y = 960 − lift` (740 par défaut). Sujet entre 300 et 1000, sous-titres à 1110 (bande 1040-1180) :
   une inscription à lire se place au-dessus de y 1000 (`lift` remonte ou descend tout le plan).
 - Le sujet doit occuper au moins la moitié de la largeur sûre : gros plans, pas de petit objet perdu au milieu.
-- Look JOYEUX obligatoire (ROUTINE.md, « Couleurs joyeuses ») : fonds colorés vifs et clairs, presets `soleil` / `bonbon`, jamais de fond noir. Fonds blancs ou pâles + objets brillants = image délavée : prends un fond franchement coloré ; `dof`, `bloom`, `env` se baissent si l'image est laiteuse, `saturation` ≈ 1.3, `exposure` ≈ 0.9 (réglages de `episodes/essai-joyeux`).
+- Look PREMIUM ET SÉRIEUX obligatoire (ROUTINE.md, « LOOK PREMIUM ET SÉRIEUX ») : base neutre sombre ou pierre + une couleur d'accent, presets `studio` / `acier` / `ambre` / `glace` (fx.js), `saturation` 0.9 à 1.0, `exposure` ≈ 1.0, `vignette` ≈ 0.4, base du softbox `'#05060c'`, sol miroir ou satiné, brume dans les faisceaux. Presets `soleil` et `bonbon` abandonnés ; pas de pastel, pas d'objet à visage ou à pattes. Si l'image est écrasée, remonte `env` ou la clé du softbox plutôt que la saturation.
 - `size` = rayon utile de la scène (ombres) : 0,3 pour un objet posé, 2 à 5 pour une pièce.
 
 ## Mouvement et montage
-- La caméra bouge dans chaque plan (avance, orbite, grue, travelling) ET quelque chose bouge dans la scène.
-- `transition` : `whip`, `zoom`, `flash`, `fondu`, `cut` : varie-les.
+- La caméra bouge dans chaque plan (avance, orbite, grue, travelling) ET quelque chose bouge dans la scène, et vite : montage nerveux, plans de 1,5 à 3 s (ROUTINE.md, « DYNAMISME »).
+- `transition` : `whip`, `zoom`, `flash`, `cut` en priorité, `fondu` presque jamais ; une transition différente de la précédente.
 - Cale les apparitions sur `at[...]` (la voix).
 - Le plan-choc (voir ROUTINE.md, « LE PIMENT ») : débris et poussière avec `swarm` et `sparks`, chute et casse avec `physics.js` (Rapier). Pour un ralenti, fais passer le temps de ta scène par une courbe (rapide, puis étiré autour du choc, puis reprise) ; le flou de mouvement suit.
 
@@ -96,7 +96,7 @@ Outils (`engine/studio/`) :
 - Console à visage de diodes (humeurs), manette, porte-prix et étiquettes, carton éclatable, barrettes de mémoire, rayonnages, sapin, voiture-jouet, monstre-serveur à mâchoire (`glouton`) : `episodes/2026-12-18-midi-ps5-vaut-de-l-or/objets.js`. Un écran redessiné doit passer après la mise en scène (`s.fin` dans son `scenes.js`), sinon deux visages se superposent.
 - Figurines expressives (`figurine`, humeurs, bras, version clone), pièce montée en deux moitiés, robot pâtissier (`batteur`), affiche qui se décolle, pop-corn, clap géant, ville en biscuit, cœur dodu : `episodes/2026-12-18-soir-ia-te-largue/objets.js` ; `jets()` (projections balistiques avec ralenti, sans Rapier) dans son `scenes.js`. Un métal (`metalness: 1`) reflète le fond sombre du softbox et devient noir : rester vers 0,5.
 - Ampoule-œil à paupières (`oeil`, `foule` en instances), haie et guirlande qui écrit des mots (`haie`, `lettres`, `guirlande`), maison à toit ouvrant (`maison`, `versant`, `posesToit`), clé géante, cadenas, bouilloire de verre, nain de jardin, pions, gant de boxe : `episodes/2026-12-19-midi-lampes-je-te-vois/objets.js` ; tuyau vivant et village aux toits qui sautent (puis rejoué à l'envers) dans son `scenes.js`.
-- `outils.js` : socle commun des épisodes joyeux, à importer au lieu de le recopier : `scene()` (plans larges, `s.fin`), `jour(haut, bas, …)` (réglages de plein jour), `sol`, `ralenti`, `secousse`, `jets`, `etinc`, `poussiere`, `saut`, `rebond`, `hz`.
+- `outils.js` : socle commun des épisodes récents, à importer au lieu de le recopier : `scene()` (plans larges, `s.fin`), `jour(haut, bas, …)` (réglages de plein jour clair : pour le look premium, préfère les réglages de « Rendu poussé » avec un preset sombre, `sky` bas et base `'#05060c'`), `sol`, `ralenti`, `secousse`, `jets`, `etinc`, `poussiere`, `saut`, `rebond`, `hz`.
 - Pouce à pattes (`pouce`, humeurs, bras, marche, foule en instances), téléphone à pattes (`tel`), cartes vidéo dessinées (`cartes`), ruban-montagnes russes (dans son `scenes.js`), machine à rouleaux, piliers « pause », réveil, pièce gravée (`piece`), palmier, transat, lit : `episodes/2026-12-19-soir-amende-ton-pouce/objets.js`. Un personnage allongé à bout coloré peut prêter à confusion : garder une silhouette trapue et carrée.
 - `rng(graine)` : deux graines voisines donnent des premières valeurs presque égales (objets en tas) ; disperser la graine pour un hasard par objet.
 - `engine/apercu.mjs <slug> plan:seconde,plan:seconde… sortie.jpg [--rapide]` : planche d'instants précis, plus rapide que `--stills`.
