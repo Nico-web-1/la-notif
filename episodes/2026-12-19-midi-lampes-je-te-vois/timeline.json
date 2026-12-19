@@ -1,0 +1,232 @@
+{
+ "fps": 30,
+ "slug": "2026-12-19-midi-lampes-je-te-vois",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 220,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.913,
+     "text": "Et si ton jardin"
+    },
+    {
+     "t0": 0.993,
+     "t1": 3.26,
+     "text": "t'écrivait *« Je te vois »* ?"
+    },
+    {
+     "t0": 3.286,
+     "t1": 4.753,
+     "text": "C'est arrivé à *une journaliste*,"
+    },
+    {
+     "t0": 4.873,
+     "t1": 6.113,
+     "text": "avec ses *lampes connectées*."
+    },
+    {
+     "t0": 6.193,
+     "t1": 7.473,
+     "text": "Mais *qui* était là ?"
+    }
+   ]
+  },
+  {
+   "id": "cuisine",
+   "frames": 169,
+   "start": 7.333333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.287,
+     "text": "Puis sa *bouilloire* s'allume"
+    },
+    {
+     "t0": 1.367,
+     "t1": 2.247,
+     "text": "toute seule…"
+    },
+    {
+     "t0": 2.327,
+     "t1": 3.154,
+     "text": "*vide* !"
+    },
+    {
+     "t0": 3.18,
+     "t1": 4.167,
+     "text": "Et chez un collègue,"
+    },
+    {
+     "t0": 4.22,
+     "t1": 5.767,
+     "text": "c'est *l'arrosage* qui démarre."
+    }
+   ]
+  },
+  {
+   "id": "marque",
+   "frames": 180,
+   "start": 12.966666666666667,
+   "subs": [
+    {
+     "t0": 0.142,
+     "t1": 1.838,
+     "text": "Tout ça, c'est du *Govee*."
+    },
+    {
+     "t0": 1.878,
+     "t1": 3.358,
+     "text": "Tu en as *peut-être* chez toi."
+    },
+    {
+     "t0": 3.398,
+     "t1": 4.958,
+     "text": "Jusqu'à *37 millions* d'appareils"
+    },
+    {
+     "t0": 4.998,
+     "t1": 6.158,
+     "text": "étaient exposés !"
+    }
+   ]
+  },
+  {
+   "id": "cle",
+   "frames": 191,
+   "start": 18.966666666666665,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.224,
+     "text": "La faille ?"
+    },
+    {
+     "t0": 1.304,
+     "t1": 2.675,
+     "text": "Une *seule* clé numérique…"
+    },
+    {
+     "t0": 2.744,
+     "t1": 4.624,
+     "text": "pouvait *ouvrir* toutes ces maisons !"
+    },
+    {
+     "t0": 4.664,
+     "t1": 5.504,
+     "text": "Et *la tienne*,"
+    },
+    {
+     "t0": 5.544,
+     "t1": 6.664,
+     "text": "si tu en as !"
+    }
+   ]
+  },
+  {
+   "id": "position",
+   "frames": 161,
+   "start": 25.333333333333332,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.948,
+     "text": "Et l'appli peut garder"
+    },
+    {
+     "t0": 0.988,
+     "t1": 2.748,
+     "text": "*la position* de ta maison :"
+    },
+    {
+     "t0": 2.788,
+     "t1": 3.548,
+     "text": "celle d'un journaliste"
+    },
+    {
+     "t0": 3.588,
+     "t1": 5.708,
+     "text": "a été trouvée *au mètre près*."
+    }
+   ]
+  },
+  {
+   "id": "repare",
+   "frames": 229,
+   "start": 30.7,
+   "subs": [
+    {
+     "t0": 0.354,
+     "t1": 1.442,
+     "text": "Ouf, *le plus grave*"
+    },
+    {
+     "t0": 1.522,
+     "t1": 2.762,
+     "text": "est déjà réparé."
+    },
+    {
+     "t0": 2.802,
+     "t1": 3.869,
+     "text": "Mets *ton appli* à jour,"
+    },
+    {
+     "t0": 3.895,
+     "t1": 5.322,
+     "text": "et regarde *tes partages* :"
+    },
+    {
+     "t0": 5.342,
+     "t1": 6.282,
+     "text": "un *inconnu* ?"
+    },
+    {
+     "t0": 6.322,
+     "t1": 7.362,
+     "text": "Supprime-le !"
+    }
+   ]
+  },
+  {
+   "id": "intrus",
+   "frames": 131,
+   "start": 38.333333333333336,
+   "subs": [
+    {
+     "t0": 0.169,
+     "t1": 1.435,
+     "text": "Et l'intrus du *jardin* ?"
+    },
+    {
+     "t0": 1.489,
+     "t1": 2.662,
+     "text": "Un *gentil* chercheur,"
+    },
+    {
+     "t0": 2.702,
+     "t1": 4.422,
+     "text": "*de mèche* avec la journaliste !"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 117,
+   "start": 42.7,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.309,
+     "text": "Pour garder *l'œil ouvert*,"
+    },
+    {
+     "t0": 1.389,
+     "t1": 2.669,
+     "text": "abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "slug": "2026-12-19-midi-lampes-je-te-vois",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Et si ton jardin",
+      "[whispering] Et si ton jardin"
+     ],
+     [
+      "t'écrivait *« Je te vois »* ?",
+      "t'écrivait : je te vois ?"
+     ]
+    ],
+    [
+     "C'est arrivé à *une journaliste*,",
+     "avec ses *lampes connectées*."
+    ],
+    [
+     [
+      "Mais *qui* était là ?",
+      "[tense] Mais qui était là ?"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.32
+   ]
+  },
+  {
+   "id": "cuisine",
+   "say": [
+    [
+     "Puis sa *bouilloire* s'allume",
+     "toute seule…",
+     [
+      "*vide* !",
+      "vide !"
+     ]
+    ],
+    [
+     "Et chez un collègue,",
+     "c'est *l'arrosage* qui démarre."
+    ]
+   ]
+  },
+  {
+   "id": "marque",
+   "say": [
+    [
+     [
+      "Tout ça, c'est du *Govee*.",
+      "[serious] Tout ça, c'est du Govi."
+     ],
+     "Tu en as *peut-être* chez toi."
+    ],
+    [
+     [
+      "Jusqu'à *37 millions* d'appareils",
+      "Jusqu'à trente-sept millions d'appareils"
+     ],
+     "étaient exposés !"
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "cle",
+   "say": [
+    [
+     "La faille ?",
+     "Une *seule* clé numérique…",
+     [
+      "pouvait *ouvrir* toutes ces maisons !",
+      "[shocked] pouvait ouvrir toutes ces maisons !"
+     ]
+    ],
+    [
+     "Et *la tienne*,",
+     "si tu en as !"
+    ]
+   ],
+   "impacts": [
+    2.86
+   ]
+  },
+  {
+   "id": "position",
+   "say": [
+    [
+     "Et l'appli peut garder",
+     "*la position* de ta maison :"
+    ],
+    [
+     "celle d'un journaliste",
+     "a été trouvée *au mètre près*."
+    ]
+   ],
+   "impacts": [
+    3.47
+   ]
+  },
+  {
+   "id": "repare",
+   "say": [
+    [
+     [
+      "Ouf, *le plus grave*",
+      "[warm] Ouf, le plus grave"
+     ],
+     "est déjà réparé."
+    ],
+    [
+     "Mets *ton appli* à jour,",
+     "et regarde *tes partages* :"
+    ],
+    [
+     "un *inconnu* ?",
+     "Supprime-le !"
+    ]
+   ],
+   "impacts": [
+    6.62
+   ],
+   "montee": 0.6
+  },
+  {
+   "id": "intrus",
+   "say": [
+    [
+     [
+      "Et l'intrus du *jardin* ?",
+      "[playful] Et l'intrus du jardin ?"
+     ],
+     "Un *gentil* chercheur,",
+     "*de mèche* avec la journaliste !"
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Pour garder *l'œil ouvert*,",
+     "abonne-toi à *La Notif* !"
+    ]
+   ]
+  }
+ ],
+ "title": "« Je te vois » : quand les lampes du jardin se mettent à parler 👁️",
+ "caption": "Un chercheur a montré qu'il pouvait prendre la main sur des objets connectés Govee : jusqu'à 37 millions d'appareils, selon son estimation. Le plus grave est corrigé, la marque dit n'avoir trouvé aucune trace d'abus et prévoit les derniers correctifs d'ici fin mars 2027. #govee #maisonconnectee #cybersecurite #tech",
+ "sources": [
+  "https://appleinsider.com/articles/26/12/17/govees-security-flaw-shows-the-risks-of-putting-everyday-appliances-online",
+  "https://sg.news.yahoo.com/govee-fixes-major-flaws-exposed-135329278.html",
+  "https://techaeris.com/2026/12/18/govee-security-flaw/",
+  "https://www.linformatique.org/faille-critique-govee-controler-37-millions-appareils-connectes"
+ ]
+}
