@@ -1,0 +1,206 @@
+{
+ "slug": "2026-12-20-soir-qui-a-ton-passeport",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Qui a *ton passeport*,",
+      "[tense] Qui a ton passeport,"
+     ],
+     "*en ce moment* ?"
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "booking",
+   "say": [
+    [
+     [
+      "Depuis mercredi, *Booking*",
+      "[serious] Depuis mercredi, Booking"
+     ],
+     "prévient certains clients :"
+    ]
+   ]
+  },
+  {
+   "id": "papiers",
+   "say": [
+    [
+     "un *inconnu* a pu accéder",
+     "à leurs *papiers d'identité*…"
+    ]
+   ]
+  },
+  {
+   "id": "visage",
+   "say": [
+    [
+     "et à leurs photos",
+     "de vérification."
+    ],
+    [
+     "Parfois, *un selfie*."
+    ]
+   ]
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "Selon Booking, la brèche",
+      "[tense] Selon Booking, la brèche"
+     ],
+     "vient d'un *prestataire*…"
+    ],
+    [
+     "dont il *tait le nom*."
+    ]
+   ],
+   "montee": 0.8,
+   "impacts": [
+    2.215
+   ]
+  },
+  {
+   "id": "mdp",
+   "say": [
+    [
+     "Ton *mot de passe*,",
+     "tu peux le *changer*."
+    ]
+   ]
+  },
+  {
+   "id": "non",
+   "say": [
+    [
+     [
+      "Ton visage… *non*.",
+      "[whispering] Ton visage… — non."
+     ]
+    ]
+   ],
+   "impacts": [
+    1.3
+   ]
+  },
+  {
+   "id": "combien",
+   "say": [
+    [
+     "Combien de clients touchés ?"
+    ],
+    [
+     "Booking *ne le dit pas*."
+    ]
+   ]
+  },
+  {
+   "id": "reserve",
+   "say": [
+    [
+     [
+      "Tu as juste *réservé*",
+      "[calm] Tu as juste réservé"
+     ],
+     "une chambre ?"
+    ],
+    [
+     "Rien n'indique",
+     "que *tu es concerné*."
+    ]
+   ]
+  },
+  {
+   "id": "envoye",
+   "say": [
+    [
+     "Mais si tu as envoyé",
+     "*tes papiers*…"
+    ]
+   ]
+  },
+  {
+   "id": "mefie",
+   "say": [
+    [
+     "méfie-toi du moindre message",
+     "*signé Booking*."
+    ]
+   ],
+   "impacts": [
+    2.5
+   ]
+  },
+  {
+   "id": "filigrane",
+   "say": [
+    [
+     "Et *marque*",
+     "ta prochaine copie :"
+    ]
+   ]
+  },
+  {
+   "id": "outil",
+   "say": [
+    [
+     "un destinataire, une date."
+    ],
+    [
+     "L'outil de l'État est *gratuit*."
+    ]
+   ]
+  },
+  {
+   "id": "qui",
+   "say": [
+    [
+     [
+      "Alors, qui a *ton passeport* ?",
+      "[tense] Alors, qui a ton passeport ?"
+     ]
+    ],
+    [
+     [
+      "Peut-être… *un inconnu*.",
+      "[whispering] Peut-être… un inconnu."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     [
+      "Mais la prochaine copie",
+      "[calm] Mais la prochaine copie"
+     ],
+     "portera *ta marque*."
+    ],
+    [
+     "Abonne-toi à *La Notif* !"
+    ]
+   ],
+   "impacts": [
+    1.49
+   ]
+  }
+ ],
+ "title": "Qui a ton passeport, en ce moment ? 🛂",
+ "caption": "Depuis le 16 décembre, Booking.com prévient certains clients : un tiers non autorisé a pu accéder aux pièces d'identité et photos envoyées pour vérifier leur identité, chez un prestataire non nommé. Pour tes prochaines copies, l'État propose FiligraneFacile, gratuit. #booking #cybersecurite #voyage #tech",
+ "sources": [
+  "https://www.journaldugeek.com/2026/12/18/passeports-cartes-didentite-et-selfies-ce-nouveau-piratage-chez-booking-com-va-vous-donner-des-sueurs-froides/",
+  "https://www.malwarebytes.com/blog/data-breaches/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk",
+  "https://www.iphonote.com/actu/391517/booking-pieces-identite-prestataire-pirate",
+  "https://www.francetravail.fr/candidat/soyez-vigilants/filigrane-facile--un-nouveau-ser.html"
+ ]
+}
