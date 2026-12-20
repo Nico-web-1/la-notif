@@ -1,0 +1,239 @@
+{
+ "fps": 30,
+ "slug": "2026-12-20-midi-je-t-aime-programme",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 82,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.673,
+     "text": "Et si ce *« je t'aime »*"
+    },
+    {
+     "t0": 1.753,
+     "t1": 2.633,
+     "text": "était *programmé* ?"
+    }
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "frames": 97,
+   "start": 2.7333333333333334,
+   "subs": [
+    {
+     "t0": 0.174,
+     "t1": 2.014,
+     "text": "Sur *WhatsApp*, c'est possible,"
+    },
+    {
+     "t0": 2.094,
+     "t1": 3.214,
+     "text": "depuis *fin novembre*."
+    }
+   ]
+  },
+  {
+   "id": "savoir",
+   "frames": 60,
+   "start": 5.966666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.106,
+     "text": "Alors, comment *tu* peux le savoir ?"
+    }
+   ]
+  },
+  {
+   "id": "ecris",
+   "frames": 41,
+   "start": 7.966666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.47,
+     "text": "Tu écris *maintenant*…"
+    }
+   ]
+  },
+  {
+   "id": "coffre",
+   "frames": 43,
+   "start": 9.333333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.72,
+     "text": "et ça part *plus tard* :"
+    }
+   ]
+  },
+  {
+   "id": "delai",
+   "frames": 88,
+   "start": 10.766666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.92,
+     "text": "de *10 minutes*"
+    },
+    {
+     "t0": 1.0,
+     "t1": 2.68,
+     "text": "à *14 jours* après."
+    }
+   ]
+  },
+  {
+   "id": "eteint",
+   "frames": 59,
+   "start": 13.7,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.16,
+     "text": "Même si ton téléphone"
+    },
+    {
+     "t0": 1.24,
+     "t1": 2.2,
+     "text": "est *éteint*."
+    }
+   ]
+  },
+  {
+   "id": "rien",
+   "frames": 103,
+   "start": 15.666666666666666,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.144,
+     "text": "Et toi, quand tu le reçois ?"
+    },
+    {
+     "t0": 2.184,
+     "t1": 3.544,
+     "text": "*Rien* ne te le signale."
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 148,
+   "start": 19.1,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.234,
+     "text": "Ton *« bonne année »*"
+    },
+    {
+     "t0": 1.274,
+     "t1": 2.541,
+     "text": "de *minuit pile* ?"
+    },
+    {
+     "t0": 2.567,
+     "t1": 3.994,
+     "text": "Peut-être déjà écrit…"
+    },
+    {
+     "t0": 4.034,
+     "t1": 5.154,
+     "text": "*avant Noël*."
+    }
+   ]
+  },
+  {
+   "id": "dispute",
+   "frames": 71,
+   "start": 24.033333333333335,
+   "subs": [
+    {
+     "t0": 0.163,
+     "t1": 1.075,
+     "text": "Et si tu te disputes"
+    },
+    {
+     "t0": 1.195,
+     "t1": 2.595,
+     "text": "avec l'autre *entre-temps* ?"
+    }
+   ]
+  },
+  {
+   "id": "part",
+   "frames": 64,
+   "start": 26.4,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.844,
+     "text": "Ton message part *quand même*…"
+    }
+   ]
+  },
+  {
+   "id": "efface",
+   "frames": 49,
+   "start": 28.533333333333335,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.622,
+     "text": "sauf si tu l'effaces *à temps*."
+    }
+   ]
+  },
+  {
+   "id": "reponds",
+   "frames": 149,
+   "start": 30.166666666666668,
+   "subs": [
+    {
+     "t0": 0.138,
+     "t1": 2.645,
+     "text": "Alors, pour savoir ? *Réponds*."
+    },
+    {
+     "t0": 2.671,
+     "t1": 3.898,
+     "text": "Le message est programmé,"
+    },
+    {
+     "t0": 3.938,
+     "t1": 5.258,
+     "text": "*pas la conversation*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 179,
+   "start": 35.13333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.44,
+     "text": "Et même programmé…"
+    },
+    {
+     "t0": 1.48,
+     "t1": 3.52,
+     "text": "on a *pensé à toi*, en avance."
+    },
+    {
+     "t0": 3.56,
+     "t1": 4.84,
+     "text": "Abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}

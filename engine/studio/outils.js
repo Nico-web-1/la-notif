@@ -1,6 +1,7 @@
 // Petits outils communs aux épisodes « joyeux » : plein jour, sol, ralenti, secousse, projections balistiques, étincelles.
 import { THREE, shot as shot0, floor, lerp, rng } from '/engine/studio/index.js';
 import { softbox, PRESETS, swarm, sparks } from '/engine/studio/fx.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const S = Math.sin;
 export const lin = (x) => x;
 export const hz = (i) => { const x = S(i * 12.9898 + 4.137) * 43758.5453, q = rng(Math.floor((x - Math.floor(x)) * 2.1e9) + 1); q(); return q; };
@@ -27,3 +28,12 @@ export function jets(geo, m, n, at, t0, { v = 6, up = 4, g = 9, T = lin, s = 1, 
 export const etinc = (n, at, t0, { v = 5, l = 0.7, T = lin, taille = 0.1, color = '#fff0a0', g = 3 } = {}) => sparks(n, (i, t) => { const H = hz(i), q = T(t) - T(t0), a = H() * 6.283, e = Math.acos(2 * H() - 1), w = v * (0.3 + H()), d = l * (0.6 + H() * 0.6); if (q < 0 || q > d) return [0, -9, 0, 0]; return [at[0] + S(e) * Math.cos(a) * w * q, at[1] + Math.cos(e) * w * q - g * q * q, at[2] + S(e) * S(a) * w * q, taille * (1 - q / d)]; }, { color, power: 2.2 });
 /** anneau de poussière au sol (onde de choc) : boules claires qui s'écartent */
 export const poussiere = (geo, m, n, at, t0, { v = 9, T = lin, s = 0.5, d = 0.8 } = {}) => { n *= 2; s *= 0.5; const o = swarm(geo, m, n, (i, t, q) => { const H = hz(i + 5000), k = T(t) - T(t0), a = H() * 6.283, w = v * (0.5 + H() * 0.6); if (k <= 0 || k > d) return q.scale.setScalar(0); const u = k / d, r = w * (1 - Math.exp(-k * 3)) / 3; q.position.set(at[0] + Math.cos(a) * r, at[1] + 0.15 + H() * 0.9 * u, at[2] + S(a) * r); q.scale.setScalar(s * (0.5 + H()) * S(Math.PI * Math.sqrt(u))); }); o.castShadow = o.receiveShadow = true; return o; };
+/** fond les maillages d'un groupe immobile en un par matière (des milliers d'objets font perdre le contexte WebGL : images noires).
+ *  Les petites lumières sont regroupées par couleur en 3 rythmes ; userData.tick(t) les fait clignoter. */
+export function fusionne(g) {
+  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), L = new Map(), o = new THREE.Group(); let n = 0;
+  g.traverse((m) => { if (!m.isMesh) return; const e = m.material.emissive && m.material.emissive.getHex() && !m.material.emissiveMap, k = e ? `${m.material.emissive.getHexString()}-${n++ % 3}` : m.material.uuid; if (!L.has(k)) L.set(k, { e, f: n, mat: e ? m.material.clone() : m.material, s: m.castShadow && !e, geo: [] });
+    let q = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); if (q.index) q = q.toNonIndexed(); for (const a of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(a)) q.deleteAttribute(a); L.get(k).geo.push(q); });
+  const led = []; for (const q of L.values()) { const m = new THREE.Mesh(mergeGeometries(q.geo), q.mat); m.castShadow = m.receiveShadow = q.s; o.add(m); if (q.e) led.push(q); }
+  o.position.copy(g.position); o.quaternion.copy(g.quaternion); o.scale.copy(g.scale); o.userData.tick = (t) => led.forEach((q) => (q.mat.emissiveIntensity = S(t * (3 + q.f % 7) + q.f) > -0.3 ? 2.6 : 0.3)); return o;
+}

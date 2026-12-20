@@ -1,0 +1,183 @@
+{
+ "slug": "2026-12-20-midi-je-t-aime-programme",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Et si ce *« je t'aime »*",
+      "[tense] Et si ce « je t'aime »"
+     ],
+     "était *programmé* ?"
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "say": [
+    [
+     [
+      "Sur *WhatsApp*, c'est possible,",
+      "[serious] Sur WhatsApp, c'est possible,"
+     ],
+     "depuis *fin novembre*."
+    ]
+   ]
+  },
+  {
+   "id": "savoir",
+   "say": [
+    [
+     "Alors, comment *tu* peux le savoir ?"
+    ]
+   ]
+  },
+  {
+   "id": "ecris",
+   "say": [
+    [
+     "Tu écris *maintenant*…"
+    ]
+   ]
+  },
+  {
+   "id": "coffre",
+   "say": [
+    [
+     "et ça part *plus tard* :"
+    ]
+   ]
+  },
+  {
+   "id": "delai",
+   "say": [
+    [
+     [
+      "de *10 minutes*",
+      "de dix minutes"
+     ],
+     [
+      "à *14 jours* après.",
+      "à quatorze jours après."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "eteint",
+   "say": [
+    [
+     "Même si ton téléphone",
+     "est *éteint*."
+    ]
+   ]
+  },
+  {
+   "id": "rien",
+   "say": [
+    [
+     [
+      "Et toi, quand tu le reçois ?",
+      "[whispering] Et toi, quand tu le reçois ?"
+     ]
+    ],
+    [
+     "*Rien* ne te le signale."
+    ]
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "Ton *« bonne année »*",
+      "[tense] Ton « bonne année »"
+     ],
+     "de *minuit pile* ?"
+    ],
+    [
+     "Peut-être déjà écrit…",
+     "*avant Noël*."
+    ]
+   ],
+   "impacts": [
+    2.3
+   ]
+  },
+  {
+   "id": "dispute",
+   "say": [
+    [
+     [
+      "Et si tu te disputes",
+      "[serious] Et si tu te disputes"
+     ],
+     "avec l'autre *entre-temps* ?"
+    ]
+   ]
+  },
+  {
+   "id": "part",
+   "say": [
+    [
+     "Ton message part *quand même*…"
+    ]
+   ]
+  },
+  {
+   "id": "efface",
+   "say": [
+    [
+     "sauf si tu l'effaces *à temps*."
+    ]
+   ]
+  },
+  {
+   "id": "reponds",
+   "say": [
+    [
+     [
+      "Alors, pour savoir ? *Réponds*.",
+      "[calm] Alors, pour savoir ? Réponds."
+     ]
+    ],
+    [
+     "Le message est programmé,",
+     "*pas la conversation*."
+    ]
+   ],
+   "impacts": [
+    2.02
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Et même programmé…",
+     "on a *pensé à toi*, en avance."
+    ],
+    [
+     "Abonne-toi à *La Notif* !"
+    ]
+   ],
+   "impacts": [
+    3.73
+   ]
+  }
+ ],
+ "title": "Et si ce « je t'aime » était programmé ? 💌",
+ "caption": "Depuis le 25 novembre, WhatsApp déploie peu à peu les messages programmés : de 10 minutes à 14 jours à l'avance, même téléphone éteint. D'après les premiers guides, rien n'indique au destinataire que le message était prêt d'avance. #whatsapp #amour #couple #tech",
+ "sources": [
+  "https://www.blog-nouvelles-technologies.fr/395572/whatsapp-messages-programmes/",
+  "https://www.culturemobile.net/whatsapp-programmer-messages-android-ios",
+  "https://techpp.com/2026/11/26/schedule-messages-on-whatsapp/",
+  "https://gcn.com/whatsapp-rolls-out-scheduled-messages-days/23648"
+ ]
+}
