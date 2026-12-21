@@ -1,6 +1,6 @@
 # La Notif : consigne de chaque exécution
 
-Tu fabriques UNE vidéo et tu la programmes sur TikTok et YouTube Shorts. Personne ne relit.
+Tu fabriques UNE vidéo et tu la programmes sur TikTok, plus YouTube Shorts pour celle de midi (voir étape 6). Personne ne relit.
 Le créneau est donné par la tâche qui te lance : « midi » (publication 12h30) ou « soir » (18h30), heure de Paris.
 
 ## 0. Préparer
@@ -73,7 +73,10 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 ## 3. Écrire `episodes/<slug>/episode.json` (slug = AAAA-MM-JJ-midi|soir-sujet)
 - Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
-- 30 à 45 s, 600 à 750 caractères prononcés au total, tutoiement. Le nombre de plans est libre, mais le montage est NERVEUX (voir « DYNAMISME ») : 12 à 18 plans en général, chacun portant une phrase courte ou un morceau de phrase.
+- **Durée selon le créneau (test lancé le 21 décembre 2026, voir `analyse-stats.md`) :**
+  - **midi = format COURT** : 26 à 31 s, 420 à 470 caractères prononcés, 8 à 12 plans. Une seule idée, un seul rebondissement : coupe le contexte et le deuxième fait, garde l'accroche, le fait qui renverse, la chute. Jamais sous 26 s (`check.py` refuse sous 25 s) ; vérifie la « durée totale » affichée par `voice.py`.
+  - **soir = format habituel** : 40 à 48 s, 620 à 750 caractères prononcés, 12 à 18 plans.
+  Les deux : tutoiement, montage NERVEUX (voir « DYNAMISME »), chaque plan porte une phrase courte ou un morceau de phrase. Tout le reste de cette consigne (sources, plan-choc, accroche, chute) est identique.
 - **Parle au spectateur, au « tu », le plus possible (demande du propriétaire du 15 décembre).** Chaque fait est ramené à LUI : « ta connexion internet », « ton téléphone »,
   « ton forfait », « tes données », « ta batterie », « ta facture », « tu paies », « tu reçois », « ça te concerne ». Exemple : pas « 99 % du trafic Internet passe par des câbles »
   mais « 99 % de ta connexion passe par des câbles au fond de l'océan ». Pas « les utilisateurs d'iPhone », mais « toi qui as un iPhone ». Pas de « on » ni de « les gens » quand
@@ -97,6 +100,9 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
      (pas de « Le cabinet X prévoit… », « Selon une étude… » : le chiffre d'abord, la source ensuite).
   2. Pose dans les 5 premières secondes une **question ouverte** (une promesse dont la réponse n'arrive qu'à la toute fin) ; la dernière phrase y répond.
   3. **Test des 5 secondes** avant de valider : « si je ne voyais que ces 5 secondes (voix, image, son), est-ce que je resterais ? » Sinon, réécris l'accroche.
+  4. **Test du 21 décembre (les deux créneaux) : un objet que le spectateur possède, et un paradoxe.** La première phrase nomme un objet ou un geste de sa vie (téléphone, courrier, console, câble, message, chargeur…)
+     et lui colle quelque chose qui cloche ou un prix ; la toute première image montre CET objet en gros plan, en action. Pas de marque peu connue ni de menace abstraite en ouverture.
+     Choisis de préférence un sujet qui permet cette ouverture.
 - La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
 - Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
 - Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
@@ -210,12 +216,17 @@ Signale dans le compte rendu que le secours a servi.
 
 ## 6. Publier
 1. `sh engine/publish.sh <slug>` imprime l'URL publique de la vidéo.
-2. Buffer `get_account` puis `list_channels` pour les identifiants. Buffer `create_post`, une fois par chaîne : `schedulingType: automatic`, `mode: customScheduled`,
-   `dueAt` aujourd'hui à 12:30 ou 18:30 avec le décalage de Paris (voir `get_account`) ; heure dépassée = `shareNow`.
+2. Buffer `get_account` puis `list_channels` pour les identifiants. Buffer `create_post` : `schedulingType: automatic`, `mode: customScheduled`,
+   `dueAt` aujourd'hui à 12:30 ou 18:30 avec le décalage de Paris (voir `get_account`) ; heure dépassée = `shareNow` (TikTok).
+   - **YouTube : UN SEUL envoi par 24 h glissantes, et seulement par la tâche de MIDI.** La tâche du soir publie sur TikTok uniquement (constaté du 15 au 20 décembre : tout envoi à moins de 24 h du précédent échoue avec « daily posting limit », même à quelques secondes près).
+     Tâche de midi : `list_posts` sur la chaîne YouTube (statuts `sent` et `scheduled`, les `error` ne comptent pas), prends l'heure la plus récente (`sentAt`, sinon `dueAt`).
+     `dueAt` YouTube = la plus tardive de : 12:30 aujourd'hui, ou cette heure + 24 h + 3 min (arrondie à la minute supérieure). L'heure glisse donc de quelques minutes par jour : c'est voulu.
+     Si le résultat dépasse 16:00, ne mets rien sur YouTube ce jour-là et note-le dans `historique.md` (le lendemain repart à 12:30).
+     Si ce `dueAt` est déjà passé, utilise `shareNow`.
    - TikTok (chaîne `la_not1f`) : texte = titre + légende ; `metadata.tiktok.isAiGenerated: true`.
    - YouTube (chaîne `La Notif`) : texte = légende + sources ; `metadata.youtube` = {type: "short",
      title, categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: true}.
-3. Buffer `get_post` : vérifie que les deux sont programmés, sans erreur.
+3. Buffer `get_post` : vérifie que chaque post créé est programmé, sans erreur (midi : TikTok et YouTube ; soir : TikTok).
 
 ## 7. Garder la trace
 Ajoute une ligne à `historique.md` (colonne Template : « studio » ; colonne Look : l'idée visuelle en quelques mots), puis commit (episodes/, historique.md et les objets ajoutés à engine/studio/), `git pull --rebase`, `git push origin main`.
