@@ -1,0 +1,172 @@
+{
+ "slug": "2026-12-21-midi-courrier-36-euros",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Ce *courrier* va te coûter",
+      "[tense] Ce courrier va te coûter"
+     ],
+     [
+      "*36 euros*.",
+      "trente-six euros."
+     ]
+    ]
+   ],
+   "impacts": [
+    0.32
+   ]
+  },
+  {
+   "id": "echapper",
+   "say": [
+    [
+     "Est-ce que tu peux",
+     "y *échapper* ?"
+    ]
+   ]
+  },
+  {
+   "id": "orange",
+   "say": [
+    [
+     [
+      "Depuis début décembre, *Orange*",
+      "[serious] Depuis début décembre, Orange"
+     ],
+     "l'envoie à certains abonnés *Open* :"
+    ]
+   ]
+  },
+  {
+   "id": "combo",
+   "say": [
+    [
+     "ta *box* et ton *mobile*,",
+     "dans le même forfait."
+    ]
+   ]
+  },
+  {
+   "id": "trois",
+   "say": [
+    [
+     [
+      "*3 euros* de plus par mois…",
+      "trois euros de plus par mois…"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     "à partir de *février*."
+    ],
+    [
+     [
+      "Soit *36 euros* par an,",
+      "[tense] Soit trente-six euros par an,"
+     ],
+     "juste avant *Noël*."
+    ]
+   ],
+   "impacts": [
+    2.109
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "raison",
+   "say": [
+    [
+     [
+      "Et la raison, écrite",
+      "[grave] Et la raison, écrite"
+     ],
+     "dans ce courrier ?"
+    ]
+   ]
+  },
+  {
+   "id": "citation",
+   "say": [
+    [
+     [
+      "« Parce que votre *satisfaction*",
+      "[whispering] « Parce que votre satisfaction…"
+     ],
+     "est notre *priorité*. »"
+    ]
+   ]
+  },
+  {
+   "id": "refus",
+   "say": [
+    [
+     [
+      "Cette hausse, tu ne peux",
+      "[serious] Cette hausse, tu ne peux"
+     ],
+     "pas la *refuser*."
+    ]
+   ],
+   "impacts": [
+    0.5
+   ]
+  },
+  {
+   "id": "geste",
+   "say": [
+    [
+     "Mais des abonnés qui ont *protesté*",
+     "ont obtenu une *remise*",
+     [
+      "de 3 euros pendant un an.",
+      "de trois euros pendant un an."
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "loi",
+   "say": [
+    [
+     [
+      "Et surtout, la loi te laisse",
+      "[calm] Et surtout, la loi te laisse"
+     ],
+     [
+      "*4 mois*",
+      "quatre mois"
+     ],
+     "pour résilier *sans pénalité*."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Alors relis ce courrier.",
+     "Abonne-toi à *La Notif* !"
+    ]
+   ],
+   "impacts": [
+    1.621
+   ]
+  }
+ ],
+ "title": "Ce courrier va te coûter 36 € 📩",
+ "caption": "Orange prévient depuis début décembre certains abonnés Open (box et mobile réunis) : 3 € de plus par mois dès février 2027, soit 36 € par an. Tu ne peux pas refuser la hausse, mais la loi te laisse quatre mois pour résilier sans pénalité. #orange #box #forfait #tech",
+ "sources": [
+  "https://www.universfreebox.com/article/602378/orange-va-encore-augmenter-ses-tarifs-mauvaise-surprise-pour-certains-abonnes-livebox-et-mobile/amp",
+  "https://www.igen.fr/telecoms/2026/12/orange-va-encore-augmenter-le-prix-de-certaines-offres-open-en-fevrier-159761",
+  "https://www.presse-citron.net/parce-que-votre-satisfaction-est-notre-priorite-orange-augmente-encore-ses-prix-et-peine-a-se-justifier/",
+  "https://www.phonandroid.com/orange-augmente-le-prix-de-ses-forfaits-mobiles-et-internet-et-joyeux-noel.html",
+  "https://www.jechange.fr/telecom/internet/news/box-forfaits-7-1-pourcent-un-an-novembre-2026-insee-assurances-electricite"
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "fps": 30,
+ "slug": "2026-12-21-midi-courrier-36-euros",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 77,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.155,
+     "t1": 1.355,
+     "text": "Ce *courrier* va te coûter"
+    },
+    {
+     "t0": 1.395,
+     "t1": 2.475,
+     "text": "*36 euros*."
+    }
+   ]
+  },
+  {
+   "id": "echapper",
+   "frames": 47,
+   "start": 2.566666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 0.68,
+     "text": "Est-ce que tu peux"
+    },
+    {
+     "t0": 0.72,
+     "t1": 1.88,
+     "text": "y *échapper* ?"
+    }
+   ]
+  },
+  {
+   "id": "orange",
+   "frames": 114,
+   "start": 4.133333333333334,
+   "subs": [
+    {
+     "t0": 0.178,
+     "t1": 1.938,
+     "text": "Depuis début décembre, *Orange*"
+    },
+    {
+     "t0": 1.965,
+     "t1": 3.938,
+     "text": "l'envoie à certains abonnés *Open* :"
+    }
+   ]
+  },
+  {
+   "id": "combo",
+   "frames": 85,
+   "start": 7.933333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.637,
+     "text": "ta *box* et ton *mobile*,"
+    },
+    {
+     "t0": 1.663,
+     "t1": 2.97,
+     "text": "dans le même forfait."
+    }
+   ]
+  },
+  {
+   "id": "trois",
+   "frames": 52,
+   "start": 10.766666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.953,
+     "text": "*3 euros* de plus par mois…"
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 151,
+   "start": 12.5,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.709,
+     "text": "à partir de *février*."
+    },
+    {
+     "t0": 1.789,
+     "t1": 3.709,
+     "text": "Soit *36 euros* par an,"
+    },
+    {
+     "t0": 3.869,
+     "t1": 5.149,
+     "text": "juste avant *Noël*."
+    }
+   ]
+  },
+  {
+   "id": "raison",
+   "frames": 72,
+   "start": 17.533333333333335,
+   "subs": [
+    {
+     "t0": 0.155,
+     "t1": 1.451,
+     "text": "Et la raison, écrite"
+    },
+    {
+     "t0": 1.504,
+     "t1": 2.811,
+     "text": "dans ce courrier ?"
+    }
+   ]
+  },
+  {
+   "id": "citation",
+   "frames": 97,
+   "start": 19.933333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.935,
+     "text": "« Parce que votre *satisfaction*"
+    },
+    {
+     "t0": 2.015,
+     "t1": 3.695,
+     "text": "est notre *priorité*. »"
+    }
+   ]
+  },
+  {
+   "id": "refus",
+   "frames": 74,
+   "start": 23.166666666666668,
+   "subs": [
+    {
+     "t0": 0.194,
+     "t1": 1.474,
+     "text": "Cette hausse, tu ne peux"
+    },
+    {
+     "t0": 1.554,
+     "t1": 2.674,
+     "text": "pas la *refuser*."
+    }
+   ]
+  },
+  {
+   "id": "geste",
+   "frames": 138,
+   "start": 25.633333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.794,
+     "text": "Mais des abonnés qui ont *protesté*"
+    },
+    {
+     "t0": 1.874,
+     "t1": 2.834,
+     "text": "ont obtenu une *remise*"
+    },
+    {
+     "t0": 2.914,
+     "t1": 4.754,
+     "text": "de 3 euros pendant un an."
+    }
+   ]
+  },
+  {
+   "id": "loi",
+   "frames": 117,
+   "start": 30.233333333333334,
+   "subs": [
+    {
+     "t0": 0.215,
+     "t1": 1.762,
+     "text": "Et surtout, la loi te laisse"
+    },
+    {
+     "t0": 1.802,
+     "t1": 2.322,
+     "text": "*4 mois*"
+    },
+    {
+     "t0": 2.402,
+     "t1": 4.082,
+     "text": "pour résilier *sans pénalité*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 130,
+   "start": 34.13333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.831,
+     "text": "Alors relis ce courrier."
+    },
+    {
+     "t0": 1.871,
+     "t1": 3.151,
+     "text": "Abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}
