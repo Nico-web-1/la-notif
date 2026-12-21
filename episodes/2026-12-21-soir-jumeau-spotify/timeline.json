@@ -1,0 +1,263 @@
+{
+ "fps": 30,
+ "slug": "2026-12-21-soir-jumeau-spotify",
+ "scenes": [
+  {
+   "id": "hook",
+   "frames": 79,
+   "start": 0.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.557,
+     "text": "Ton appli de musique t'a trouvé"
+    },
+    {
+     "t0": 1.637,
+     "t1": 2.517,
+     "text": "une *âme sœur*."
+    }
+   ]
+  },
+  {
+   "id": "jamais",
+   "frames": 60,
+   "start": 2.6333333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.099,
+     "text": "Et tu ne pourras *jamais* lui parler."
+    }
+   ]
+  },
+  {
+   "id": "pourquoi",
+   "frames": 37,
+   "start": 4.633333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.05,
+     "text": "*Pourquoi* ?"
+    }
+   ]
+  },
+  {
+   "id": "wrapped",
+   "frames": 126,
+   "start": 5.866666666666666,
+   "subs": [
+    {
+     "t0": 0.2,
+     "t1": 2.44,
+     "text": "Depuis le *2 décembre*, *Spotify Wrapped*"
+    },
+    {
+     "t0": 2.52,
+     "t1": 4.44,
+     "text": "te présente ton *jumeau audio* :"
+    }
+   ]
+  },
+  {
+   "id": "pays",
+   "frames": 71,
+   "start": 10.066666666666666,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.341,
+     "text": "un *inconnu*, dans un *autre pays*,"
+    }
+   ]
+  },
+  {
+   "id": "commetoi",
+   "frames": 47,
+   "start": 12.433333333333334,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.865,
+     "text": "qui écoute *comme toi*."
+    }
+   ]
+  },
+  {
+   "id": "calcul",
+   "frames": 68,
+   "start": 14.0,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.386,
+     "text": "L'artiste que tu écoutes"
+    },
+    {
+     "t0": 1.466,
+     "t1": 2.586,
+     "text": "*tout le temps*…"
+    }
+   ]
+  },
+  {
+   "id": "duo",
+   "frames": 126,
+   "start": 16.266666666666666,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.425,
+     "text": "plus celui qui ne te *ressemble pas*."
+    },
+    {
+     "t0": 2.465,
+     "t1": 4.345,
+     "text": "Même duo, *même jumeau*."
+    }
+   ]
+  },
+  {
+   "id": "carte",
+   "frames": 131,
+   "start": 20.466666666666665,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.983,
+     "text": "Tu vois sa *ville*, son *âge*, son *signe*,"
+    },
+    {
+     "t0": 3.063,
+     "t1": 4.423,
+     "text": "l'heure où il écoute…"
+    }
+   ]
+  },
+  {
+   "id": "nom",
+   "frames": 39,
+   "start": 24.833333333333332,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.26,
+     "text": "mais *pas son nom*."
+    }
+   ]
+  },
+  {
+   "id": "vraie",
+   "frames": 89,
+   "start": 26.133333333333333,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.586,
+     "text": "Spotify le jure :"
+    },
+    {
+     "t0": 1.626,
+     "t1": 2.906,
+     "text": "c'est une *vraie personne*."
+    }
+   ]
+  },
+  {
+   "id": "choc",
+   "frames": 165,
+   "start": 29.1,
+   "subs": [
+    {
+     "t0": 0.214,
+     "t1": 1.286,
+     "text": "Un étudiant crée un site"
+    },
+    {
+     "t0": 1.366,
+     "t1": 2.539,
+     "text": "pour se retrouver :"
+    },
+    {
+     "t0": 2.593,
+     "t1": 4.059,
+     "text": "plus de *140 000 inscrits*"
+    },
+    {
+     "t0": 4.113,
+     "t1": 5.686,
+     "text": "en un jour, selon lui."
+    }
+   ]
+  },
+  {
+   "id": "oui",
+   "frames": 82,
+   "start": 34.6,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.128,
+     "text": "Contact seulement"
+    },
+    {
+     "t0": 1.208,
+     "t1": 2.648,
+     "text": "si vous dites *oui* tous les deux."
+    }
+   ]
+  },
+  {
+   "id": "preuve",
+   "frames": 70,
+   "start": 37.333333333333336,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 1.08,
+     "text": "Rien ne prouve que c'est"
+    },
+    {
+     "t0": 1.12,
+     "t1": 2.52,
+     "text": "*vraiment* ton jumeau."
+    }
+   ]
+  },
+  {
+   "id": "refuse",
+   "frames": 87,
+   "start": 39.666666666666664,
+   "subs": [
+    {
+     "t0": 0.137,
+     "t1": 1.897,
+     "text": "Spotify, lui, refuse"
+    },
+    {
+     "t0": 1.937,
+     "t1": 2.777,
+     "text": "de vous *présenter*."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "frames": 161,
+   "start": 42.56666666666667,
+   "subs": [
+    {
+     "t0": 0.12,
+     "t1": 2.86,
+     "text": "Pour protéger *sa vie privée*… et la tienne."
+    },
+    {
+     "t0": 2.9,
+     "t1": 4.18,
+     "text": "Abonne-toi à *La Notif* !"
+    }
+   ]
+  }
+ ]
+}

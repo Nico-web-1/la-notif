@@ -1,0 +1,190 @@
+{
+ "slug": "2026-12-21-soir-jumeau-spotify",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Ton appli de musique t'a trouvé",
+      "[tense] Ton appli de musique t'a trouvé"
+     ],
+     "une *âme sœur*."
+    ]
+   ],
+   "impacts": [
+    0.32
+   ]
+  },
+  {
+   "id": "jamais",
+   "say": [
+    [
+     "Et tu ne pourras *jamais* lui parler."
+    ]
+   ]
+  },
+  {
+   "id": "pourquoi",
+   "say": [
+    [
+     "*Pourquoi* ?"
+    ]
+   ]
+  },
+  {
+   "id": "wrapped",
+   "say": [
+    [
+     [
+      "Depuis le *2 décembre*, *Spotify Wrapped*",
+      "[serious] Depuis le deux décembre, Spotify Wrapped"
+     ],
+     "te présente ton *jumeau audio* :"
+    ]
+   ]
+  },
+  {
+   "id": "pays",
+   "say": [
+    [
+     "un *inconnu*, dans un *autre pays*,"
+    ]
+   ]
+  },
+  {
+   "id": "commetoi",
+   "say": [
+    [
+     "qui écoute *comme toi*."
+    ]
+   ]
+  },
+  {
+   "id": "calcul",
+   "say": [
+    [
+     "L'artiste que tu écoutes",
+     "*tout le temps*…"
+    ]
+   ]
+  },
+  {
+   "id": "duo",
+   "say": [
+    [
+     "plus celui qui ne te *ressemble pas*."
+    ],
+    [
+     "Même duo, *même jumeau*."
+    ]
+   ]
+  },
+  {
+   "id": "carte",
+   "say": [
+    [
+     "Tu vois sa *ville*, son *âge*, son *signe*,",
+     "l'heure où il écoute…"
+    ]
+   ]
+  },
+  {
+   "id": "nom",
+   "say": [
+    [
+     [
+      "mais *pas son nom*.",
+      "[whispering] mais pas son nom."
+     ]
+    ]
+   ],
+   "impacts": [
+    0.35
+   ]
+  },
+  {
+   "id": "vraie",
+   "say": [
+    [
+     "Spotify le jure :",
+     "c'est une *vraie personne*."
+    ]
+   ]
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "Un étudiant crée un site",
+      "[tense] Un étudiant crée un site"
+     ],
+     "pour se retrouver :"
+    ],
+    [
+     [
+      "plus de *140 000 inscrits*",
+      "plus de cent quarante mille inscrits"
+     ],
+     "en un jour, selon lui."
+    ]
+   ],
+   "montee": 0.8,
+   "impacts": [
+    2.84
+   ]
+  },
+  {
+   "id": "oui",
+   "say": [
+    [
+     "Contact seulement",
+     "si vous dites *oui* tous les deux."
+    ]
+   ]
+  },
+  {
+   "id": "preuve",
+   "say": [
+    [
+     "Rien ne prouve que c'est",
+     "*vraiment* ton jumeau."
+    ]
+   ]
+  },
+  {
+   "id": "refuse",
+   "say": [
+    [
+     [
+      "Spotify, lui, refuse",
+      "[calm] Spotify, lui, refuse"
+     ],
+     "de vous *présenter*."
+    ]
+   ],
+   "impacts": [
+    2.19
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Pour protéger *sa vie privée*… et la tienne.",
+     "Abonne-toi à *La Notif* !"
+    ]
+   ]
+  }
+ ],
+ "title": "Ton appli t'a trouvé une âme sœur… que tu ne pourras jamais rencontrer 🎧",
+ "caption": "Depuis le 2 décembre, Spotify Wrapped présente à chaque adulte un « jumeau audio » : un vrai inconnu, dans un autre pays, qui écoute comme lui, mais Spotify ne partage aucune information permettant de l'identifier. Des sites indépendants promettent de vous réunir, sans preuve que c'est le bon. #spotify #spotifywrapped #amour #tech",
+ "sources": [
+  "https://9to5google.com/2026/12/02/spotify-wrapped-2026/",
+  "https://newsweek.com/spotify-wont-connect-users-with-audio-twin-but-another-website-might-12789323",
+  "https://techcrunch.com/2026/12/02/someone-made-a-website-to-help-you-find-your-spotify-wrapped-audio-twin/",
+  "https://www.dexerto.com/entertainment/spotify-confirms-your-wrapped-audio-twin-is-a-real-person-and-explains-why-you-matched-3433927/",
+  "https://presse-citron.net/spotify-wrapped-pourquoi-les-internautes-sont-ils-obsedes-par-leur-sosie-musical/"
+ ]
+}
