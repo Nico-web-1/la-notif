@@ -1,0 +1,152 @@
+{
+ "slug": "2026-12-22-midi-carte-dans-son-telephone",
+ "scenes": [
+  {
+   "id": "hook",
+   "say": [
+    [
+     [
+      "Ta *carte* est dans ta *poche*…",
+      "[tense] Ta carte est dans ta poche…"
+     ]
+    ]
+   ],
+   "impacts": [
+    0.3
+   ]
+  },
+  {
+   "id": "escroc",
+   "say": [
+    [
+     "et dans le téléphone d'un *escroc*."
+    ]
+   ]
+  },
+  {
+   "id": "colis",
+   "say": [
+    [
+     [
+      "Un SMS : *colis bloqué*.",
+      "[serious] Un SMS : colis bloqué."
+     ]
+    ]
+   ],
+   "impacts": [
+    1.42
+   ]
+  },
+  {
+   "id": "carte",
+   "say": [
+    [
+     "Tu cliques,",
+     "tu tapes ta *carte*."
+    ]
+   ]
+  },
+  {
+   "id": "appel",
+   "say": [
+    [
+     "Puis « ta banque » t'*appelle* :"
+    ]
+   ]
+  },
+  {
+   "id": "code",
+   "say": [
+    [
+     [
+      "« Pour annuler un paiement,",
+      "« Pour annuler un paiement,"
+     ],
+     [
+      "dictez le *code* SMS. »",
+      "dictez le code SMS. »"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "choc",
+   "say": [
+    [
+     [
+      "Ce code n'annule *rien*.",
+      "[grave] Ce code n'annule rien."
+     ],
+     [
+      "Il *installe* ta carte",
+      "[shocked] Il installe ta carte"
+     ],
+     "dans *son* téléphone."
+    ]
+   ],
+   "impacts": [
+    1.38
+   ],
+   "montee": 0.8
+  },
+  {
+   "id": "paie",
+   "say": [
+    [
+     "Et il paie en *magasin*,",
+     "avec *ton* argent."
+    ]
+   ]
+  },
+  {
+   "id": "regle",
+   "say": [
+    [
+     [
+      "Un code *autorise* toujours,",
+      "[calm] Un code autorise toujours,"
+     ],
+     "jamais il n'*annule*."
+    ]
+   ],
+   "impacts": [
+    0.62
+   ]
+  },
+  {
+   "id": "donne",
+   "say": [
+    [
+     "Déjà donné ?",
+     "Appelle ta *banque*,"
+    ]
+   ]
+  },
+  {
+   "id": "supprime",
+   "say": [
+    [
+     "fais *supprimer* ta carte",
+     "de *son* téléphone."
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "say": [
+    [
+     "Garde *ce code*.",
+     "Abonne-toi à *La Notif* !"
+    ]
+   ]
+  }
+ ],
+ "title": "Ta carte est dans ta poche… et dans son téléphone 💳",
+ "caption": "Avant Noël, un faux SMS de colis peut servir à voler ta carte, puis un faux conseiller te réclame un code : ce code peut ajouter ta carte au téléphone de l'escroc. Les banques le rappellent, un code sert toujours à autoriser une opération, jamais à l'annuler. #arnaque #cartebancaire #colis #tech",
+ "sources": [
+  "https://www.lesclesdelabanque.com/uploads/2026/10/Guide-HS-Fraudes-Accessible.pdf",
+  "https://selectra.info/telecom/actualites/marche/arnaque-noel-code-sms-carte-wallet",
+  "https://www.ouest-france.fr/faits-divers/arnaques/noel-messages-vocaux-appels-de-faux-livreurs-attention-a-ces-nouvelles-formes-de-larnaque-aux-faux-colis-f1130be6-f7af-11f1-aaa2-a0a3a7f8bdc8",
+  "https://www.morer-avocat.com/post/fraude-apple-pay-la-banque-doit-elle-rembourser"
+ ]
+}
