@@ -36,7 +36,7 @@ Réglages communs : `x`, `y`, `rot`, `a` (le mot qui déclenche l'apparition, ou
 Cadre utile : tout l'important entre y 250 et 1450, x 60 à 1020 en haut et x 60 à 930 sous y 850 (boutons TikTok à droite, légende en bas).
 
 ## Gravures
-`"gravures": {"nom": "sujet en anglais"}` ou `{"sujet": "...", "format": "carre|large|haut", "photo": true}`. Environ 2 min par image (2 cœurs, processeur récent), aucun quota.
+`"gravures": {"nom": "sujet en anglais"}` ou `{"sujet": "...", "format": "carre|large|haut", "photo": true}`. Environ 2 min par image (2 cœurs, processeur récent), aucun quota. Sans AMX (`lscpu | grep amx` vide), compte 5 à 6 min par image : lance `graver.py` dès le texte écrit, 18 à 24 gravures au plus ; les images n'apparaissent qu'à la fin, le journal affiche « dessin » pour chacune.
 - Décris **un seul sujet, entier**, son orientation et son geste. Pas de texte dans l'image (les lettres générées sont fausses) : les mots se posent avec `mot`.
 - Personnages : inventés, jamais ressemblants à une personne réelle, jamais de marque ni de logo, pas de mineur.
 - 18 à 27 gravures par vidéo ; réutilise-en une ou deux de `banque/` au plus par vidéo, pour garder des vidéos différentes.

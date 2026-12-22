@@ -3,7 +3,7 @@
   python3 engine/gravure/graver.py <slug> [--refaire=nom1,nom2]
 Lit "gravures" dans episode.json : { "nom": "description en anglais du sujet" } ou { "nom": {"sujet": "...", "format": "carre|large|haut", "photo": true} }.
 Une gravure déjà dans l'épisode ou dans la banque n'est pas refaite. Regarder ensuite out/<slug>/gravures.jpg."""
-import json, math, os, pathlib, subprocess, sys, tempfile, time
+import hashlib, json, math, os, pathlib, subprocess, sys, tempfile, time
 import cv2, numpy as np
 
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent.parent
@@ -31,15 +31,23 @@ def lire_textes(fichier):
 def fabriquer(demandes):
     """demandes : [(fichier, texte, largeur, hauteur, graine, gris)]. Pic mesuré : 6 Go de mémoire, environ 2 min par image sur 2 cœurs récents."""
     import openvino as ov
-    tmp = tempfile.mktemp(suffix=".json"); pathlib.Path(tmp).write_text(json.dumps([d[1] for d in demandes]))
-    subprocess.run([sys.executable, __file__, "--textes", tmp], check=True); textes = np.load(tmp + ".npy", mmap_mode="r"); core = ov.Core(); perf = {"PERFORMANCE_HINT": "LATENCY"}
-    tr = core.compile_model(core.read_model(MODELE / "transformer/openvino_model.xml"), "CPU", perf)
-    vae = core.compile_model(core.read_model(MODELE / "vae_decoder/openvino_model.xml"), "CPU", perf)
+    # transformeur et décodeur ne sont jamais en mémoire ensemble (8 Go débordaient sur un processeur sans AMX) ; vecteurs et latents gardés sur disque pour la reprise
+    cle = lambda *a: str(pathlib.Path(tempfile.gettempdir()) / ("gravure-" + hashlib.md5(repr(a).encode()).hexdigest()))
+    vecteur = lambda d: cle(d[1]) + ".npy"; latent = lambda d: cle(d[1:5]) + ".lat.npy"
+    core = ov.Core(); perf = {"PERFORMANCE_HINT": "LATENCY"}; manque = [d for d in demandes if not os.path.exists(vecteur(d))]
+    if manque:
+        tmp = tempfile.mktemp(suffix=".json"); pathlib.Path(tmp).write_text(json.dumps([d[1] for d in manque]))
+        subprocess.run([sys.executable, __file__, "--textes", tmp], check=True)
+        for d, v in zip(manque, np.load(tmp + ".npy", mmap_mode="r")): np.save(vecteur(d), v)
+    if "--decoder" not in sys.argv and not all(os.path.exists(latent(d)) for d in demandes):
+        tr = core.compile_model(core.read_model(MODELE / "transformer/openvino_model.xml"), "CPU", perf)
     c = json.loads((MODELE / "vae_decoder/config.json").read_text())
     moy, ect = np.array(c["bn_running_mean_data"], np.float32), np.sqrt(np.array(c["bn_running_var_data"], np.float32) + 1e-4)
     ids_txt = np.zeros((1, 512, 4), np.float32); ids_txt[0, :, 3] = np.arange(512)
-    for (f, _, w, h, graine, gris), txt in zip(demandes, textes):
-        t0 = time.time(); H, W = h // 16, w // 16; L = H * W
+    for d in demandes:
+        f, _, w, h, graine, gris = d
+        if "--decoder" in sys.argv or os.path.exists(latent(d)): continue
+        txt = np.load(vecteur(d)); t0 = time.time(); H, W = h // 16, w // 16; L = H * W
         ids_img = np.zeros((1, L, 4), np.float32); ids_img[0, :, 1] = np.repeat(np.arange(H), W); ids_img[0, :, 2] = np.tile(np.arange(W), H)
         # calendrier de débruitage officiel (4 étapes, décalage selon la taille)
         m10, m200 = 8.73809524e-05 * L + 1.89833333, .00016927 * L + .45666666; p = (m200 - m10) / 190; mu = p * 4 + m200 - 200 * p
@@ -48,6 +56,13 @@ def fabriquer(demandes):
         for a, b in zip(s[:-1], s[1:]):
             v = tr({"hidden_states": x, "encoder_hidden_states": np.array(txt, np.float32), "timestep": np.array([a], np.float32), "img_ids": ids_img, "txt_ids": ids_txt})[0]
             x = x + (b - a) * np.array(v, np.float32)
+        np.save(latent(d), x); print(f"{f.stem} : dessin {time.time() - t0:.0f} s", flush=True)
+    if "--decoder" not in sys.argv:  # processus neuf : la mémoire du transformeur est rendue
+        os.execv(sys.executable, [sys.executable, __file__, sys.argv[1], "--serie", "--decoder"])
+    vae = core.compile_model(core.read_model(MODELE / "vae_decoder/openvino_model.xml"), "CPU", perf)
+    for d in demandes:
+        f, _, w, h, graine, gris = d
+        t0 = time.time(); H, W = h // 16, w // 16; x = np.load(latent(d))
         z = (x[0] * ect + moy).T.reshape(32, 2, 2, H, W).transpose(0, 3, 1, 4, 2).reshape(1, 32, 2 * H, 2 * W).astype(np.float32)
         im = np.clip((np.array(vae([z])[0])[0].transpose(1, 2, 0) + 1) * 127.5, 0, 255).astype(np.uint8)[..., ::-1]
         cv2.imwrite(str(f), cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) if gris else im, [cv2.IMWRITE_PNG_COMPRESSION, 9])
