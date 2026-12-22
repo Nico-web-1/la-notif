@@ -13,7 +13,7 @@ def bounds(a):  # début et fin utiles (sans les silences)
     return max(0, idx[0] - 300), min(len(a), idx[-1] + 900)
 
 def curl(url, payload):
-    cmd = ["curl", "-sS", "--fail-with-body", "--max-time", "90", url, "-H", "content-type: application/json", "--data-binary", "@-"]
+    cmd = ["curl", "-sS", "--fail-with-body", "--max-time", "420", url, "-H", "content-type: application/json", "--data-binary", "@-"]
     if os.environ.get("ELEVENLABS_API_KEY"):  # inutile si la clé est ajoutée par un secret réseau
         cmd += ["-H", "xi-api-key: " + os.environ["ELEVENLABS_API_KEY"]]
     r = subprocess.run(cmd, input=json.dumps(payload).encode(), capture_output=True)

@@ -1,13 +1,14 @@
 # La Notif : consigne de chaque exécution
 
-Tu fabriques UNE vidéo et tu la programmes sur TikTok, plus YouTube Shorts pour celle de midi (voir étape 6). Personne ne relit.
+Tu fabriques UNE vidéo et tu la programmes sur TikTok, plus YouTube Shorts pour celle de midi (voir étape 5). Personne ne relit.
+**Direction artistique de la chaîne (décision de Nicolas du 22 décembre 2026, pour TOUTES les vidéos) : style « gravure », voix OSCAR, musique PHONK.** Le style est décrit dans `engine/gravure/GUIDE.md`. L'ancien style 3D est archivé dans `ROUTINE-3D.md` : ne t'en sers pas.
 Le créneau est donné par la tâche qui te lance : « midi » (publication 12h30) ou « soir » (18h30), heure de Paris.
 
 ## 0. Préparer
 1. Le dépôt `la-notif` est normalement déjà cloné ; sinon le cloner avec droit de pousser.
-   Se mettre sur `main` à jour (`git checkout main && git pull`), puis `sh setup.sh`.
-   **Une vidéo demande plusieurs heures** : publication à 12h30 ou 18h30, départ environ six heures avant. Regarde l'heure à chaque étape.
-2. Lire `historique.md` ; `episodes/geminides/episode.json` sert de modèle pour la structure du fichier. Date et heure de Paris : `TZ=Europe/Paris date`.
+   Se mettre sur `main` à jour (`git checkout main && git pull`), puis `sh setup.sh` et `sh engine/gravure/installer.sh`.
+   **Une vidéo demande environ deux heures** : publication à 12h30 ou 18h30, départ environ six heures avant. Regarde l'heure à chaque étape.
+2. Lire `historique.md` ; `episodes/essai-gravure-courrier/episode.json` sert de modèle pour la structure du fichier. Date et heure de Paris : `TZ=Europe/Paris date`.
 3. Buffer `get_account` puis `list_posts` : s'il existe déjà un post programmé ou publié dont l'heure tombe
    aujourd'hui entre 11h et 15h (créneau midi) ou entre 17h et 21h (créneau soir), heure de Paris, arrête-toi.
 
@@ -24,7 +25,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   Chaque vidéo prend l'actualité tendance (règle ci-dessus) sous l'angle d'un de ces trois thèmes. Thème : prends celui des trois qui n'a pas servi depuis le plus longtemps
   (regarde les `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]`, `[ÉMOTION·AMOUR]` de `historique.md` ; au tout début, ordre PEUR, ARGENT, AMOUR). Si aucune actu tendance ne tient pour ce thème,
   prends le suivant dans l'ordre plutôt que de forcer un sujet faible. Le thème est l'émotion, le sujet reste la technologie.
-  Mêmes règles que toutes les vidéos : accroche en 8 mots, plan-choc, bruitages.
+  Mêmes règles que toutes les vidéos : accroche en 8 mots, temps forts.
   - **PEUR** : arnaques par SMS ou appel, faux sites, clonage de voix, fuites de données, piratage, « mon téléphone m'écoute-t-il ? », ce que savent vos applications.
     Ton factuel, jamais alarmiste. Donne l'état des faits et ce que recommandent les organismes officiels (en les citant) ; n'explique JAMAIS à un spectateur comment réaliser
     une arnaque ou une intrusion.
@@ -39,27 +40,10 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
     (une victime d'arnaque non plus) ; pas de scène de violence conjugale ; pas de mineur à l'image. Une étude se présente comme une étude (qui, combien de personnes).
   - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer les thèmes entre eux
     et aux vidéos d'avant le 16 décembre (le propriétaire suit les statistiques TikTok).
-- **[SUSPENDU depuis le 19 décembre : look premium et sérieux, voir « LOOK PREMIUM ET SÉRIEUX » ; ne fais plus de vidéo avec animaux tant que le propriétaire ne les réautorise pas.]**
-- **DE TEMPS EN TEMPS, UNE VIDÉO AVEC DES ANIMAUX MIGNONS (demande du propriétaire du 15 décembre, précisée à 14 h 18 : PAS dans chaque vidéo).** Uniquement des animaux qu'on a chez soi :
-  chien/chiot, chat/chaton, hamster, cochon d'Inde (le lapin, le furet ou d'autres se modélisent à la main, sur le même modèle). On les voit à l'image, en 3D, jamais en photo ni en vidéo réelle.
-  0. **Fréquence : environ une vidéo sur quatre.** Compte les `+ANIMAL` de `historique.md` : s'il y en a eu dans les 3 dernières vidéos, il n'y en a PAS cette fois. Sinon, fais-en une seulement si une actu
-     tech × animaux vraie et forte existe (voir 2) ; à défaut, pas d'animal, on ne force rien. Les autres vidéos n'en contiennent pas.
-  1. **Fabrication** : `import { animal } from '/engine/studio/animaux.js'` (voir « Animaux » dans `engine/studio/GUIDE.md`) : `animal('chiot'|'chaton'|'hamster'|'cochon', { at, ry, humeur, taille })`,
-     puis `s.on((t) => bête.userData.tick(t))`. Style peluche volontaire. Lis le GUIDE avant : cadre vertical étroit (au plus 3 animaux par plan, serrés), animal regardant l'objet ou l'écran du sujet.
-  2. **Le lien avec le sujet doit être vrai.** Priorité aux vrais sujets « tech × animaux » quand l'actualité en offre : IA qui décode les sons d'animaux, puces et traceurs pour animaux perdus,
-     gamelles, caméras et colliers connectés et leurs abonnements, fuites de données de ces applis, fausses annonces de chiots (arnaque), faux vétérinaires en ligne, vidéos d'animaux générées par IA.
-     Sans actu animale qui tienne, on ne met pas d'animal : jamais de lien inventé ni forcé, jamais d'animal posé dans le décor pour faire joli.
-  3. **La PITIÉ est autorisée comme émotion cible**, surtout dans ces vidéos d'animaux (en plus de la peur, l'argent, l'amour), sous ces garde-fous :
-     - elle vient d'un **fait vrai et vérifiable** (abandon, animal perdu, arnaque qui ruine des familles, données volées) ; on la dit comme un fait, sans l'embellir ;
-     - **jamais** de cruauté, de blessure, de sang, de maladie visible ni de mort d'animal, en image comme en mot. La pitié passe par l'**implicite** : gamelle vide, laisse qui attend, roue de hamster arrêtée, coussin vide, regard vers la porte ;
-     - **aucun appel aux dons**, aucun lien ni nom de collecte, aucune demande d'argent ; pas de conseil vétérinaire ni de santé ;
-     - la vidéo finit par un **soulagement** (une solution concrète, une bonne nouvelle, un geste simple), pas sur la détresse ;
-     - elle ne vise pas des personnes fragiles (deuil, solitude) et ne sert pas à culpabiliser le spectateur ;
-     - TikTok peut limiter les contenus sur la maltraitance animale : en cas de doute sur une scène, change-la (la règle précise de TikTok n'a pas été vérifiée).
-  4. Dans `historique.md`, ajoute `+ANIMAL` juste après la balise du thème, hors des crochets (ex. `[ÉMOTION·PEUR] +ANIMAL`), et `+PITIÉ` quand la pitié est l'émotion cible ; la balise `[ÉMOTION·…]` reste intacte, la rotation des thèmes la lit.
+- Vidéos avec animaux : suspendues depuis le 19 décembre, tant que le propriétaire ne les réautorise pas (règles gardées dans `ROUTINE-3D.md`).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
   Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
-  proximité avec le spectateur, force visuelle en 3D, fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
+  proximité avec le spectateur, force visuelle en gravures (objets, gestes, personnages, symboles faciles à dessiner), fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
 - Politique, guerre, faits divers avec victimes, santé, argent, rumeurs et fuites : autorisés dès qu'ils touchent
   à la tech ou aux sciences (choix du propriétaire). Ton factuel, sans prise de parti ni image choquante.
   Une rumeur est annoncée comme rumeur, avec qui la rapporte. On rapporte les faits, sans dire au spectateur
@@ -71,12 +55,12 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - Pas confirmé = on coupe la phrase ou on change de sujet (sauf rumeur présentée comme telle). Le titre ne promet rien que la vidéo ne tienne.
 
 ## 3. Écrire `episodes/<slug>/episode.json` (slug = AAAA-MM-JJ-midi|soir-sujet)
-- Même structure que le modèle (sans `template` ni `look`) : `slug` (identique au dossier), `scenes`, `title` (≤ 90 caractères), `caption`
+- Même structure que le modèle : `slug` (identique au dossier), `style` (« gravure »), `musique` (toujours « phonk »), `plans`, `gravures`, `title` (≤ 90 caractères), `caption`
   (2 phrases + 4 mots-dièse), `sources` (au moins 2 sites différents).
 - **Durée selon le créneau (test lancé le 21 décembre 2026, voir `analyse-stats.md`) :**
-  - **midi = format COURT** : 26 à 31 s, 420 à 470 caractères prononcés, 8 à 12 plans. Une seule idée, un seul rebondissement : coupe le contexte et le deuxième fait, garde l'accroche, le fait qui renverse, la chute. Jamais sous 26 s (`check.py` refuse sous 25 s) ; vérifie la « durée totale » affichée par `voice.py`.
-  - **soir = format habituel** : 40 à 48 s, 620 à 750 caractères prononcés, 12 à 18 plans.
-  Les deux : tutoiement, montage NERVEUX (voir « DYNAMISME »), chaque plan porte une phrase courte ou un morceau de phrase. Tout le reste de cette consigne (sources, plan-choc, accroche, chute) est identique.
+  - **midi = format COURT** : 26 à 31 s, 530 à 600 caractères prononcés (Oscar dit environ 20 caractères par seconde, sans compter les indications entre crochets), 24 à 32 plans. Une seule idée, un seul rebondissement : garde l'accroche, le fait qui renverse, la chute. Jamais sous 26 s (`controle.py` refuse sous 25 s) ; vérifie la « durée totale » affichée par `voix.py`.
+  - **soir = format habituel** : 40 à 48 s, 800 à 930 caractères prononcés, 36 à 46 plans.
+  Les deux : tutoiement, chaque plan porte un morceau de phrase de 2 à 5 mots. Tout le reste de cette consigne (sources, temps forts, accroche, chute) est identique.
 - **Parle au spectateur, au « tu », le plus possible (demande du propriétaire du 15 décembre).** Chaque fait est ramené à LUI : « ta connexion internet », « ton téléphone »,
   « ton forfait », « tes données », « ta batterie », « ta facture », « tu paies », « tu reçois », « ça te concerne ». Exemple : pas « 99 % du trafic Internet passe par des câbles »
   mais « 99 % de ta connexion passe par des câbles au fond de l'océan ». Pas « les utilisateurs d'iPhone », mais « toi qui as un iPhone ». Pas de « on » ni de « les gens » quand
@@ -91,7 +75,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
      jamais une généralité.
   4. **Joue la voix** : trois à cinq indications entre crochets par vidéo (`[whispering]`, `[tense]`, `[shocked]`, `[calm]`, `[serious]`, `[grave]`) ; pas de `[playful]` ni `[amused]` (ton sérieux), une pour chaque changement d'émotion ;
      ponctuation orale pour les silences (`…`, `—`) juste avant la révélation. Phrases courtes dans la tension, un peu plus longues dans le soulagement.
-  5. **Image et son au service du moment** : le plan-choc tombe sur le sommet émotionnel ; impact sonore sur la révélation, montée juste avant, calme visuel et sonore juste avant le choc
+  5. **Image et son au service du moment** : le `flash` le plus fort tombe sur le sommet émotionnel ; impact sonore sur la révélation, montée juste avant, calme visuel et sonore juste avant le choc
      pour le faire ressortir.
   6. **Reste vrai** : l'émotion vient des faits, jamais d'une exagération. Pas de fausse urgence, pas de catastrophisme, pas de promesse que la vidéo ne tient pas, pas de culpabilisation.
      Un fait incertain reste annoncé comme incertain, même si cela refroidit le moment.
@@ -104,117 +88,32 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
      et lui colle quelque chose qui cloche ou un prix ; la toute première image montre CET objet en gros plan, en action. Pas de marque peu connue ni de menace abstraite en ouverture.
      Choisis de préférence un sujet qui permet cette ouverture.
 - La première phrase est l'accroche : pas de bonjour, pas de mise en contexte.
-- Sous-titres : morceaux de 48 caractères maximum, mot clé entre *astérisques*.
-- Nombres écrits en toutes lettres dans le texte prononcé : ["affiché", "prononcé"].
+- Nombres : 36{trente-six} (affiché{prononcé}). Mot fort entre *astérisques*, un par groupe au plus.
 - Écris pour l'oral : phrases parlées, de longueurs variées, avec des relances. Lis le texte à voix haute dans ta tête avant de valider.
-- Voix Eleven v4 : dirige toujours le jeu, avec des indications en anglais entre crochets (`[serious]`, `[tense]`, `[calm, authoritative]`, `[curious, storytelling]`),
-  uniquement dans la version prononcée : ["Le but :", "[serious] Le but :"]. Trois à cinq par vidéo, dont une au début de l'accroche, une par changement d'émotion, adaptées au sujet (ton sobre et posé, un débit soutenu).
-- Dernier plan `cta` : « Abonne-toi à *La Notif* » + une promesse liée au sujet, **sans tunnel** : la phrase d'abonnement est glissée dans la toute dernière phrase,
-  sur une image forte et en mouvement, et ce plan reste court (moins de 3 s de parole en tout). Le plan d'abonnement est le moment où l'on décroche : ne le fais pas durer.
+- Voix Oscar en Eleven v4 (déjà réglée dans `config.json`, ne mets pas d'autre voix dans l'épisode) : dirige toujours le jeu, avec des indications en anglais entre crochets (`[intense]`, `[fast-paced]`, `[angry]`, `[serious]`, `[tense]` : ce qui a été validé avec Oscar est `[intense]` sur l'accroche, `[fast-paced]` sur les faits, `[angry]` sur le retournement),
+  écrites dans `dit`, jamais affichées. Trois à cinq par vidéo, dont une au début de l'accroche, une par changement d'émotion, adaptées au sujet (ton énervé mais crédible, débit soutenu).
+- Derniers mots : « Abonne-toi à *La~Notif* » glissé dans la toute dernière phrase, moins de 3 s, sur une gravure forte liée au sujet ou la cloche.
 - **Boucle, seulement si le sujet s'y prête** (jamais forcée) : quand la fin peut se raccorder à l'accroche, fais en sorte que la dernière phrase se prolonge naturellement
   sur la première et que la dernière image rejoigne le plan d'ouverture. Dans le storyboard, note « boucle : oui » ou « boucle : non ».
-- Bruitages (rareté voulue : le propriétaire a trouvé « insupportable » un coup toutes les 5 s, le 16 décembre) : `"impacts": [secondes depuis le début du plan]` UNIQUEMENT pour les 3 à 5 vrais temps forts de la vidéo
-  (le plan-choc, la révélation, le sommet émotionnel), jamais pour chaque contact entre deux objets ; au moins 4 s entre deux. Avant une coupe forte, `"montee": 0.8` (durée d'une montée de tension, 1 ou 2 par vidéo).
-  Le mixage garde de toute façon 5 impacts au plus, espacés de 4 s, et varie le son (sourd, verre, métal, bois, souffle) ; les bruits de transition sont aussi variés et ne marquent qu'une coupe sur deux environ. Ne touche pas à ces réglages. Pose-les APRÈS `voice.py` en lisant le minutage dans `out/<slug>/timeline.json`, puis relance seulement le mixage :
-  `cd engine && python3 music.py ../out/<slug>` (aucun nouvel appel à la voix).
+- Bruitages : posés automatiquement par `son.py`. Un coup grave accompagne chaque `flash` (3 à 5 par vidéo, au moins 4 s d'écart, demande de Nicolas du 16 décembre) ; ne rien ajouter d'autre.
 
-## 3 bis. Direction artistique : tu réalises un court métrage (avant d'écrire une ligne de code)
-Tu es réalisateur, chef décorateur et chef opérateur à la fois, avec une **liberté d'action immense**. Demande du propriétaire : des vidéos
-magnifiques, qui provoquent un « waouw », aux scènes propres à chacune, presque comme un court métrage, aussi crédibles que celles de Numerama ou Frandroid.
-Le temps de calcul n'est pas un problème. Rien n'est imposé : ni univers, ni structure, ni type d'infographie, ni plan de fin ; seul le cadre « LOOK PREMIUM ET SÉRIEUX » ci-dessous et le « DYNAMISME » s'appliquent à toutes les vidéos.
-- **LOOK PREMIUM ET SÉRIEUX (instruction du propriétaire, 19 décembre, valable pour TOUTES les vidéos ; il REMPLACE le look « joyeux » du 16 décembre, abandonné).**
-  Fini le style mignon et coloré : l'image doit ressembler à un reportage ou à une publicité haut de gamme (Apple, Bloomberg, Numerama, Frandroid). Le ton est sérieux, l'émotion vient
-  de la lumière, de l'échelle et du rythme, jamais de la mignonnerie ni de l'humour.
-  - **Palette** : une base neutre (noir profond, anthracite, graphite, bleu nuit, gris pierre, blanc cassé) et UNE couleur d'accent franche (deux au plus) qui porte le sujet :
-    ambre, cuivre, cyan glacé, rouge sang pour une menace, vert signal pour un soulagement. Contraste fort, noirs profonds permis (l'interdiction des fonds noirs est levée),
-    `saturation` 0.9 à 1.0, `exposure` ≈ 1.0, `vignette` ≈ 0.4. Les fonds clairs sobres (béton, pierre, blanc de galerie) restent permis pour varier, jamais saturés.
-  - **Matières et lumière** : métal brossé, verre, béton, pierre, cuir, bois sombre, laque, carbone ; lumière de studio contrastée (clé dure + contre-jour de couleur), reflets nets,
-    sol miroir ou satiné, brume ou poussière dans les faisceaux (`beams()`), vraie profondeur de champ, grain fin. Presets d'éclairage dans `engine/studio/fx.js` : `studio`, `acier`, `ambre`, `glace`
-    (et `keynote`, `or`, `cyan`) ; base du softbox sombre (`'#05060c'`).
-  - **INTERDIT** : pastel, rose bonbon, jaune soleil, turquoise, arc-en-ciel, dégradés vifs, presets `soleil` et `bonbon`, sol coloré, ciel d'été ; et tout ce qui fait jouet ou dessin animé :
-    figurines et personnages à visage, objets à pattes ou à yeux, peluches, cubes empilés, quartier-jouet, formes dodues, émoticônes, humour visuel. Les objets sont réalistes, à l'échelle, bien modelés.
-  - **Animaux de compagnie : SUSPENDUS** tant qu'aucun rendu sobre n'existe (`animaux.js` fabrique des peluches). Ne fais plus de vidéo `+ANIMAL` ; la règle plus haut reste là pour une reprise éventuelle.
-  - Le sujet reste honnête : une menace n'est ni minimisée ni rendue ludique.
-  - Mention dans `storyboard.md` : écris la palette (base + accent) sur la ligne d'ambiance.
-- **Invente.** Un fil visuel propre au sujet, qui traverse la vidéo : un voyage d'échelle, une maquette qui se construit, un plan-séquence à travers
-  des décors, un monde miniature, une coupe géante d'un objet, une ville, un océan, un laboratoire, un théâtre d'objets… Ces exemples ne sont pas une liste
-  dans laquelle piocher : trouve mieux.
-- **Construis.** Modélise les objets et les décors qu'il faut (formes juste, chanfreins, matières, détails), même si cela demande beaucoup de code.
-  Tu peux écrire de nouveaux outils : shaders, particules, fluides simulés, physique (Rapier), matières procédurales, éclairages.
-- **Ne te répète pas.** Lis les `storyboard.md` des 6 dernières vidéos pour faire AUTRE CHOSE. N'ouvre leurs `scenes.js` que pour comprendre une technique,
-  jamais pour recopier un plan, un décor ou une mise en scène. Les épisodes `test-45s*` et `essai-*` sont des essais : mêmes règles.
-- Écris `episodes/<slug>/storyboard.md` : l'idée de la vidéo en une phrase (univers, palette, lumière), puis pour chaque plan le décor, les objets 3D,
-  le mouvement de caméra, ce qui bouge, les inscriptions portées par les objets, la transition. Note ce qui fera le « waouw » de chaque plan ;
-  un plan qui n'en a pas est à repenser.
-- **AUCUN TEXTE INCRUSTÉ (règle du propriétaire, sans exception)** : à l'écran, seulement les sous-titres et ce qui est inscrit sur les objets eux-mêmes
-  (écran, étiquette, plaque, afficheur, panneau fixé ou suspendu, calendrier, document). Ni titre, ni surtitre, ni pastille de source, ni bulle,
-  ni légende, ni compteur, ni lettres qui flottent, y compris sur le premier plan. Les sources vont dans la légende du post.
-- **DYNAMISME (demande du propriétaire du 19 décembre : « beaucoup plus dynamique »).** Le montage et la caméra sont nerveux ; le look sérieux n'est pas un look lent.
-  1. **Plans courts** : 1,5 à 3 s en moyenne, jamais plus de 3 s sans coupe ou sans nouvel événement à l'image (plus strict que la règle des 4 s du « piment »). Seule exception : le plan-choc (4 à 6 s), qui enchaîne lui-même casse, débris et ralenti. Un plan = une phrase courte
-     ou un morceau de phrase, donc beaucoup de plans (voir point 3). Coupe sur le mot fort, pas à la fin de la phrase.
-  2. **Caméra toujours en mouvement rapide** : poussée, travelling latéral, orbite, chute, arrachement (whip) ; jamais une caméra qui dérive doucement. Au moins un plan sur trois commence en plein mouvement.
-  3. **Transitions** : `whip`, `zoom` et `flash` en priorité, `cut` sec sur les temps forts, `fondu` presque jamais. Varie-les, une transition différente de la précédente.
-  4. **Variation d'échelle et d'axe à chaque coupe** : gros plan, puis très large, puis plongée ; deux plans qui se suivent ne partagent ni cadrage ni direction de mouvement.
-  5. **Rampes de vitesse** : accélération vers le choc, ralenti sur le choc, reprise (le temps de la scène passe par une courbe, voir GUIDE, « Mouvement et montage »).
-  6. **Le dynamisme vient de l'image, pas du bruit** : on n'ajoute AUCUN impact sonore de plus (le propriétaire les a trouvés insupportables si fréquents, voir « Bruitages ») ; ce sont les coupes, la caméra
-     et les rampes qui font le rythme. Voix posée mais débit soutenu, sans blancs inutiles entre les phrases.
-- **LE PIMENT (demande du propriétaire du 15 décembre : « pas assez spectaculaire, ça manque de piment »).** Une vidéo belle mais calme est refusée.
-  1. **Un plan-choc par vidéo** : un événement violent ou démesuré, filmé en gros plan et qui dure (4 à 6 s) : casse, explosion, effondrement, collision, déferlante,
-     chute d'un objet géant, surcharge. C'est le sommet de la vidéo : il a le meilleur décor, le plus de matière (débris, étincelles, poussière, onde de choc),
-     la physique simulée (Rapier) et, quand c'est possible, un ralenti (étire le temps de la scène autour du choc ; `shutter` donne le flou de mouvement). Ne le raccourcis pas.
-  2. **Accroche violente** : les 1,5 premières secondes contiennent déjà un événement (choc, surgissement, rupture), jamais une approche douce ou un plan de présentation.
-  3. **Rythme** : voir « DYNAMISME » (aucun plan ne dépasse 3 s sans coupe ou événement nouveau) ; coupes calées sur les mots forts de la voix ; alterne grand et petit, calme et choc.
-  4. **Enjeu à chaque plan** : quelque chose est menacé, casse, grandit, bascule ou explose. Un plan où l'on ne fait que montrer un objet est à repenser.
-  5. **Contrastes d'échelle** : passe du minuscule au gigantesque (ou l'inverse) d'un plan à l'autre ; l'infini ou l'énorme se montre, pas se dit.
-  6. **Le son frappe, mais rarement** : impact sur le plan-choc et 2 ou 3 autres temps forts seulement, montée avant la coupe forte (voir « Bruitages » au point 3). Le silence entre deux coups fait leur force.
-  7. **Fin en crescendo** : le plan avant `cta` ne retombe pas ; le `cta` garde du mouvement et une dernière image forte.
-  Dans `storyboard.md`, nomme explicitement le plan-choc et l'accroche violente. S'il manque, la vidéo n'est pas prête.
-- Règles de qualité, pour chaque plan :
-  1. Un lieu ou un plateau en 3D (sol, lumière, profondeur) avec des objets modelés. Jamais de texte seul sur un fond uni.
-  2. Test « sans les sous-titres ni les inscriptions » : l'image raconte encore quelque chose du sujet.
-  3. La caméra bouge et un élément bouge. Mouvement fort dès la première image.
-  4. Peu d'inscriptions : un ou deux objets qui en portent, grands et lisibles. Pas de listes ni de cartes empilées.
-  5. Une infographie se construit avec des objets (piles, échelle, carte, coupe, éclaté, comparaison de tailles…), inventée pour le sujet.
+## 3 bis. Mettre en images (le style « gravure »)
+Lis `engine/gravure/GUIDE.md` en entier, puis découpe le texte en `plans`. Tu es le monteur : chaque syntagme a SON image.
+- **Trouve l'image juste ou drôle, pas l'image évidente** : prends l'expression au pied de la lettre, fais un raccourci, un détournement (une tête remplacée par un objet, un objet qui en poursuit un autre). Au moins cinq plans doivent surprendre.
+- **Accroche** : la première image est l'objet du spectateur en gros plan, posé avec un `glitch` ; un `chiffre` géant ou un `flash` dans les 3 premières secondes.
+- **Montage** : alterne fond noir et rouge, grand et petit objet, objet seul, chiffre et trait rouge. Une même gravure ne revient que si elle est le fil rouge.
+- **Texte à l'écran** : les sous-titres, les chiffres et de rares mots géants (`mot`), qui répètent ou contredisent la voix. Jamais de phrase, jamais de source à l'écran.
+- **Ne te répète pas** : lis les `episode.json` des 4 dernières vidéos gravure ; ne reprends ni leur ouverture, ni leur fil rouge, ni plus de deux de leurs gravures.
+- Interdits qui restent : fausse notification au début, badge « La Notif », logos dessinés, visage ou personnage réel, personnage de fiction connu, animal ou personne blessée, images copiées d'un autre compte.
+- Écris l'idée visuelle, le fil rouge et les cinq plans surprenants dans `episodes/<slug>/storyboard.md` (10 lignes).
 
-## 4. Les visuels : `episodes/<slug>/scenes.js`
-- Lis `engine/studio/GUIDE.md` en entier (dont « Rendu poussé »), puis écris les scènes à partir de ton storyboard
-  (`export const scenes = { id: async (at, subs, dur) => shot }`, un plan par entrée de `episode.json`). Tu peux ajouter des fichiers dans le dossier de l'épisode.
-- **Tous les plans sont en rendu poussé** (`beauty` et `sky` dans `shot()`).
-- Le dernier plan (`cta`) est une scène originale liée au sujet, qui montre « La Notif » : jamais le même écran de fin.
-- ZONES SÛRES TIKTOK (obligatoire) : toute inscription et tout élément important reste entre x 120 et 900, y 250 et 1260 (image 1080x1920).
-  Les sous-titres sont posés par le moteur, centrés à y=1110 : rien d'utile à lire entre y 960 et 1260.
-- Logos : autorisés quand la vidéo compare ou cite des marques. Jamais dessinés à la main : icônes officielles du paquet npm `simple-icons` (CC0),
-  voir `episodes/2026-12-09-soir-quitter-icloud-google/`. Pas de reproduction d'un produit précis présenté comme la vraie photo, ni personnage connu, ni visage réel.
-- Pas de fausse notification au début, pas de badge « La Notif » en haut à gauche.
-- Un paquet npm de plus : `npm install --save` (les machines de calcul installent seulement ce que `package.json` liste).
+## 4. Fabriquer et contrôler
+Suis « Fabrication » dans `engine/gravure/GUIDE.md`. La clé ElevenLabs donnée par la tâche se passe en variable `ELEVENLABS_API_KEY` à la commande `voix.py` ; elle ne va dans aucun fichier : le dépôt est public.
+**Relecture exigeante, deux passes au moins**, comme un directeur artistique qui refuserait la vidéo : chaque gravure est-elle nette, entière, sans main ratée ni faux texte ? Se comprend-elle en une seconde ? Le sous-titre est-il lisible, rien ne le recouvre ? Le visuel contredit-il la voix ou un chiffre ? Refais ce qui est sous 4 sur 5.
+Repères : gravures finies à 10h (midi) ou 16h (soir), vidéo contrôlée à 11h30 ou 17h30.
+**Secours** si le générateur ne marche pas ou prend plus de 6 min par image : réduis à 12 gravures neuves, complète avec `banque/`, des chiffres, des mots géants et des traits rouges. Signale-le dans le compte rendu.
 
-## 5. Fabriquer et contrôler
-La clé ElevenLabs donnée par la tâche se passe en variable `ELEVENLABS_API_KEY` à la commande.
-Elle ne va dans aucun fichier : le dépôt est public.
-
-    python3 engine/voice.py episodes/<slug> out/<slug>
-    node engine/render.mjs <slug> --stills     # puis REGARDE out/<slug>/storyboard.jpg et les images en grand (still-*.jpg)
-
-**Relecture exigeante, au moins trois passes** : regarde chaque image comme un directeur artistique d'un média qui
-refuserait la vidéo. Note de 1 à 5 : effet « waouw », réalisme (matières, lumière, modèles qui ne font pas jouet), composition (sujet grand, rien de coupé ni
-superposé), lisibilité sur un petit écran, variété entre les plans, accroche. Tout ce qui est sous 4 est à refaire (`--only=<plan>` pour revoir).
-Vérifie aussi que le visuel ne contredit ni la voix ni les chiffres. Le calcul distant coûte des heures : ne le lance qu'après une relecture complète.
-
-**Calcul des images sur GitHub Actions** (36 machines, 1 à 2 h 30), à lancer **au plus tard à 8h30 (midi) ou 14h30 (soir)** :
-
-    sh engine/distant.sh <slug> <midi|soir>              # envoie (commit + push sur main)
-    sh engine/distant.sh <slug> <midi|soir> --attendre   # au premier plan, timeout 600000 ; code 3 = relancer la même commande
-    python3 engine/check.py <slug>                       # puis REGARDE out/<slug>/check.jpg
-
-Pendant le calcul, ne termine pas ton tour : relance `--attendre` jusqu'à la vidéo.
-**Secours** : si le calcul distant échoue (code 1) et qu'une correction relancée ne peut plus finir à temps, ou s'il n'a rien rendu à 10h30 (midi)
-ou 16h30 (soir), calcule ici sans le mode poussé, en arrière-plan (`run_in_background`, timeout 7200000), environ 1 h 30 :
-
-    node engine/render.mjs <slug> --rapide
-
-Signale dans le compte rendu que le secours a servi.
-
-## 6. Publier
+## 5. Publier
 1. `sh engine/publish.sh <slug>` imprime l'URL publique de la vidéo.
 2. Buffer `get_account` puis `list_channels` pour les identifiants. Buffer `create_post` : `schedulingType: automatic`, `mode: customScheduled`,
    `dueAt` aujourd'hui à 12:30 ou 18:30 avec le décalage de Paris (voir `get_account`) ; heure dépassée = `shareNow` (TikTok).
@@ -228,12 +127,12 @@ Signale dans le compte rendu que le secours a servi.
      title, categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: true}.
 3. Buffer `get_post` : vérifie que chaque post créé est programmé, sans erreur (midi : TikTok et YouTube ; soir : TikTok).
 
-## 7. Garder la trace
-Ajoute une ligne à `historique.md` (colonne Template : « studio » ; colonne Look : l'idée visuelle en quelques mots), puis commit (episodes/, historique.md et les objets ajoutés à engine/studio/), `git pull --rebase`, `git push origin main`.
+## 6. Garder la trace
+Ajoute une ligne à `historique.md` (colonne Template : « gravure » ; colonne Look : l'idée visuelle et le fil rouge en quelques mots), puis commit (episodes/, historique.md et 2 gravures au plus ajoutées à engine/gravure/banque/ ; le dossier `gravures/` de l'épisode est ignoré par git, c'est voulu : trop lourd), `git pull --rebase`, `git push origin main`.
 Toujours sur `main`, jamais sur une autre branche : l'exécution suivante ne lit que `main`.
 
 ## En cas de problème
 Deux tentatives de correction au maximum (hors secours ci-dessus). Si ça échoue encore (voix, quota, rendu, contrôle, publication) :
 ne publie rien, ajoute « créneau sauté » et la raison dans `historique.md`, pousse, et termine en le disant.
-Ne remplace jamais la voix ElevenLabs par une autre. Dans `engine/`, tu peux AJOUTER des objets, des effets et des outils réutilisables dans `engine/studio/` ; ne modifie l'existant que pour réparer une panne.
+Ne remplace jamais la voix ElevenLabs par une autre. Dans `engine/gravure/`, tu peux AJOUTER des effets et des gravures de banque ; ne modifie l'existant que pour réparer une panne.
 Ne touche pas à `.github/workflows/` (le calcul distant), sauf pour réparer une panne.

@@ -1,0 +1,1065 @@
+{
+"duree": 30.2333,
+"mots": [
+{
+"mot": "Ce",
+"aff": "CE",
+"dit": "[intense] Ce",
+"plan": 0,
+"accent": false,
+"saut": false,
+"t0": 0.169,
+"t1": 0.249
+},
+{
+"mot": "courrier",
+"aff": "COURRIER",
+"dit": "courrier",
+"plan": 0,
+"accent": true,
+"saut": false,
+"t0": 0.329,
+"t1": 0.569
+},
+{
+"mot": "va",
+"aff": "VA",
+"dit": "va",
+"plan": 1,
+"accent": false,
+"saut": false,
+"t0": 0.649,
+"t1": 0.729
+},
+{
+"mot": "te",
+"aff": "TE",
+"dit": "te",
+"plan": 1,
+"accent": false,
+"saut": false,
+"t0": 0.769,
+"t1": 0.809
+},
+{
+"mot": "coûter",
+"aff": "COÛTER",
+"dit": "coûter",
+"plan": 1,
+"accent": false,
+"saut": false,
+"t0": 0.889,
+"t1": 1.129
+},
+{
+"mot": "36",
+"aff": "36",
+"dit": "trente-six",
+"plan": 2,
+"accent": true,
+"saut": false,
+"t0": 1.209,
+"t1": 1.609
+},
+{
+"mot": "euros.",
+"aff": "EUROS.",
+"dit": "euros.",
+"plan": 2,
+"accent": true,
+"saut": false,
+"t0": 1.689,
+"t1": 2.089
+},
+{
+"mot": "Est-ce",
+"aff": "EST-CE",
+"dit": "Est-ce",
+"plan": 3,
+"accent": false,
+"saut": false,
+"t0": 2.249,
+"t1": 2.409
+},
+{
+"mot": "que",
+"aff": "QUE",
+"dit": "que",
+"plan": 3,
+"accent": false,
+"saut": false,
+"t0": 2.449,
+"t1": 2.489
+},
+{
+"mot": "tu",
+"aff": "TU",
+"dit": "tu",
+"plan": 3,
+"accent": false,
+"saut": false,
+"t0": 2.569,
+"t1": 2.649
+},
+{
+"mot": "peux",
+"aff": "PEUX",
+"dit": "peux",
+"plan": 3,
+"accent": false,
+"saut": false,
+"t0": 2.689,
+"t1": 2.769
+},
+{
+"mot": "y",
+"aff": "Y",
+"dit": "y",
+"plan": 4,
+"accent": false,
+"saut": false,
+"t0": 2.809,
+"t1": 2.849
+},
+{
+"mot": "échapper?",
+"aff": "ÉCHAPPER ?",
+"dit": "échapper ?",
+"plan": 4,
+"accent": true,
+"saut": false,
+"t0": 2.889,
+"t1": 3.629
+},
+{
+"mot": "Depuis",
+"aff": "DEPUIS",
+"dit": "[fast-paced] Depuis",
+"plan": 5,
+"accent": false,
+"saut": false,
+"t0": 3.749,
+"t1": 3.849
+},
+{
+"mot": "début",
+"aff": "DÉBUT",
+"dit": "début",
+"plan": 5,
+"accent": false,
+"saut": false,
+"t0": 3.929,
+"t1": 4.089
+},
+{
+"mot": "décembre,",
+"aff": "DÉCEMBRE,",
+"dit": "décembre,",
+"plan": 5,
+"accent": true,
+"saut": false,
+"t0": 4.129,
+"t1": 4.609
+},
+{
+"mot": "Orange",
+"aff": "ORANGE",
+"dit": "Orange",
+"plan": 6,
+"accent": true,
+"saut": false,
+"t0": 4.649,
+"t1": 4.889
+},
+{
+"mot": "l'envoie",
+"aff": "L'ENVOIE",
+"dit": "l'envoie",
+"plan": 7,
+"accent": false,
+"saut": false,
+"t0": 4.969,
+"t1": 5.209
+},
+{
+"mot": "à",
+"aff": "À",
+"dit": "à",
+"plan": 7,
+"accent": false,
+"saut": false,
+"t0": 5.289,
+"t1": 5.329
+},
+{
+"mot": "certains",
+"aff": "CERTAINS",
+"dit": "certains",
+"plan": 7,
+"accent": false,
+"saut": false,
+"t0": 5.369,
+"t1": 5.609
+},
+{
+"mot": "abonnés",
+"aff": "ABONNÉS",
+"dit": "abonnés",
+"plan": 7,
+"accent": false,
+"saut": false,
+"t0": 5.689,
+"t1": 5.929
+},
+{
+"mot": "Open:",
+"aff": "OPEN :",
+"dit": "Open :",
+"plan": 7,
+"accent": false,
+"saut": false,
+"t0": 6.009,
+"t1": 6.516
+},
+{
+"mot": "ta",
+"aff": "TA",
+"dit": "ta",
+"plan": 8,
+"accent": false,
+"saut": false,
+"t0": 6.542,
+"t1": 6.569
+},
+{
+"mot": "box",
+"aff": "BOX",
+"dit": "box",
+"plan": 8,
+"accent": true,
+"saut": false,
+"t0": 6.649,
+"t1": 6.889
+},
+{
+"mot": "et",
+"aff": "ET",
+"dit": "et",
+"plan": 9,
+"accent": false,
+"saut": false,
+"t0": 6.969,
+"t1": 7.049
+},
+{
+"mot": "ton",
+"aff": "TON",
+"dit": "ton",
+"plan": 9,
+"accent": false,
+"saut": false,
+"t0": 7.129,
+"t1": 7.209
+},
+{
+"mot": "mobile,",
+"aff": "MOBILE,",
+"dit": "mobile,",
+"plan": 9,
+"accent": true,
+"saut": false,
+"t0": 7.369,
+"t1": 7.609
+},
+{
+"mot": "dans",
+"aff": "DANS",
+"dit": "dans",
+"plan": 10,
+"accent": false,
+"saut": false,
+"t0": 7.689,
+"t1": 7.742
+},
+{
+"mot": "le",
+"aff": "LE",
+"dit": "le",
+"plan": 10,
+"accent": false,
+"saut": false,
+"t0": 7.769,
+"t1": 7.849
+},
+{
+"mot": "même",
+"aff": "MÊME",
+"dit": "même",
+"plan": 10,
+"accent": false,
+"saut": false,
+"t0": 7.929,
+"t1": 8.009
+},
+{
+"mot": "forfait.",
+"aff": "FORFAIT.",
+"dit": "forfait.",
+"plan": 10,
+"accent": true,
+"saut": false,
+"t0": 8.089,
+"t1": 8.676
+},
+{
+"mot": "3",
+"aff": "3",
+"dit": "Trois",
+"plan": 11,
+"accent": true,
+"saut": false,
+"t0": 8.702,
+"t1": 8.809
+},
+{
+"mot": "euros",
+"aff": "EUROS",
+"dit": "euros",
+"plan": 11,
+"accent": true,
+"saut": false,
+"t0": 8.889,
+"t1": 9.049
+},
+{
+"mot": "de",
+"aff": "DE",
+"dit": "de",
+"plan": 11,
+"accent": false,
+"saut": false,
+"t0": 9.089,
+"t1": 9.129
+},
+{
+"mot": "plus",
+"aff": "PLUS",
+"dit": "plus",
+"plan": 11,
+"accent": false,
+"saut": false,
+"t0": 9.209,
+"t1": 9.289
+},
+{
+"mot": "par",
+"aff": "PAR",
+"dit": "par",
+"plan": 12,
+"accent": false,
+"saut": false,
+"t0": 9.369,
+"t1": 9.449
+},
+{
+"mot": "mois…",
+"aff": "MOIS…",
+"dit": "mois…",
+"plan": 12,
+"accent": false,
+"saut": false,
+"t0": 9.529,
+"t1": 9.969
+},
+{
+"mot": "à",
+"aff": "À",
+"dit": "à",
+"plan": 13,
+"accent": false,
+"saut": false,
+"t0": 10.009,
+"t1": 10.089
+},
+{
+"mot": "partir",
+"aff": "PARTIR",
+"dit": "partir",
+"plan": 13,
+"accent": false,
+"saut": false,
+"t0": 10.169,
+"t1": 10.329
+},
+{
+"mot": "de",
+"aff": "DE",
+"dit": "de",
+"plan": 13,
+"accent": false,
+"saut": false,
+"t0": 10.369,
+"t1": 10.409
+},
+{
+"mot": "février.",
+"aff": "FÉVRIER.",
+"dit": "février.",
+"plan": 13,
+"accent": true,
+"saut": false,
+"t0": 10.489,
+"t1": 11.059
+},
+{
+"mot": "Soit",
+"aff": "SOIT",
+"dit": "[angry] Soit",
+"plan": 14,
+"accent": false,
+"saut": false,
+"t0": 11.119,
+"t1": 11.289
+},
+{
+"mot": "36",
+"aff": "36",
+"dit": "trente-six",
+"plan": 14,
+"accent": false,
+"saut": false,
+"t0": 11.369,
+"t1": 11.689
+},
+{
+"mot": "euros",
+"aff": "EUROS",
+"dit": "euros",
+"plan": 14,
+"accent": false,
+"saut": false,
+"t0": 11.769,
+"t1": 12.009
+},
+{
+"mot": "par",
+"aff": "PAR",
+"dit": "par",
+"plan": 14,
+"accent": false,
+"saut": false,
+"t0": 12.089,
+"t1": 12.169
+},
+{
+"mot": "an,",
+"aff": "AN,",
+"dit": "an,",
+"plan": 14,
+"accent": true,
+"saut": false,
+"t0": 12.289,
+"t1": 12.449
+},
+{
+"mot": "juste",
+"aff": "JUSTE",
+"dit": "juste",
+"plan": 15,
+"accent": false,
+"saut": false,
+"t0": 12.489,
+"t1": 12.689
+},
+{
+"mot": "avant",
+"aff": "AVANT",
+"dit": "avant",
+"plan": 15,
+"accent": false,
+"saut": false,
+"t0": 12.729,
+"t1": 12.889
+},
+{
+"mot": "Noël.",
+"aff": "NOËL.",
+"dit": "Noël.",
+"plan": 15,
+"accent": true,
+"saut": false,
+"t0": 12.969,
+"t1": 13.54
+},
+{
+"mot": "Et",
+"aff": "ET",
+"dit": "[tense] Et",
+"plan": 16,
+"accent": false,
+"saut": false,
+"t0": 13.598,
+"t1": 13.609
+},
+{
+"mot": "la",
+"aff": "LA",
+"dit": "la",
+"plan": 16,
+"accent": false,
+"saut": false,
+"t0": 13.689,
+"t1": 13.729
+},
+{
+"mot": "raison,",
+"aff": "RAISON,",
+"dit": "raison,",
+"plan": 16,
+"accent": false,
+"saut": false,
+"t0": 13.769,
+"t1": 14.209
+},
+{
+"mot": "écrite",
+"aff": "ÉCRITE",
+"dit": "écrite",
+"plan": 17,
+"accent": false,
+"saut": false,
+"t0": 14.249,
+"t1": 14.489
+},
+{
+"mot": "dans",
+"aff": "DANS",
+"dit": "dans",
+"plan": 17,
+"accent": false,
+"saut": false,
+"t0": 14.516,
+"t1": 14.569
+},
+{
+"mot": "ce",
+"aff": "CE",
+"dit": "ce",
+"plan": 17,
+"accent": false,
+"saut": false,
+"t0": 14.649,
+"t1": 14.689
+},
+{
+"mot": "courrier?",
+"aff": "COURRIER ?",
+"dit": "courrier ?",
+"plan": 17,
+"accent": true,
+"saut": false,
+"t0": 14.729,
+"t1": 15.299
+},
+{
+"mot": "Parce",
+"aff": "« PARCE",
+"dit": "[whispering] Parce",
+"plan": 18,
+"accent": false,
+"saut": false,
+"t0": 15.369,
+"t1": 15.529
+},
+{
+"mot": "que",
+"aff": "QUE",
+"dit": "que",
+"plan": 18,
+"accent": false,
+"saut": false,
+"t0": 15.569,
+"t1": 15.609
+},
+{
+"mot": "votre",
+"aff": "VOTRE",
+"dit": "votre",
+"plan": 18,
+"accent": false,
+"saut": false,
+"t0": 15.649,
+"t1": 15.849
+},
+{
+"mot": "satisfaction",
+"aff": "SATISFACTION",
+"dit": "satisfaction",
+"plan": 18,
+"accent": true,
+"saut": false,
+"t0": 15.929,
+"t1": 16.569
+},
+{
+"mot": "est",
+"aff": "EST",
+"dit": "est",
+"plan": 19,
+"accent": false,
+"saut": false,
+"t0": 16.609,
+"t1": 16.649
+},
+{
+"mot": "notre",
+"aff": "NOTRE",
+"dit": "notre",
+"plan": 19,
+"accent": false,
+"saut": false,
+"t0": 16.729,
+"t1": 16.969
+},
+{
+"mot": "priorité.»",
+"aff": "PRIORITÉ. »",
+"dit": "priorité.",
+"plan": 19,
+"accent": true,
+"saut": false,
+"t0": 17.089,
+"t1": 17.86
+},
+{
+"mot": "Cette",
+"aff": "CETTE",
+"dit": "[angry] Cette",
+"plan": 20,
+"accent": false,
+"saut": false,
+"t0": 17.929,
+"t1": 18.169
+},
+{
+"mot": "hausse,",
+"aff": "HAUSSE,",
+"dit": "hausse,",
+"plan": 20,
+"accent": false,
+"saut": false,
+"t0": 18.289,
+"t1": 18.596
+},
+{
+"mot": "tu",
+"aff": "TU",
+"dit": "tu",
+"plan": 21,
+"accent": false,
+"saut": false,
+"t0": 18.622,
+"t1": 18.649
+},
+{
+"mot": "ne",
+"aff": "NE",
+"dit": "ne",
+"plan": 21,
+"accent": false,
+"saut": false,
+"t0": 18.729,
+"t1": 18.809
+},
+{
+"mot": "peux",
+"aff": "PEUX",
+"dit": "peux",
+"plan": 21,
+"accent": false,
+"saut": false,
+"t0": 18.862,
+"t1": 18.969
+},
+{
+"mot": "pas",
+"aff": "PAS",
+"dit": "pas",
+"plan": 21,
+"accent": false,
+"saut": false,
+"t0": 19.009,
+"t1": 19.049
+},
+{
+"mot": "la",
+"aff": "LA",
+"dit": "la",
+"plan": 21,
+"accent": false,
+"saut": false,
+"t0": 19.129,
+"t1": 19.209
+},
+{
+"mot": "refuser.",
+"aff": "REFUSER.",
+"dit": "refuser.",
+"plan": 21,
+"accent": true,
+"saut": false,
+"t0": 19.289,
+"t1": 19.94
+},
+{
+"mot": "Mais",
+"aff": "MAIS",
+"dit": "[intense] Mais",
+"plan": 22,
+"accent": false,
+"saut": false,
+"t0": 19.998,
+"t1": 20.009
+},
+{
+"mot": "des",
+"aff": "DES",
+"dit": "des",
+"plan": 22,
+"accent": false,
+"saut": false,
+"t0": 20.089,
+"t1": 20.169
+},
+{
+"mot": "abonnés",
+"aff": "ABONNÉS",
+"dit": "abonnés",
+"plan": 22,
+"accent": false,
+"saut": false,
+"t0": 20.249,
+"t1": 20.489
+},
+{
+"mot": "qui",
+"aff": "QUI",
+"dit": "qui",
+"plan": 23,
+"accent": false,
+"saut": false,
+"t0": 20.569,
+"t1": 20.609
+},
+{
+"mot": "ont",
+"aff": "ONT",
+"dit": "ont",
+"plan": 23,
+"accent": false,
+"saut": false,
+"t0": 20.649,
+"t1": 20.729
+},
+{
+"mot": "protesté",
+"aff": "PROTESTÉ",
+"dit": "protesté",
+"plan": 23,
+"accent": true,
+"saut": false,
+"t0": 20.809,
+"t1": 21.289
+},
+{
+"mot": "ont",
+"aff": "ONT",
+"dit": "ont",
+"plan": 24,
+"accent": false,
+"saut": false,
+"t0": 21.369,
+"t1": 21.449
+},
+{
+"mot": "obtenu",
+"aff": "OBTENU",
+"dit": "obtenu",
+"plan": 24,
+"accent": false,
+"saut": false,
+"t0": 21.529,
+"t1": 21.769
+},
+{
+"mot": "une",
+"aff": "UNE",
+"dit": "une",
+"plan": 24,
+"accent": false,
+"saut": false,
+"t0": 21.809,
+"t1": 21.849
+},
+{
+"mot": "remise",
+"aff": "REMISE",
+"dit": "remise",
+"plan": 24,
+"accent": true,
+"saut": false,
+"t0": 21.929,
+"t1": 22.169
+},
+{
+"mot": "de",
+"aff": "DE",
+"dit": "de",
+"plan": 25,
+"accent": false,
+"saut": false,
+"t0": 22.249,
+"t1": 22.329
+},
+{
+"mot": "3",
+"aff": "3",
+"dit": "trois",
+"plan": 25,
+"accent": false,
+"saut": false,
+"t0": 22.369,
+"t1": 22.569
+},
+{
+"mot": "euros",
+"aff": "EUROS",
+"dit": "euros",
+"plan": 25,
+"accent": false,
+"saut": false,
+"t0": 22.609,
+"t1": 22.809
+},
+{
+"mot": "pendant",
+"aff": "PENDANT",
+"dit": "pendant",
+"plan": 26,
+"accent": false,
+"saut": false,
+"t0": 22.889,
+"t1": 23.129
+},
+{
+"mot": "un",
+"aff": "UN",
+"dit": "un",
+"plan": 26,
+"accent": false,
+"saut": false,
+"t0": 23.209,
+"t1": 23.289
+},
+{
+"mot": "an.",
+"aff": "AN.",
+"dit": "an.",
+"plan": 26,
+"accent": true,
+"saut": false,
+"t0": 23.369,
+"t1": 23.702
+},
+{
+"mot": "Et",
+"aff": "ET",
+"dit": "[serious] Et",
+"plan": 27,
+"accent": false,
+"saut": false,
+"t0": 23.769,
+"t1": 23.849
+},
+{
+"mot": "surtout,",
+"aff": "SURTOUT,",
+"dit": "surtout,",
+"plan": 27,
+"accent": false,
+"saut": false,
+"t0": 23.889,
+"t1": 24.436
+},
+{
+"mot": "la",
+"aff": "LA",
+"dit": "la",
+"plan": 27,
+"accent": false,
+"saut": false,
+"t0": 24.462,
+"t1": 24.489
+},
+{
+"mot": "loi",
+"aff": "LOI",
+"dit": "loi",
+"plan": 27,
+"accent": true,
+"saut": false,
+"t0": 24.569,
+"t1": 24.649
+},
+{
+"mot": "te",
+"aff": "TE",
+"dit": "te",
+"plan": 28,
+"accent": false,
+"saut": false,
+"t0": 24.729,
+"t1": 24.809
+},
+{
+"mot": "laisse",
+"aff": "LAISSE",
+"dit": "laisse",
+"plan": 28,
+"accent": false,
+"saut": false,
+"t0": 24.836,
+"t1": 25.049
+},
+{
+"mot": "4",
+"aff": "4",
+"dit": "quatre",
+"plan": 28,
+"accent": true,
+"saut": false,
+"t0": 25.089,
+"t1": 25.289
+},
+{
+"mot": "mois",
+"aff": "MOIS",
+"dit": "mois",
+"plan": 28,
+"accent": true,
+"saut": false,
+"t0": 25.369,
+"t1": 25.529
+},
+{
+"mot": "pour",
+"aff": "POUR",
+"dit": "pour",
+"plan": 29,
+"accent": false,
+"saut": false,
+"t0": 25.569,
+"t1": 25.609
+},
+{
+"mot": "résilier",
+"aff": "RÉSILIER",
+"dit": "résilier",
+"plan": 29,
+"accent": true,
+"saut": false,
+"t0": 25.689,
+"t1": 26.089
+},
+{
+"mot": "sans",
+"aff": "SANS",
+"dit": "sans",
+"plan": 30,
+"accent": true,
+"saut": false,
+"t0": 26.169,
+"t1": 26.249
+},
+{
+"mot": "pénalité.",
+"aff": "PÉNALITÉ.",
+"dit": "pénalité.",
+"plan": 30,
+"accent": true,
+"saut": false,
+"t0": 26.302,
+"t1": 27.009
+},
+{
+"mot": "Alors",
+"aff": "ALORS",
+"dit": "Alors",
+"plan": 31,
+"accent": false,
+"saut": false,
+"t0": 27.049,
+"t1": 27.209
+},
+{
+"mot": "relis",
+"aff": "RELIS",
+"dit": "relis",
+"plan": 31,
+"accent": false,
+"saut": false,
+"t0": 27.289,
+"t1": 27.449
+},
+{
+"mot": "ce",
+"aff": "CE",
+"dit": "ce",
+"plan": 31,
+"accent": false,
+"saut": false,
+"t0": 27.529,
+"t1": 27.609
+},
+{
+"mot": "courrier.",
+"aff": "COURRIER.",
+"dit": "courrier.",
+"plan": 31,
+"accent": true,
+"saut": false,
+"t0": 27.649,
+"t1": 28.209
+},
+{
+"mot": "Abonne-toi",
+"aff": "ABONNE-TOI",
+"dit": "Abonne-toi",
+"plan": 32,
+"accent": false,
+"saut": false,
+"t0": 28.249,
+"t1": 28.649
+},
+{
+"mot": "à",
+"aff": "À",
+"dit": "à",
+"plan": 32,
+"accent": false,
+"saut": false,
+"t0": 28.676,
+"t1": 28.702
+},
+{
+"mot": "La Notif!",
+"aff": "LA NOTIF !",
+"dit": "La Notif !",
+"plan": 32,
+"accent": true,
+"saut": false,
+"t0": 28.729,
+"t1": 29.449
+}
+]
+}
