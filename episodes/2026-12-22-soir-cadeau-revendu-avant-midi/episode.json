@@ -1,0 +1,717 @@
+{
+ "slug": "2026-12-22-soir-cadeau-revendu-avant-midi",
+ "style": "gravure",
+ "musique": "phonk",
+ "plans": [
+  {
+   "dit": "[intense] Ton *cadeau*",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "paquet",
+     "taille": 860,
+     "rot": -5
+    }
+   ]
+  },
+  {
+   "dit": "de Noël,",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "homme-paquet",
+     "taille": 900,
+     "y": 930,
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "dit": "revendu avant *midi* ?",
+   "fond": "noir",
+   "fx": [
+    "vitesse"
+   ],
+   "objets": [
+    {
+     "img": "paquet-pattes",
+     "taille": 860,
+     "y": 930,
+     "entre": "gauche",
+     "vx": 40
+    }
+   ]
+  },
+  {
+   "dit": "*390~000*{Trois cent quatre-vingt-dix mille}",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "390 000",
+     "unite": "ANNONCES",
+     "px": 290,
+     "pxu": 200,
+     "pas": 2
+    }
+   ]
+  },
+  {
+   "dit": "annonces déjà en *ligne,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "montagne",
+     "taille": 940,
+     "y": 930,
+     "entre": "bas"
+    }
+   ]
+  },
+  {
+   "dit": "l'an dernier, le 25{vingt-cinq} décembre",
+   "fond": "froid",
+   "fx": [
+    "neige"
+   ],
+   "objets": [
+    {
+     "img": "santa",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "à *11h30,*{onze heures trente,}",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "reveil",
+     "taille": 860,
+     "y": 930,
+     "secoue": 5
+    }
+   ]
+  },
+  {
+   "dit": "rien que sur *Rakuten.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "crieur",
+     "taille": 940,
+     "y": 930,
+     "entre": "droite"
+    }
+   ]
+  },
+  {
+   "dit": "Et toi, si tu fais pareil,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "photographe",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "qu'est-ce que tu *risques* ?",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "piege",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[tense] D'abord, ton *appli*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-oeil",
+     "taille": 900,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ]
+  },
+  {
+   "dit": "compte tes *ventes.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "boulier",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "À partir de *30*{trente} dans l'année,",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "compteur": {
+      "de": 0,
+      "a": 30,
+      "duree": 1.0
+     },
+     "px": 620,
+     "y": 900
+    }
+   ]
+  },
+  {
+   "dit": "ou plus de *2~000~€*{deux mille euros} encaissés,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "+2 000 €",
+     "px": 240,
+     "y": 545,
+     "entre": "pop"
+    },
+    {
+     "img": "sac",
+     "taille": 680,
+     "y": 1090,
+     "entre": "haut"
+    }
+   ]
+  },
+  {
+   "dit": "elle envoie ton total",
+   "fond": "rouge",
+   "fx": [
+    "vitesse"
+   ],
+   "objets": [
+    {
+     "img": "avion",
+     "taille": 860,
+     "entre": "gauche",
+     "vx": 70,
+     "vy": -40,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "dit": "aux *impôts.*",
+   "fond": "noir",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "percepteur",
+     "taille": 940,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[serious] Mais un cadeau",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "pull",
+     "taille": 840,
+     "y": 930,
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "dit": "dont tu ne veux plus,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "grimace",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "à moins de 5~000~€,{cinq mille euros,}",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "MOINS DE|5 000 €",
+     "px": 250,
+     "couleurs": [
+      "blanc",
+      "rouge"
+     ],
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "ce n'est *pas imposable.*",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "poches-vides",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[whispering] Le vrai *danger…*",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "porte",
+     "taille": 920,
+     "y": 930,
+     "zoom": 0.07
+    }
+   ]
+  },
+  {
+   "dit": "[intense] c'est ta *tante.*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "tante",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[fast-paced] Dans un sondage pour eBay,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "micro",
+     "taille": 860,
+     "y": 930,
+     "rot": 6
+    }
+   ]
+  },
+  {
+   "dit": "une personne sur *trois*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "1 SUR 3",
+     "px": 290,
+     "y": 560,
+     "entre": "pop"
+    },
+    {
+     "img": "trois",
+     "taille": 820,
+     "y": 1080,
+     "entre": "bas"
+    }
+   ]
+  },
+  {
+   "dit": "a peur de *vexer*",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "coeur",
+     "taille": 800,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "celui qui offre.",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tante-offre",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Et *62~%*{soixante-deux pour cent}",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "62",
+     "unite": "POUR CENT",
+     "px": 470,
+     "pxu": 175
+    }
+   ]
+  },
+  {
+   "dit": "ont déjà fait *semblant* d'aimer !",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "masque-triste",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[serious] Pourtant, parmi les revendeurs,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "marteau",
+     "taille": 860,
+     "y": 930,
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "dit": "37~%{trente-sept pour cent} veulent payer",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "37 %",
+     "px": 390,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "leurs *factures.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "factures",
+     "taille": 940,
+     "y": 930,
+     "secoue": 2
+    }
+   ]
+  },
+  {
+   "dit": "[angry] Et ta tante, alors ?",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tante",
+     "taille": 1000,
+     "y": 960,
+     "miroir": true,
+     "zoom": 0.12
+    }
+   ]
+  },
+  {
+   "dit": "Près d'une personne sur *deux*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "1 SUR 2",
+     "px": 290,
+     "y": 560,
+     "entre": "pop"
+    },
+    {
+     "img": "pomme",
+     "taille": 620,
+     "y": 1080,
+     "entre": "bas"
+    }
+   ]
+  },
+  {
+   "dit": "serait *heureuse*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "tante-joie",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "que tu revendes son cadeau",
+   "fond": "noir",
+   "fx": [
+    "vitesse"
+   ],
+   "objets": [
+    {
+     "img": "paquet-pattes",
+     "taille": 860,
+     "y": 930,
+     "miroir": true,
+     "entre": "droite",
+     "vx": -60
+    }
+   ]
+  },
+  {
+   "dit": "pour t'offrir ce dont tu as *vraiment besoin.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "bottes",
+     "taille": 880,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[calm] Alors, tu risques quoi ?",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "piege",
+     "taille": 700,
+     "y": 720,
+     "rot": -4
+    },
+    {
+     "viseur": 1,
+     "taille": 230,
+     "y": 740,
+     "a": "quoi"
+    }
+   ]
+  },
+  {
+   "dit": "Au pire… le même *pull*",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "pull",
+     "taille": 880,
+     "y": 930,
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "dit": "l'an *prochain !*",
+   "fond": "froid",
+   "fx": [
+    "neige"
+   ],
+   "objets": [
+    {
+     "img": "pull",
+     "taille": 520,
+     "x": 290,
+     "y": 640,
+     "rot": -9,
+     "entre": "haut",
+     "a": 0
+    },
+    {
+     "img": "pull",
+     "taille": 520,
+     "x": 760,
+     "y": 840,
+     "rot": 7,
+     "entre": "haut",
+     "a": 0.15
+    },
+    {
+     "img": "pull",
+     "taille": 520,
+     "x": 360,
+     "y": 1150,
+     "rot": -3,
+     "entre": "haut",
+     "a": 0.3
+    }
+   ]
+  },
+  {
+   "dit": "Abonne-toi à *La~Notif* !",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "homme-pull",
+     "taille": 900,
+     "y": 960
+    },
+    {
+     "ondes": 430,
+     "y": 900,
+     "a": "La Notif"
+    }
+   ],
+   "impact": 0
+  }
+ ],
+ "gravures": {
+  "paquet": {
+   "sujet": "A single rectangular Christmas gift box wrapped in striped paper with a very large ribbon bow and a sprig of holly, three-quarter view, close-up",
+   "format": "large"
+  },
+  "homme-paquet": {
+   "sujet": "A gentleman in an elegant three-piece suit whose head is replaced by a wrapped gift box with a ribbon bow on top, bust portrait, front view",
+   "format": "haut"
+  },
+  "paquet-pattes": "A wrapped gift box with a ribbon bow running fast to the right on two human legs wearing trousers and leather shoes, no arms, no head, comical",
+  "montagne": {
+   "sujet": "A huge mountain pile of many wrapped gift boxes with ribbons, stacked in a big heap",
+   "format": "large"
+  },
+  "santa": {
+   "sujet": "Santa Claus with a long white beard and fur-trimmed coat, bust view, looking in shock at an open pocket watch in front of his face",
+   "format": "haut"
+  },
+  "reveil": "An antique twin-bell alarm clock ringing, tilted, blank dial with only two clock hands and no numbers",
+  "crieur": "A town crier in a tricorn hat and long coat, mouth wide open shouting, one hand cupped beside his mouth, bust view",
+  "photographe": "A forty-year-old man with a full beard and receding hair wearing a plain sweater, crouching, secretly taking a picture of a wrapped gift box on the floor with his smartphone, side view",
+  "piege": {
+   "sujet": "A large open steel bear trap with sharp teeth, a small wrapped gift box with a ribbon placed in the middle as bait",
+   "format": "large"
+  },
+  "tel-oeil": {
+   "sujet": "A modern smartphone standing upright with one giant realistic human eye filling the whole screen, staring at the viewer",
+   "format": "haut"
+  },
+  "boulier": {
+   "sujet": "An antique wooden abacus counting frame with rows of round beads, front view",
+   "format": "large"
+  },
+  "sac": "A bulging cloth money sack tied with a rope, coins spilling out of a tear",
+  "avion": {
+   "sujet": "A paper airplane folded from a sheet of paper, flying to the right, side view",
+   "format": "large"
+  },
+  "percepteur": {
+   "sujet": "A stern tax collector in a top hat and black frock coat, bust view, one eye hugely enlarged behind a big round magnifying glass held in front of his face",
+   "format": "haut"
+  },
+  "pull": "An ugly knitted Christmas sweater with long sleeves, decorated with big fir trees, snowflakes and pompoms, laid flat, front view, nobody wearing it",
+  "grimace": "A modern young man with short dark hair, bust view, disgusted grimace, holding away from him an ugly knitted sweater with fir tree pattern",
+  "poches-vides": {
+   "sujet": "A sad broke gentleman in a top hat, waistcoat and shirt sleeves, front view from head to knees, both hands pulling the white linings of his two trouser pockets completely inside out, large empty pocket linings hanging out on both sides like rabbit ears",
+   "format": "haut"
+  },
+  "porte": {
+   "sujet": "An old wooden door slightly ajar, total darkness behind it, with two bright staring eyes visible in the dark gap",
+   "format": "haut"
+  },
+  "tante": {
+   "sujet": "An elderly aunt with a big grey hair bun, round glasses and a lace collar dress, bust view, furious menacing glare at the viewer, holding two long knitting needles crossed like swords in front of her",
+   "format": "haut"
+  },
+  "micro": {
+   "sujet": "A vintage 1930s round spring microphone on a stand",
+   "format": "haut"
+  },
+  "trois": {
+   "sujet": "Three gentlemen side by side, bust view, two are calm and the one in the middle is terrified, biting his nails",
+   "format": "large"
+  },
+  "coeur": "A heart-shaped porcelain vase cracked and broken into two halves, small shards falling",
+  "tante-offre": {
+   "sujet": "An elderly aunt with a big grey hair bun, round glasses and a lace collar dress, smiling tenderly, bust view, holding out a wrapped gift box with a ribbon toward the viewer",
+   "format": "haut"
+  },
+  "masque-triste": {
+   "sujet": "A gloomy sad man in a suit, bust view, holding on a stick a smiling theatre mask that covers half of his face",
+   "format": "haut"
+  },
+  "marteau": {
+   "sujet": "A wooden auction gavel striking its round sounding block, side view",
+   "format": "large"
+  },
+  "factures": "A man crushed under an enormous stack of papers, only his head and arms stick out at the bottom, exhausted face",
+  "pomme": "One half of an apple cut exactly in two, showing seeds and core, front view",
+  "tante-joie": {
+   "sujet": "An elderly aunt with a big grey hair bun, round glasses and a lace collar dress, jumping in the air with joy, both arms raised, laughing, full body, dress flying",
+   "format": "haut"
+  },
+  "bottes": "A pair of sturdy new leather winter boots with fur lining and laces, tied together with a gift ribbon bow",
+  "homme-pull": {
+   "sujet": "A forty-year-old man with short dark hair and a moustache, bust view, wearing an ugly knitted Christmas sweater with big fir trees and pompoms, resigned bored look, arms hanging down",
+   "format": "haut"
+  }
+ },
+ "title": "Ton cadeau de Noël, revendu avant midi ? 🎁",
+ "caption": "Le 25 décembre 2025 à 11h30, Rakuten comptait déjà 390 000 annonces de revente. Et selon le baromètre Kantar pour eBay (1 315 personnes, octobre 2026), 49 % des sondés seraient heureux qu'un proche revende leur cadeau pour s'offrir ce dont il a vraiment besoin ; côté impôts, la règle des 5 000 € ne vaut ni pour les métaux précieux, ni pour ce qu'on achète exprès pour revendre. #noel #cadeau #secondemain #tech",
+ "sources": [
+  "https://www.ecommerce-nation.fr/900-000-annonces-en-24h-revente-de-cadeaux-ebay-rakuten/",
+  "https://www.mac4ever.com/divers/193853-le-succes-incroyable-de-la-revente-des-cadeaux-de-noel-et-vous",
+  "https://www.socialmag.news/16/12/2026/noel-2026-revendre-cadeaux-tabou-famille/",
+  "https://www.economiematin.fr/noel-2026-revente-cadeaux-payer-factures",
+  "https://www.journaldeleconomie.fr/noel-2026-pres-de-46-millions-de-cadeaux-pourraient-decevoir-les-francais/",
+  "https://www.tv83.info/vente-de-biens-personnels-faut-il-declarer-ces-revenus/",
+  "https://www.jechange.fr/banques/news/vinted-leboncoin-30-ventes-plateforme-transmet-fisc-3-cas-imposables"
+ ]
+}
