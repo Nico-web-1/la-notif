@@ -16,7 +16,7 @@ Reproduit le langage visuel choisi par Nicolas le 21 décembre 2026 (collage de 
 - **Fil rouge** : un même personnage ou objet revient 3 à 5 fois ; la dernière image répond à la première.
 
 ## episode.json
-`"style": "gravure"`, `slug`, `title`, `caption`, `sources`, puis `plans` et `gravures`. Modèle complet : `episodes/essai-gravure-courrier/episode.json`.
+`"style": "gravure"`, `"musique"` (phonk, techno ou metal), `slug`, `title`, `caption`, `sources`, puis `plans` et `gravures`. Modèle complet : `episodes/essai-gravure-courrier/episode.json`.
 
 Plan : `{"dit": "...", "fond": "noir", "fx": [], "objets": [...]}`
 - `dit` : `*mot*` mot fort · `36{trente-six}` affiché{prononcé} · `[tense]` jeu de la voix, jamais affiché · `|` force une nouvelle ligne de sous-titre · `~` colle deux mots (`La~Notif`). Tous les `dit` mis bout à bout font le texte de la vidéo.
