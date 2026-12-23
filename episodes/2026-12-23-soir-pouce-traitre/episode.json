@@ -1,0 +1,696 @@
+{
+ "slug": "2026-12-23-soir-pouce-traitre",
+ "style": "gravure",
+ "musique": "phonk",
+ "plans": [
+  {
+   "dit": "[intense] Et si ton *pouce*",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "main-tel",
+     "taille": 940,
+     "y": 930,
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "dit": "*trahissait* ton code ?",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "pouce-espion",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[fast-paced] La nouvelle *IA* d'OpenAI",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tete-camera",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "a regardé *cinq* vidéos.",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "bobines",
+     "taille": 900,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Ton écran ? *Caché.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-dos",
+     "taille": 860,
+     "y": 930,
+     "rot": 5
+    }
+   ]
+  },
+  {
+   "dit": "Elle ne voyait",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "serrure",
+     "taille": 880,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ]
+  },
+  {
+   "dit": "qu'un pouce qui *danse.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "pouce-tutu",
+     "taille": 920,
+     "y": 930,
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "dit": "Et pourtant,",
+   "fond": "rouge",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "rideau",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "*4*{quatre} codes sur 5{cinq}",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "4 SUR 5",
+     "px": 250,
+     "x": 495,
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "retrouvés en dix *essais* maximum !",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "coffre-ouvert",
+     "taille": 900,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[tense] Et ton iPhone,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-chaines",
+     "taille": 900,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "il t'en laisse *combien,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "doigts",
+     "taille": 860,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "avant de se verrouiller ?",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "herse",
+     "taille": 900,
+     "y": 930,
+     "entre": "haut"
+    }
+   ]
+  },
+  {
+   "dit": "*10*{Dix} aussi.",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "10",
+     "unite": "ESSAIS",
+     "px": 620,
+     "pxu": 200
+    }
+   ]
+  },
+  {
+   "dit": "[angry] Sauf que cette *démo*",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "magicien",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "vient d'une *start-up,*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "bonimenteur",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "avec *cinq* vidéos, pas une de plus,",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "bobines",
+     "taille": 900,
+     "y": 930,
+     "rot": 8
+    }
+   ]
+  },
+  {
+   "dit": "et sans sa *méthode.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "livre-vide",
+     "taille": 900,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[serious] Alors un *journaliste*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "journaliste",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "de The Verge a filmé",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "camera",
+     "taille": 860,
+     "y": 930,
+     "entre": "droite"
+    }
+   ]
+  },
+  {
+   "dit": "son propre *pouce.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "main-tel",
+     "taille": 860,
+     "y": 930,
+     "miroir": true,
+     "rot": 5
+    },
+    {
+     "viseur": 1,
+     "taille": 240,
+     "y": 860,
+     "a": "pouce"
+    }
+   ]
+  },
+  {
+   "dit": "[whispering] D'abord, l'IA *refuse…*",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "camera-refus",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Puis elle répond",
+   "fond": "rouge",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "voyante",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[intense] presque au *hasard !*",
+   "fond": "noir",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "camera-des",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "Sûre d'elle",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tete-camera",
+     "taille": 860,
+     "y": 930,
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "dit": "à *5~%*{cinq pour cent,} pas plus.",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "compteur": {
+      "de": 100,
+      "a": 5,
+      "duree": 0.7,
+      "format": "{:.0f} %"
+     },
+     "px": 390,
+     "x": 495,
+     "y": 900
+    }
+   ]
+  },
+  {
+   "dit": "[serious] Reste que ton code",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "cadenas",
+     "taille": 880,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "à *quatre* chiffres,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "cadenas",
+     "taille": 430,
+     "y": 660,
+     "x": 310,
+     "a": 0,
+     "entre": "pop"
+    },
+    {
+     "img": "cadenas",
+     "taille": 430,
+     "y": 660,
+     "x": 770,
+     "a": 0.15,
+     "entre": "pop"
+    },
+    {
+     "img": "cadenas",
+     "taille": 430,
+     "y": 1120,
+     "x": 310,
+     "a": 0.3,
+     "entre": "pop"
+    },
+    {
+     "img": "cadenas",
+     "taille": 430,
+     "y": 1120,
+     "x": 770,
+     "a": 0.45,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "c'est dix mille *combinaisons.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "trousseau",
+     "taille": 900,
+     "y": 930,
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "dit": "Passe à *six* chiffres :",
+   "fond": "noir",
+   "fx": [
+    "vitesse"
+   ],
+   "objets": [
+    {
+     "mot": "6",
+     "px": 900,
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "tu en as un *million !*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "montagne-cles",
+     "taille": 940,
+     "y": 930,
+     "entre": "bas"
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "Et dans la *rue,*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "passants",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "ouvre avec ton *visage,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "visage",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "ton pouce ne *dira* rien.",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "pouce-baillon",
+     "taille": 900,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[calm] Alors, ton pouce",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "pouce-espion",
+     "taille": 900,
+     "y": 930,
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "dit": "est-il un *traître* ?",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "pouce-proces",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Rien ne le *prouve…*",
+   "fond": "rouge",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "dossier-vide",
+     "taille": 900,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[intense] mais *cache-le* quand même,",
+   "fond": "noir",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "pouce-deguise",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "et abonne-toi à *La~Notif* !",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "main-tel",
+     "taille": 900,
+     "y": 930
+    },
+    {
+     "ondes": 430,
+     "y": 900,
+     "a": "La Notif"
+    }
+   ]
+  }
+ ],
+ "gravures": {
+  "main-tel": {
+   "sujet": "A right hand holding a modern smartphone seen from the front, the thumb pressing on the blank white screen, close-up, exactly four fingers behind the phone and one thumb",
+   "format": "haut"
+  },
+  "pouce-espion": {
+   "sujet": "One giant upright human thumb, thumbnail visible at the top, a black burglar eye mask tied around the middle of the thumb with two eyes in it, a small dark cape tied around its base, close-up, comical",
+   "format": "haut"
+  },
+  "tete-camera": {
+   "sujet": "A gentleman in a three-piece suit whose head is replaced by a large antique bellows camera with a big round lens, bust portrait, leaning forward, staring at the viewer",
+   "format": "haut"
+  },
+  "bobines": {
+   "sujet": "Five round cinema film reels piled together with loose film strip curling out",
+   "format": "large"
+  },
+  "tel-dos": {
+   "sujet": "The plain back of a modern smartphone with a small camera bump, held by the fingertips of a hand from below, no logo",
+   "format": "haut"
+  },
+  "serrure": {
+   "sujet": "An ornate antique keyhole plate with one wide open human eye looking through the keyhole",
+   "format": "haut"
+  },
+  "pouce-tutu": {
+   "sujet": "A giant upright human thumb with a visible nail wearing a ballet tutu, standing on two thin ballerina legs in pointe shoes, dancing, full body, comical",
+   "format": "haut"
+  },
+  "rideau": {
+   "sujet": "A theatre stage with heavy velvet curtains slightly open in the middle, darkness behind",
+   "format": "carre"
+  },
+  "coffre-ouvert": {
+   "sujet": "A massive steel safe with its heavy door blown wide open, smoke and coins coming out, three-quarter view",
+   "format": "carre"
+  },
+  "tel-chaines": {
+   "sujet": "A modern smartphone with blank screen standing upright, wrapped in heavy iron chains closed by a big padlock",
+   "format": "haut"
+  },
+  "doigts": {
+   "sujet": "Two open human hands side by side, palms facing the viewer, all ten fingers spread, anatomically correct, with shirt cuffs",
+   "format": "large"
+  },
+  "herse": {
+   "sujet": "A medieval castle gate with a heavy iron portcullis lowered shut, front view",
+   "format": "carre"
+  },
+  "magicien": {
+   "sujet": "A stage magician in top hat and tailcoat with a curled moustache, bust view, mischievous smile, pulling a smartphone out of a top hat",
+   "format": "haut"
+  },
+  "bonimenteur": {
+   "sujet": "A modern young man in a hooded sweatshirt standing on a wooden crate, shouting into a big megaphone, full body, side view",
+   "format": "haut"
+  },
+  "livre-vide": {
+   "sujet": "A large open old book with completely blank empty pages, a spider hanging from it",
+   "format": "large"
+  },
+  "journaliste": {
+   "sujet": "A reporter man in a trench coat and fedora hat holding a notebook and a pencil, suspicious raised eyebrow, bust view",
+   "format": "haut"
+  },
+  "camera": {
+   "sujet": "An antique hand-cranked cinema camera on a wooden tripod, three-quarter view",
+   "format": "haut"
+  },
+  "camera-refus": {
+   "sujet": "A gentleman in a three-piece suit whose head is replaced by a large antique bellows camera with a big round lens, standing with arms firmly crossed on his chest, stubborn, front view",
+   "format": "haut"
+  },
+  "camera-des": {
+   "sujet": "A gentleman in a three-piece suit whose head is replaced by a large antique bellows camera with a big round lens, throwing several large dice into the air with one hand, dynamic",
+   "format": "haut"
+  },
+  "cadenas": {
+   "sujet": "A brass combination padlock with four rotating dials, closed, front view",
+   "format": "carre"
+  },
+  "voyante": {
+   "sujet": "A fortune teller with a headscarf and big earrings, bust view, waving both hands over a glowing crystal ball, front view",
+   "format": "carre"
+  },
+  "trousseau": {
+   "sujet": "A huge iron key ring holding dozens of old keys of all shapes",
+   "format": "carre"
+  },
+  "montagne-cles": {
+   "sujet": "An enormous mountain heap of thousands of old keys, a tiny man standing on the top",
+   "format": "large"
+  },
+  "passants": {
+   "sujet": "A busy city street crowd of modern pedestrians, all of them looking down at a smartphone in their hand",
+   "format": "large"
+  },
+  "visage": {
+   "sujet": "Portrait of a modern woman with short hair, calm face, front view, a grid of thin measuring lines and small dots over her face",
+   "format": "haut"
+  },
+  "pouce-baillon": {
+   "sujet": "A giant upright human thumb with a visible nail, with a cloth gag tied around it, comical, front view",
+   "format": "haut"
+  },
+  "pouce-proces": {
+   "sujet": "A giant upright human thumb with a visible nail standing in the wooden dock of a courtroom, a judge in a wig pointing at it, comical",
+   "format": "carre"
+  },
+  "dossier-vide": {
+   "sujet": "A hand turning upside down an empty cardboard file folder, only one small moth flying out",
+   "format": "carre"
+  },
+  "pouce-deguise": {
+   "sujet": "One giant upright human thumb, thumbnail visible at the top, large round black sunglasses strapped around the middle of the thumb, a big fake curled black moustache just under the sunglasses, a striped knitted scarf tied around its base, close-up, comical",
+   "format": "haut"
+  }
+ },
+ "title": "Et si ton pouce trahissait ton code ? 👍",
+ "caption": "Une start-up affirme que GPT-6.3 Astra, l'IA d'OpenAI, a retrouvé 4 codes de téléphone sur 5 en dix propositions, juste en regardant un pouce ; mais le test ne compte que cinq vidéos, sa méthode n'est pas publiée, et un journaliste de The Verge n'a obtenu que des réponses proches du hasard. Par prudence, un code à six chiffres et le déverrouillage par visage ou empreinte en public restent de bonnes habitudes. #iphone #ia #codepin #tech",
+ "sources": [
+  "https://next.ink/274261/gpt-6-3-astra-devine-les-codes-des-iphone-et-reconstitue-les-documents-dechiquetes/",
+  "https://www.clubic.com/actualite-644758-cacher-l-ecran-de-votre-iphone-suffit-il-encore-gpt-6-3-astra-a-devine-des-codes-juste-en-observant-le-pouce.html",
+  "https://www.techspot.com/news/115022-social-media-gpt-63-astra-can-read-lips.html",
+  "https://mezha.ua/en/news/gpt-6-3-astra-verge-test-318385/",
+  "https://support.apple.com/en-gb/guide/security/sec20230a10d/web"
+ ]
+}
