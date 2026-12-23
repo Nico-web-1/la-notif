@@ -79,12 +79,15 @@ def main():
         if nom not in refaire and (f.exists() or (ICI / "banque" / f"{nom}.png").exists()):
             faits.append(f if f.exists() else ICI / "banque" / f"{nom}.png"); continue
         w, h = FORMATS[g.get("format", "carre")]
-        graine = g.get("graine", 100 + i) + (int(time.time()) % 9999 if not f.exists() and (dossier / f".{nom}.refaite").exists() or nom in refaire else 0)
+        # graine d'une image refaite : gardée dans .nom.refaite, sinon chaque processus (dessin, décodage) en tirait une autre et la reprise bouclait
+        marque = dossier / f".{nom}.refaite"
+        if nom in refaire: marque.write_text(str(int(time.time()) % 9999))
+        graine = g.get("graine", 100 + i) + (int(marque.read_text() or 0) if marque.exists() else 0)
         demandes.append((f, (PHOTO if g.get("photo") else STYLE).format(g["sujet"]), w, h, graine, not g.get("photo"))); faits.append(f)
     if demandes and "--serie" in sys.argv:
         return fabriquer(demandes)
     if demandes:  # chaque série tourne à part : si la mémoire manque (code 137), on reprend à la première image manquante
-        for nom in refaire: (dossier / f"{nom}.png").unlink(missing_ok=True); (dossier / f".{nom}.refaite").touch()
+        for nom in refaire: (dossier / f"{nom}.png").unlink(missing_ok=True)
         for _ in range(12):
             if all(d[0].exists() for d in demandes): break
             subprocess.run([sys.executable, __file__, slug, "--serie"])
