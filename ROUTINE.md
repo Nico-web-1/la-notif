@@ -14,6 +14,14 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 
 ## 1. Choisir le sujet : le plus accrocheur possible
 - D'abord, lis `sujets-imposes.md` : s'il y a un sujet « À faire », c'est CE sujet-là (demande du propriétaire), sans liste de candidats. Écris l'épisode dessus, vérifie-le (étape 2) et déplace-le dans « Fait » avec la date et le dossier. Si la vérification échoue, ne publie rien et note la raison dans `historique.md`. Sinon, choix libre ci-dessous.
+- **LIGNE ÉDITORIALE : DES SUJETS CLIVANTS QUI TOUCHENT N'IMPORTE QUI (décision de Nicolas du 23 décembre 2026, toutes les vidéos ; la DA ne change pas).** En cas de contradiction avec la suite, cette règle l'emporte.
+  1. **Filtre « ça me touche »** (éliminatoire, avant tout le reste) : le spectateur est concerné dans SA vie, sans être passionné de tech. Complète la phrase « demain, ça change ton/ta/tes… » : argent, travail, couple, enfants, parents, école, téléphone, voiture, logement, vie privée. Si tu n'y arrives pas avec un fait vrai, ou si le sujet ne touche que les clients d'un service peu répandu, écarte-le. Une histoire étonnante qui n'arrive qu'à d'autres (un labo, une entreprise, un pays lointain) ne passe pas.
+  2. **Filtre « deux camps »** : la question partage une tablée en deux, et chaque camp a un vrai argument. Écris les deux camps en une ligne chacun dans `storyboard.md` ; si l'un des deux est ridicule ou vide, change de sujet ou d'angle.
+  3. **Construction** : l'accroche met le spectateur dans un camp (« Ton patron te remplacerait par une IA ? ») ; un fait vérifié donne raison au camp A ; un autre, vérifié aussi, donne raison au camp B ; la fin NE TRANCHE PAS et demande son camp au spectateur, en une question à deux réponses courtes qu'il peut écrire en commentaire, avec l'abonnement dans la même phrase.
+  4. **Loyal** : les deux camps ont un temps comparable et leur meilleur argument, pas une caricature. C'est la question qui pique, jamais un fait gonflé. Pas d'insulte envers un camp.
+  5. **On clive sur** les usages, l'argent, le couple, le travail, l'école, les générations, la vie privée. **Jamais sur** l'origine, la religion, le genre, l'orientation sexuelle, le handicap ou le physique des gens. Une loi ou une mesure politique : ce qu'elle change pour le spectateur, les arguments des deux côtés, sans parti ni consigne de vote.
+  6. **Exemples de questions** (pistes, à relier chacune à un fait récent et à deux sources ; varie, ne les enchaîne pas dans l'ordre) : fouiller le téléphone de l'autre, amour ou trahison ? parler à une IA amoureuse, est-ce tromper ? ton patron te remplacerait par une IA ? un collègue qui fait tout avec ChatGPT, tricheur ou malin ? un smartphone à 8 ans ? les réseaux interdits avant 15 ans ? garder sa voiture essence ? un téléphone à plus de 1 000 € ? des caméras à IA dans la rue ? faire reparler un mort avec une IA ? ChatGPT à l'école ?
+  Ne reprends pas la même question à moins de 30 jours, ni le même domaine (couple, travail, école…) deux vidéos de suite.
 - Thème : tech et sciences, au sens large, avec un tri voulu par Nicolas : MOINS D'ESPACE (pas plus d'un sujet spatial sur cinq vidéos), PLUS de sujets qui parlent au plus grand nombre (téléphone, internet, argent du quotidien côté tech, vie privée, objets, corps, animaux, records). Au moins un sujet très grand public sur deux. Tech et sciences, au sens large (espace, IA, téléphones et objets, internet, jeux vidéo côté technique,
   physique, animaux, corps humain, ingénierie, records, histoire des inventions).
 - **PRIORITÉ (demande du propriétaire du 15 décembre) : les sujets d'actualité tendance qui parlent au plus grand monde.** Ce dont tout le monde parle aujourd'hui
@@ -22,7 +30,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   Un sujet de niche, même fascinant, passe après une actu que des millions de gens ont vue passer. Les faits intemporels ne servent que si aucune actu tendance ne tient.
   Lien avec les chiffres TikTok (36 vidéos, nov.-déc.) : les mieux regardées étaient des questions concrètes ou de gros chiffres sur des objets connus de tous.
 - **TOUTES LES VIDÉOS SONT « ÉMOTION » (décision du propriétaire du 15 décembre, pour tester à fond) : trois thèmes, LA PEUR, L'ARGENT, L'AMOUR.**
-  Chaque vidéo prend l'actualité tendance (règle ci-dessus) sous l'angle d'un de ces trois thèmes. Thème : prends celui des trois qui n'a pas servi depuis le plus longtemps
+  Chaque vidéo prend l'actualité tendance (règle ci-dessus) sous l'angle d'un de ces trois thèmes. Thème (depuis le 23 décembre, la rotation ne fait que départager deux sujets clivants de même force) : prends celui des trois qui n'a pas servi depuis le plus longtemps
   (regarde les `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]`, `[ÉMOTION·AMOUR]` de `historique.md` ; au tout début, ordre PEUR, ARGENT, AMOUR). Si aucune actu tendance ne tient pour ce thème,
   prends le suivant dans l'ordre plutôt que de forcer un sujet faible. Le thème est l'émotion, le sujet reste la technologie.
   Mêmes règles que toutes les vidéos : accroche en 8 mots, temps forts.
@@ -32,18 +40,18 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   - **ARGENT** : abonnements qui s'accumulent, prix cachés ou en hausse, frais, comment les applications poussent à dépenser, paris en ligne, achats dans les jeux.
     Règle déjà en vigueur : aucun conseil de placement, on ne dit pas où mettre son argent.
   - **AMOUR** : applications de rencontre et leurs algorithmes, ghosting, jalousie et notifications, IA « compagnon », ce que le téléphone fait aux couples.
-  - Il faut un **fait récent et vérifiable** (étude, rapport, mise à jour d'une appli, loi, chiffre officiel, décision d'une plateforme) : pas d'opinion ni de généralité.
+  - Il faut un **fait récent et vérifiable** (étude, rapport, mise à jour d'une appli, loi, chiffre officiel, décision d'une plateforme) : jamais une opinion ou une généralité présentée comme un fait.
     Deux sources indépendantes, comme pour tout sujet.
   - **N'évoque JAMAIS la drogue, l'alcool ni le tabac, ni en mot ni en image**, même par comparaison (« comme une drogue », « shoot de dopamine » compris). TikTok réserve ce contenu
     aux plus de 18 ans et le sort du fil « Pour toi », donc de la diffusion. Dis « dépendance », « habitude », « boucle de récompense ».
   - Ton factuel et bienveillant : aucun conseil de santé, aucun diagnostic, rien qui culpabilise ; pas de généralité sur les hommes ou les femmes ; pas de particulier nommé
     (une victime d'arnaque non plus) ; pas de scène de violence conjugale ; pas de mineur à l'image. Une étude se présente comme une étude (qui, combien de personnes).
-  - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : c'est ce qui permet de comparer les thèmes entre eux
+  - Dans `historique.md`, commence la colonne Sujet par `[ÉMOTION·PEUR]`, `[ÉMOTION·ARGENT]` ou `[ÉMOTION·AMOUR]` : ajoute `[CLIVANT·domaine]` juste après (ex. `[ÉMOTION·AMOUR] [CLIVANT·couple]`) et finis la colonne par les deux camps. C'est ce qui permet de comparer les thèmes entre eux
     et aux vidéos d'avant le 16 décembre (le propriétaire suit les statistiques TikTok).
 - Vidéos avec animaux : suspendues depuis le 19 décembre, tant que le propriétaire ne les réautorise pas (règles gardées dans `ROUTINE-3D.md`).
 - Cherche large (actualité du jour en français et en anglais, découvertes, faits intemporels étonnants).
-  Liste au moins 10 candidats, note chacun sur 5 : surprise (racontable en une phrase qui fait dire « quoi ? »),
-  proximité avec le spectateur, force visuelle en gravures (objets, gestes, personnages, symboles faciles à dessiner), fraîcheur. Prends le meilleur total. L'accroche est le seul critère.
+  Liste au moins 10 candidats qui passent les deux filtres de la ligne éditoriale, note chacun sur 5 : impact sur la vie du spectateur (compte double), force du clivage (compte double), surprise (racontable en une phrase qui fait dire « quoi ? »),
+  proximité avec le spectateur, force visuelle en gravures (objets, gestes, personnages, symboles faciles à dessiner), fraîcheur. Prends le meilleur total. 
 - Politique, guerre, faits divers avec victimes, santé, argent, rumeurs et fuites : autorisés dès qu'ils touchent
   à la tech ou aux sciences (choix du propriétaire). Ton factuel, sans prise de parti ni image choquante.
   Une rumeur est annoncée comme rumeur, avec qui la rapporte. On rapporte les faits, sans dire au spectateur
@@ -70,7 +78,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
   1. **Choisis UNE émotion cible** avant d'écrire, une seule : peur, inquiétude, surprise, indignation, émerveillement, fierté, amusement, soulagement, curiosité brûlante.
      Écris-la en tête de `storyboard.md` (« émotion : … ») ; tout (texte, voix, image, son) sert cette émotion.
   2. **Dessine l'arc en trois temps** : (a) un enjeu personnel dès la première phrase, ce que le spectateur risque ou gagne ; (b) la tension qui monte, avec un fait qui aggrave
-     ou renverse l'attente ; (c) le dénouement, chute ou révélation, dans la TOUTE dernière phrase (c'est la réponse à la question ouverte de l'accroche). Pas de plateau.
+     ou renverse l'attente ; (c) le dénouement, chute ou révélation, dans la TOUTE dernière phrase (le dernier fait qui remet tout en balance, puis la question « t'es dans quel camp ? » : on ne tranche pas). Pas de plateau.
   3. **Le concret frappe plus que l'abstrait** : un chiffre ramené à un objet ou à une somme de sa vie (« 682 dollars, c'est ton prochain téléphone »), un détail précis et visuel,
      jamais une généralité.
   4. **Joue la voix** : trois à cinq indications entre crochets par vidéo (`[whispering]`, `[tense]`, `[shocked]`, `[calm]`, `[serious]`, `[grave]`) ; pas de `[playful]` ni `[amused]` (ton sérieux), une pour chaque changement d'émotion ;
@@ -82,7 +90,7 @@ Le créneau est donné par la tâche qui te lance : « midi » (publication 12h3
 - **Accroche (règle du propriétaire du 15 décembre, appuyée sur les statistiques TikTok : les spectateurs décrochent en moyenne vers 5 s) :**
   1. La première phrase fait 8 mots au plus (environ 2 s) : un **chiffre énorme** ou une **question concrète** (« Pourquoi… », « Combien… »), jamais un contexte
      (pas de « Le cabinet X prévoit… », « Selon une étude… » : le chiffre d'abord, la source ensuite).
-  2. Pose dans les 5 premières secondes une **question ouverte** (une promesse dont la réponse n'arrive qu'à la toute fin) ; la dernière phrase y répond.
+  2. Pose dans les 5 premières secondes une **question ouverte** (les deux camps sont posés, le fait le plus fort n'arrive qu'à la fin) ; la dernière phrase la renvoie au spectateur.
   3. **Test des 5 secondes** avant de valider : « si je ne voyais que ces 5 secondes (voix, image, son), est-ce que je resterais ? » Sinon, réécris l'accroche.
   4. **Test du 21 décembre (les deux créneaux) : un objet que le spectateur possède, et un paradoxe.** La première phrase nomme un objet ou un geste de sa vie (téléphone, courrier, console, câble, message, chargeur…)
      et lui colle quelque chose qui cloche ou un prix ; la toute première image montre CET objet en gros plan, en action. Pas de marque peu connue ni de menace abstraite en ouverture.
