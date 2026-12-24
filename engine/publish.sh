@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage : sh engine/publish.sh <ep>  -> dépose la vidéo sur la branche "media" (20 dernières gardées) et imprime son URL.
+# usage : sh engine/publish.sh <ep>  -> dépose la vidéo sur la branche "media" (14 dernières gardées) et imprime son URL.
 set -e
 ep=$1
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -15,7 +15,7 @@ case $rc in
 esac
 cp "$root/out/$ep/la-notif-$ep.mp4" "$tmp/$ep.mp4"
 cd "$tmp"
-ls -1 *.mp4 | sort -r | tail -n +21 | xargs -r rm -f
+ls -1 *.mp4 | sort -r | tail -n +15 | xargs -r rm -f
 git checkout -q --orphan nouvelle
 git add -A
 git -c user.name="La Notif" -c user.email="la-notif@users.noreply.github.com" commit -qm "vidéo $ep"

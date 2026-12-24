@@ -1,6 +1,6 @@
 # Style « marionnettes » : mode d'emploi
 
-Demandé par Nicolas le 24 décembre 2026 : marionnettes 2D découpées (« chibi cutout ») dans des décors 3D peints, pour raconter des histoires trouvées sur Reddit.
+Demandé puis validé par Nicolas le 24 décembre 2026 (« c'est excellent », pour toutes les vidéos) : marionnettes 2D découpées (« chibi cutout ») dans des décors 3D peints, pour raconter des histoires trouvées sur Reddit.
 **On reprend un style, jamais les personnages ni les images d'un autre compte** : tous les personnages, décors et objets sont les nôtres. Aucun personnage connu, aucune personne réelle, aucun logo.
 Modèle complet, à lire en entier avant d'écrire : `episodes/2026-12-24-pilote-place-douze/` (`episode.json`, `fiches.js`, `scenes.js`).
 
@@ -27,8 +27,9 @@ Modèle complet, à lire en entier avant d'écrire : `episodes/2026-12-24-pilote
 - `actes` : `[[seconde, humeur], …]` avec `malice` (défaut), `tension` (tic-tac), `course` (double tempo), `sourire` (majeur), `silence` (juste avant ou après un choc).
 
 ## fiches.js (qui est qui)
-`peau`, `yeux`, `cheveux`, `coiffure` (`ebouriffe`, `court`, `chignon`, `casquette`), `barbe` (`courte`, `bouc`), `moustache`, `lunettes`, `femme`, `age` (0 à 1 : rides), `machoire`, `carrure`,
-`hautType` (`sweat`, `blouson`, `cardigan`, `combinaison`) + `haut`, `dessous`, `bas`, `jupe`, `carreaux`, `chaussures` (`basket`, `ville`, `pantoufle`). Une couleur forte par personnage, reconnaissable de dos.
+- Tête : `peau`, `yeux`, `cheveux`, `coiffure` (`long`, `carre`, `queue`, `boucle`, `chignon` ; `ebouriffe`, `court`, `coiffe`, `chauve`, `casquette`), `barbe` (`courte`, `bouc`, `pleine`), `moustache`, `lunettes`, `femme`, `age` (0 à 1 : rides), `machoire`, `carrure`, `voile: true` (mariée, avec diadème).
+- Tenue : `hautType` = `sweat`, `tshirt` (`motif`), `chemise` (`rayures`), `blouson`, `cardigan`, `costume` (`cravate`, `noeud`, `fleur`), `robe` (`dentelle`, `ceinture`, `collier`), `peignoir`, `blouse` (médecin), `combinaison` ; `haut`, `dessous`, `bas` ; `jupe` = `longue`, `mi`, `courte` ; `brasNus` (robes), `manchesCourtes` ; `carreaux` ; `chaussures` (`basket`, `ville`, `pantoufle`).
+- Exemples prêts à copier : `episodes/essai-lieux/scenes.js` (mariée, marié, maîtresse, médecin, veuf). Une couleur forte par personnage, reconnaissable de dos.
 Varie peaux, âges et allures ; le « méchant » de l'histoire n'est jamais désigné par une origine.
 
 ## scenes.js (la mise en scène)
@@ -37,7 +38,7 @@ Varie peaux, âges et allures ; le « méchant » de l'histoire n'est jamais dé
 - `humeur` : neutre, content, ravi, narquois, colere, crie, inquiet, panique, surpris, blase, severe, attentif, honteux.
 - **Bras** : `g` et `d` = gauche et droite de l'image, `a: [épaule, coude]` en degrés. Épaule 0 = le long du corps, 90 = à l'horizontale, 180 = en l'air. L'avant-bras part à (épaule − coude) : 180 = vers le haut, 90 = vers l'extérieur, −90 = devant le ventre.
   Poses vérifiées : main sur la hanche `[36, 84]` · bras croisés `[24, 112]` (les deux) · haussement d'épaules `[36, -78]` main ouverte · mains en l'air `[116, -58]` · victoire `[138, -24]` · index levé `[45, -120]` main `index` · montrer au loin `[92, 4]` index · téléphone à l'oreille `[108, -84]` · lire `[26, 134]` + papier · brandir un papier `[112, -52]`, `oy: 36`.
-- `tient` : `papier` (`titre`, ou `gros: '150 $'`), `carte`, `telephone`, `cafe`, `carton`, `cles` ; réglages `ox`, `oy`, `orot`, `oech`. Nouvel objet : une fonction de plus dans `OBJETS` (`perso.js`).
+- `tient` : `papier` (`titre`, ou `gros: '150 $'`), `lettre`, `test` (ADN), `enveloppe`, `photo` (de couple), `carte`, `telephone`, `ordinateur` (`mot`), `bague`, `bouquet`, `collier` (`mot`), `valise` (bras le long du corps, `oy: 20`), `verre`, `micro` (`oy: 24`), `cafe`, `carton`, `cles` ; réglages `ox`, `oy`, `orot`, `oech`. Nouvel objet : une fonction de plus dans `OBJETS` (`perso.js`).
 - `film.relier(A, [x, z], B, [x, z], 'TEXTE')` pose le portique (sortie de A, entrée de B). Le placer hors champ (|x| ≥ 4,5 sur un parking), entrée du lieu suivant vers z = 8,5 (extérieur) ou 4,6 (pièce). Texte court : 17 caractères au plus.
 - Caméra : `cam(L, [t, [x, y, z], [vise], { coupe }], …)`. Repères : à la distance d, on voit 0,39 d en largeur et 0,69 d en hauteur ; gros plan d = 2,4 ; personnage en pied d = 4 ; deux personnages d = 5 ; voiture entière d = 10. Hauteur d'œil 1,55.
   Deux clés ne doivent jamais avoir le même instant (la fin d'un lieu et une `coupe`, par exemple) : décaler de 0,01 s.
@@ -46,7 +47,10 @@ Varie peaux, âges et allures ; le « méchant » de l'histoire n'est jamais dé
 ## Décors prêts
 `parking(film, nom, heure)` (places 11-12-13, x = ±4,93), `palier` (porte qui s'ouvre, `L.porte.rotation.y`), `bureau` (comptoir, casiers, affiche), `escalier` (`L.marche(z)` donne la hauteur). Objets : `panneauPoteau`, `marquage`, `fenetre`, `lampadaire`, `porteImmeuble`, `decoupe('arbre'|'arbre2'|'arbre3'|'buisson'|'plante')`.
 Véhicules : `new Vehicule({ type: 'suv'|'citadine'|'depanneuse', couleur, teinte: L.teinte, lisere: L.lisere })`.
-**Un lieu manque (salon, cuisine, restaurant, mairie, avion…) : ajoute une fonction dans `decors.js`**, sur le modèle de `bureau`. Matières dans `matieres/` ; pour en ajouter : `matieres.json`, puis `matieres.mjs` et `matieres.py` (Poly Haven, CC0, filtre « peinture »).
+`lieux.js` (tous vus et validés, planche : `node engine/marionnettes/rendu.mjs essai-lieux --a=0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5`, avec un `mots.json` vide de 8 s) :
+`salon(film, nom, 'jour'|'soir'|'nuit', { canape, mur, papier, photo })` (télé : `L.ecran.redessine((c, w, h) => …)`, 480 × 270) · `chambre(…, { hotel: 'CHAMBRE 214' })` · `cuisine` · `restaurant(…, { enseigne })` (dîneurs derrière la table : z = -0,9) · `ceremonie(film, nom, 'jour'|'matin'|'soir')` (mariés z = -2,4 et y = 0,16, invités de dos z = 0 à 3) · `salleFete(…, { banderole, gateau })` (convives z = -1,9 derrière la table) · `cabinet(…, { plaque, croix })` · `eglise(…, { tombe: 'NOM|dates' })`.
+`figurants(L, [[x, z, { dos, pose }], …], { chic, graine })` peuple un fond. Pièces : entrée [0.4, 4.6], sortie [3.9, 0.2] ; dehors : [0, 8.5] et [5.6, 1.4]. La caméra n'y dépasse pas z = 7.
+**Un lieu manque (avion, mairie, voiture, plage, hôpital…) : ajoute une fonction dans `lieux.js`**, sur le modèle de `piece` ou de `dehors`. Matières dans `matieres/` ; pour en ajouter : `matieres.json`, puis `matieres.mjs` et `matieres.py` (Poly Haven, CC0, filtre « peinture »).
 Une pièce fermée doit passer par `interieur(L)` (sinon le plafond bloque la lumière). Prévoir du ciel ou du mur clair en haut du cadre.
 
 ## À vérifier à chaque fois
