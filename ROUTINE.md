@@ -8,7 +8,7 @@ Le créneau est donné par la tâche : « midi » (publication 12h30) ou « soir
 ## 0. Préparer
 1. Dépôt `la-notif` sur `main` à jour (`git checkout main && git pull`), puis `sh setup.sh`. Aucun générateur d'images à installer.
    Repères : planches validées à 10h (midi) ou 16h (soir), rendu final lancé aussitôt (20 à 40 min), contrôle fini à 11h30 ou 17h30. Heure de Paris : `TZ=Europe/Paris date`.
-2. Lire `histoires.md`, les 6 dernières lignes de `historique.md`, et `episodes/2026-12-24-pilote-place-douze/` en entier (le modèle que Nicolas a validé : « c'est excellent »).
+2. Lire `histoires.md`, les 6 dernières lignes de `historique.md`, `episodes/2026-12-24-pilote-place-douze/` en entier (le modèle que Nicolas a validé : « c'est excellent ») et `episodes/essai-decor-neuf/decors.js` (comment on dessine un lieu neuf).
 3. Buffer `get_account` puis `list_posts` : s'il existe déjà un post programmé ou publié dont l'heure tombe aujourd'hui entre 11h et 15h (midi) ou entre 17h et 21h (soir), arrête-toi.
 
 ## 1. Choisir l'histoire
@@ -47,7 +47,11 @@ Lis `engine/marionnettes/GUIDE.md` en entier et suis « Fabrication ». La clé 
 - La première image est la bombe : un objet ou un visage en gros plan, en action, compris sans le son.
 - Le retournement a son image à lui : demi-tour papier, téléphones qui s'allument, porte qui s'ouvre, papier brandi.
 - Au moins une idée de mise en scène drôle ou cruelle que la voix ne dit pas (le paillasson « BOF » du pilote).
-- Décors de `lieux.js` et `decors.js` ; change au moins les couleurs, l'heure et un accessoire. Ajoute un lieu quand l'histoire le demande.
+- **DE NOUVEAUX DÉCORS À CHAQUE VIDÉO (exigence de Nicolas, 24 décembre 2026).** Tous les lieux de la vidéo sont dessinés pour elle, dans `episodes/<slug>/decors.js` (3 à 4 à midi, 4 à 6 le soir). Aucun lieu tout fait de `lieux.js` ou `decors.js`, aucun lieu d'une vidéo passée, même repeint : on n'en prend que les pièces détachées (murs, sols, meubles simples, ciel, foule).
+  - Pars de l'histoire, pas du catalogue : le même « salon » devient un studio sous les toits, un pavillon en travaux, un loft trop propre. Choisis d'abord les endroits inattendus que le récit permet (quai de gare, laverie de nuit, parking d'hôpital, serre, ferry). Les faits, eux, ne bougent pas : si le récit dit « au restaurant », c'est un restaurant, mais jamais vu.
+  - Chaque lieu a sa forme (plan, hauteur, ouverture), sa lumière, sa couleur dominante, et UN grand objet que l'on n'a jamais montré, qui sert à l'histoire.
+  - Relis la colonne Look de TOUT `historique.md` avant de choisir. Si l'histoire impose un lieu déjà vu (un deuxième mariage), change l'endroit lui-même : grange, plage, mairie, jardin d'hiver.
+  - `python3 engine/marionnettes/controle.py <slug> --decors` AVANT la première planche, puis de nouveau avant le rendu : il refuse les lieux repris ou trop ressemblants. On redessine, on ne contourne pas.
 **Relecture exigeante, deux passes au moins** sur toutes les planches (`--planche=0.75`), comme un directeur artistique qui refuserait la vidéo ; refais ce qui est sous 4 sur 5. Puis `controle.py`.
 
 ## 5. Contrôle éditorial avant de publier
@@ -63,9 +67,9 @@ Relis le texte final et réponds par écrit dans `storyboard.md` : chaque phrase
 
 ## 7. Garder la trace
 - `histoires.md` : supprime la fiche de « À faire », ajoute la ligne dans « Racontées ».
-- `historique.md` : une ligne ; colonne Sujet `[HISTOIRE·ressort]` + résumé + les deux camps ; colonne Template « marionnettes » ; colonne Look : lieux, personnages, idée visuelle.
+- `historique.md` : une ligne ; colonne Sujet `[HISTOIRE·ressort]` + résumé + les deux camps ; colonne Template « marionnettes » ; colonne Look : chaque lieu en 3 à 6 mots avec son grand objet (la vidéo suivante s'en sert pour ne pas le refaire), personnages, idée visuelle.
 - Commit (episodes/, histoires.md, historique.md, ajouts dans engine/marionnettes/), `git pull --rebase`, `git push origin main`. Toujours sur `main`.
 
 ## En cas de problème
 Deux tentatives de correction au maximum. Si ça échoue encore (voix, crédits épuisés, rendu, contrôle, publication) : ne publie rien, ajoute « créneau sauté » et la raison dans `historique.md`, pousse, et dis-le clairement dans le compte rendu.
-Jamais d'autre voix qu'Oscar, jamais de vidéo gravure à la place. Dans `engine/marionnettes/`, tu peux AJOUTER (coiffures, tenues, objets, lieux, véhicules, bruitages) ; ne modifie l'existant que pour réparer une panne. Ne touche pas à `.github/workflows/`.
+Jamais d'autre voix qu'Oscar, jamais de vidéo gravure à la place. Dans `engine/marionnettes/`, tu peux AJOUTER (coiffures, tenues, objets, pièces détachées de décor, véhicules, bruitages ; les lieux complets vont dans l'épisode) ; ne modifie l'existant que pour réparer une panne. Ne touche pas à `.github/workflows/`.

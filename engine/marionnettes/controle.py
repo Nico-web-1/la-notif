@@ -1,7 +1,38 @@
-"""Contrôle final : format, durée, image noire ou figée, niveau sonore, planche.   python3 engine/marionnettes/controle.py <slug>"""
-import json, pathlib, re, subprocess, sys
+"""Contrôle final : décors neufs, format, durée, image noire ou figée, niveau sonore, planche.   python3 engine/marionnettes/controle.py <slug> [--decors]
+--decors : ne vérifie que les décors (à lancer AVANT le rendu). Règle de Nicolas (24 décembre 2026) : de nouveaux décors à chaque vidéo."""
+import difflib, json, pathlib, re, subprocess, sys
 import cv2, numpy as np
-R = pathlib.Path(__file__).resolve().parent.parent.parent; slug = sys.argv[1]; O = R / "out" / slug; f = O / f"la-notif-{slug}.mp4"; ep = json.loads((R / "episodes" / slug / "episode.json").read_text()); V = json.loads((O / "mots.json").read_text()); pb = []
+R = pathlib.Path(__file__).resolve().parent.parent.parent; slug = sys.argv[1]
+PRETS = {"salon", "chambre", "cuisine", "restaurant", "ceremonie", "salleFete", "cabinet", "eglise", "parking", "palier", "bureau", "escalier"}
+def lieux_de(f):
+    """{nom: suite de mots du code} : couleurs, nombres et textes retirés, pour qu'un simple changement de teinte ou de taille ne compte pas comme un décor neuf"""
+    t = re.sub(r"//.*", "", f.read_text()); res = {}
+    for b in re.split(r"(?=^export (?:function|const) )", t, flags=re.M):
+        m = re.match(r"export (?:function|const) (\w+)", b)
+        if m and re.search(r"piece\(|dehors\(|film\.lieu\(", b): res[m[1]] = re.findall(r"[A-Za-zÀ-ÿ_]{2,}|[(\[{]", re.sub(r"'[^']*'|`[^`]*`|-?\d*\.?\d+", " ", b))
+    return res
+def decors():
+    d = R / "episodes" / slug; pb = []
+    for f in (d / "scenes.js", d / "decors.js"):
+        for noms, src in re.findall(r"import\s+(.+?)\s+from\s+'(/engine/marionnettes/(?:lieux|decors)\.js)'", f.read_text() if f.exists() else "", re.S):
+            if "*" in noms: pb.append(f"{f.name} importe tout {src} : importer seulement les pièces détachées, par leur nom")
+            pris = PRETS & set(re.findall(r"\w+", noms))
+            if pris: pb.append(f"{f.name} reprend un lieu tout fait : {', '.join(sorted(pris))}")
+    if not (d / "decors.js").exists(): return pb + ["episodes/<slug>/decors.js manque : les lieux de la vidéo se dessinent là"]
+    miens = lieux_de(d / "decors.js")
+    if len(miens) < 3: pb.append(f"{len(miens)} lieu(x) dans decors.js, il en faut au moins 3")
+    autres = [(x.parent.name, x) for x in sorted((R / "episodes").glob("*/decors.js")) if x.parent.name != slug] + [("lieux.js", R / "engine/marionnettes/lieux.js"), ("decors.js du moteur", R / "engine/marionnettes/decors.js")]
+    vus = [(o, n, c) for o, x in autres for n, c in lieux_de(x).items()] + [("cette vidéo", n, c) for n, c in miens.items()]
+    for n, c in miens.items():
+        for o, n2, c2 in vus:
+            if o == "cette vidéo" and n2 >= n: continue
+            r = difflib.SequenceMatcher(None, c, c2, autojunk=False).ratio()
+            if r > .72: pb.append(f"décor « {n} » trop proche de « {n2} » ({o}) : {r:.0%}")
+    if not pb: print("décors neufs :", ", ".join(miens))
+    return pb
+if "--decors" in sys.argv:
+    pb = decors(); print("DÉCORS À REFAIRE : " + " ; ".join(pb) if pb else "décors validés"); sys.exit(bool(pb))
+O = R / "out" / slug; f = O / f"la-notif-{slug}.mp4"; ep = json.loads((R / "episodes" / slug / "episode.json").read_text()); V = json.loads((O / "mots.json").read_text()); pb = [] if slug.endswith("pilote-place-douze") else decors()
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-of", "json", "-show_streams", "-show_format", str(f)], capture_output=True, text=True).stdout); v = next(s for s in p["streams"] if s["codec_type"] == "video"); a = [s for s in p["streams"] if s["codec_type"] == "audio"]; d = float(p["format"]["duration"])
 if (v["width"], v["height"]) != (1080, 1920): pb.append(f"format {v['width']}x{v['height']}")
 if not a: pb.append("pas de son")

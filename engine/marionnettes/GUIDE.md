@@ -15,6 +15,7 @@ Modèle complet, à lire en entier avant d'écrire : `episodes/2026-12-24-pilote
 ## Fabrication
     sh setup.sh                                                    # installe aussi la police Outfit
     ELEVENLABS_API_KEY=... python3 engine/marionnettes/voix.py <slug>   # ou --prise=voix.mp3 --mots=mots.json (prise du connecteur ElevenLabs + transcription minutée)
+    python3 engine/marionnettes/controle.py <slug> --decors        # décors neufs ? à passer AVANT la première planche
     node engine/marionnettes/rendu.mjs <slug> --planche=0.75       # REGARDE toutes les out/<slug>/planche-N.jpg
     node engine/marionnettes/rendu.mjs <slug> --a=8.4,26.5 --qualite=1  # instants précis (out/<slug>/instants.jpg)
     python3 engine/marionnettes/son.py <slug>                      # après --planche (il lit infos.json : lieux et bruitages)
@@ -44,13 +45,22 @@ Varie peaux, âges et allures ; le « méchant » de l'histoire n'est jamais dé
   Deux clés ne doivent jamais avoir le même instant (la fin d'un lieu et une `coupe`, par exemple) : décaler de 0,01 s.
 - `film.choc(t, force)` secoue la caméra. `film.sons.push(['porte', t])` : papier, tape, toc, voiture, treuil, ferraille, pas, pointe, photo, porte, fermer, joie ; coups graves `claque`, `tampon`, `pose` (5 au plus, 4 s d'écart).
 
-## Décors prêts
+## Décors : toujours neufs
+**Chaque vidéo dessine ses propres lieux dans `episodes/<slug>/decors.js`** (règle de Nicolas, 24 décembre 2026). Modèle à lire : `episodes/essai-decor-neuf/decors.js` (studio sous les toits, quai de gare, laverie de nuit), planche : `node engine/marionnettes/rendu.mjs essai-decor-neuf --a=0.5,1.5,2.5`, avec un `mots.json` vide de 3 s. Ces trois lieux non plus ne se réutilisent pas.
+- Une fonction exportée par lieu : `export function quaiDeGare(film, nom, options) { … return L; }`. `scenes.js` les importe par `./decors.js`.
+- Intérieur : `piece(film, nom, 'jour'|'soir'|'nuit', { mur, papier, sol, solTeinte, plinthe, boiserie })` donne sol, murs et lumière (x de -2,2 à 4, mur du fond z = -3) ; finir par `interieur(L)`. Extérieur : `film.lieu({ nom, ...HEURES.matin, brume })` ou `dehors(…)`.
+- Pièces détachées de `lieux.js` : `piece, dehors, tableau, couple, paysage, lampe, tableRonde, chaise, guirlande, fleurs, figurants, cyl, boule, grp, bois, uni, lum, TR` ; de `decors.js` : `interieur, fenetre, lampadaire, panneauPoteau, marquage, HEURES` ; de `monde.js` : `boite, plaque, sol, toile, plat, tache, lueur, decoupe, mat, matiere`. `plaque(w, h, m, x, y, z)` : y est le BAS.
+- Largeur visible à la caméra habituelle (z = 4,4 à 5,8) : 2,5 m seulement. Un texte ou un objet clé fait 1,4 m (premier plan) à 2,1 m (mur du fond) au plus, sinon il est coupé.
+- Dessin au contour `TR` sur les toiles, objets simples en volumes, 3 plans de profondeur (devant, personnages, fond), un objet qui bouge (`L.quand((t) => …)`).
+- `controle.py <slug> --decors` : lieux tout faits interdits, 3 lieux au moins, moins de 72 % de ressemblance de construction avec tous les lieux déjà faits (couleurs et tailles ne comptent pas).
+
+## Lieux déjà faits (à regarder, pas à reprendre)
 `parking(film, nom, heure)` (places 11-12-13, x = ±4,93), `palier` (porte qui s'ouvre, `L.porte.rotation.y`), `bureau` (comptoir, casiers, affiche), `escalier` (`L.marche(z)` donne la hauteur). Objets : `panneauPoteau`, `marquage`, `fenetre`, `lampadaire`, `porteImmeuble`, `decoupe('arbre'|'arbre2'|'arbre3'|'buisson'|'plante')`.
 Véhicules : `new Vehicule({ type: 'suv'|'citadine'|'depanneuse', couleur, teinte: L.teinte, lisere: L.lisere })`.
 `lieux.js` (tous vus et validés, planche : `node engine/marionnettes/rendu.mjs essai-lieux --a=0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5`, avec un `mots.json` vide de 8 s) :
 `salon(film, nom, 'jour'|'soir'|'nuit', { canape, mur, papier, photo })` (télé : `L.ecran.redessine((c, w, h) => …)`, 480 × 270) · `chambre(…, { hotel: 'CHAMBRE 214' })` · `cuisine` · `restaurant(…, { enseigne })` (dîneurs derrière la table : z = -0,9) · `ceremonie(film, nom, 'jour'|'matin'|'soir')` (mariés z = -2,4 et y = 0,16, invités de dos z = 0 à 3) · `salleFete(…, { banderole, gateau })` (convives z = -1,9 derrière la table) · `cabinet(…, { plaque, croix })` · `eglise(…, { tombe: 'NOM|dates' })`.
 `figurants(L, [[x, z, { dos, pose }], …], { chic, graine })` peuple un fond. Pièces : entrée [0.4, 4.6], sortie [3.9, 0.2] ; dehors : [0, 8.5] et [5.6, 1.4]. La caméra n'y dépasse pas z = 7.
-**Un lieu manque (avion, mairie, voiture, plage, hôpital…) : ajoute une fonction dans `lieux.js`**, sur le modèle de `piece` ou de `dehors`. Matières dans `matieres/` ; pour en ajouter : `matieres.json`, puis `matieres.mjs` et `matieres.py` (Poly Haven, CC0, filtre « peinture »).
+Matières dans `matieres/` ; pour en ajouter : `matieres.json`, puis `matieres.mjs` et `matieres.py` (Poly Haven, CC0, filtre « peinture »).
 Une pièce fermée doit passer par `interieur(L)` (sinon le plafond bloque la lumière). Prévoir du ciel ou du mur clair en haut du cadre.
 
 ## À vérifier à chaque fois
