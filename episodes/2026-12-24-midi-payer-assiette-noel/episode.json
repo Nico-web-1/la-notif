@@ -1,0 +1,518 @@
+{
+ "slug": "2026-12-24-midi-payer-assiette-noel",
+ "style": "gravure",
+ "musique": "phonk",
+ "plans": [
+  {
+   "dit": "[intense] Ton *assiette* de Noël,",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "assiette",
+     "taille": 900,
+     "y": 930,
+     "rot": -5
+    }
+   ]
+  },
+  {
+   "dit": "tu la *paierais* ?",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "assiette-pieces",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "*38,50~€*{Trente-huit euros cinquante} :",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "38,50",
+     "unite": "EUROS",
+     "px": 370,
+     "pxu": 200,
+     "pas": 2
+    }
+   ]
+  },
+  {
+   "dit": "[fast-paced] c'est le budget *moyen*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "beret",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "des Français, par *invité,*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "homme-etiquette",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "sans les *boissons.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "carafe",
+     "taille": 860,
+     "y": 930
+    },
+    {
+     "croix": 1,
+     "taille": 230,
+     "y": 930,
+     "a": "boissons"
+    }
+   ]
+  },
+  {
+   "dit": "Ton hôte sort son *téléphone*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "papy-tel",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "et t'envoie la *note !*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "dinde-ticket",
+     "taille": 940,
+     "y": 930,
+     "entre": "bas"
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "Au *Royaume-Uni,*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "melon",
+     "taille": 920,
+     "y": 930,
+     "entre": "gauche"
+    }
+   ]
+  },
+  {
+   "dit": "près de *3*{trois} hôtes sur 10{dix}",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "3 SUR 10",
+     "px": 250,
+     "x": 495,
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "vont demander une *participation.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "papy-chapeau",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "L'argument ?",
+   "fond": "papier",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "balance",
+     "taille": 880,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Toi, tu te *régales,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "glouton",
+     "taille": 940,
+     "y": 930,
+     "secoue": 2
+    }
+   ]
+  },
+  {
+   "dit": "et eux, ils *paient.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "papy-caddie",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[angry] Sauf que là-bas,",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "theiere",
+     "taille": 880,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "*45~%*{quarante-cinq pour cent} des gens",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "45",
+     "unite": "POUR CENT",
+     "px": 470,
+     "pxu": 175
+    }
+   ]
+  },
+  {
+   "dit": "disent : *jamais !*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "dame-refus",
+     "taille": 940,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "Et en *Belgique,*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "frites",
+     "taille": 880,
+     "y": 930,
+     "rot": 5,
+     "entre": "haut"
+    }
+   ]
+  },
+  {
+   "dit": "trois hôtes sur *quatre*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "3 SUR 4",
+     "px": 270,
+     "x": 495,
+     "y": 560,
+     "entre": "pop"
+    },
+    {
+     "img": "papy-dinde",
+     "taille": 520,
+     "x": 230,
+     "y": 1080,
+     "a": 0,
+     "entre": "pop"
+    },
+    {
+     "img": "papy-dinde",
+     "taille": 520,
+     "x": 530,
+     "y": 1080,
+     "a": 0.15,
+     "entre": "pop"
+    },
+    {
+     "img": "papy-dinde",
+     "taille": 520,
+     "x": 830,
+     "y": 1080,
+     "a": 0.3,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "paient *tout* eux-mêmes.",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "papy-dinde",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[whispering] Pour ce camp, un *invité…*",
+   "fond": "froid",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "papy-porte",
+     "taille": 940,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ]
+  },
+  {
+   "dit": "[intense] c'est pas un *client !*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "dinde-caisse",
+     "taille": 920,
+     "y": 930
+    },
+    {
+     "croix": 1,
+     "taille": 270,
+     "y": 930,
+     "a": "client"
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[serious] Et toi, ce soir,",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "table",
+     "taille": 980,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ]
+  },
+  {
+   "dit": "si ton téléphone *vibre,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-assiette",
+     "taille": 900,
+     "y": 930,
+     "secoue": 6
+    },
+    {
+     "ondes": 430,
+     "y": 930,
+     "a": "vibre"
+    }
+   ]
+  },
+  {
+   "dit": "tu *paies*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tirelire-dinde",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "ou tu te *vexes* ?",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "vexe",
+     "taille": 940,
+     "y": 930,
+     "entre": "droite"
+    }
+   ]
+  },
+  {
+   "dit": "Réponds, et abonne-toi à *La~Notif* !",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "cloche-plat",
+     "taille": 940,
+     "y": 930
+    }
+   ]
+  }
+ ],
+ "gravures": {
+  "assiette": {
+   "sujet": "An empty fine china dinner plate with an ornate rim, a fork on its left and a knife on its right, a small sprig of holly on the rim, seen from above",
+   "format": "large"
+  },
+  "assiette-pieces": {
+   "sujet": "A dinner plate heaped with a tall pile of coins like a meal, a fork stuck upright in the coins, three-quarter view",
+   "format": "carre"
+  },
+  "beret": {
+   "sujet": "A man with a thin moustache wearing a beret and a striped sweater, bust view, counting on a wooden abacus held in front of him, worried face",
+   "format": "haut"
+  },
+  "homme-etiquette": {
+   "sujet": "A gentleman in an elegant suit whose head is replaced by one large blank paper price tag with a string loop, a napkin tied around his neck, holding a fork and a knife upright, bust portrait, front view",
+   "format": "haut"
+  },
+  "carafe": {
+   "sujet": "A tall glass water jug filled with water and slices of lemon, side view",
+   "format": "haut"
+  },
+  "papy-dinde": {
+   "sujet": "A round jolly grandfather with a bushy white moustache, bald head, wearing a cook's apron over a shirt and bow tie, proudly carrying a huge roast turkey on a silver platter, front view, from head to waist",
+   "format": "haut"
+  },
+  "papy-tel": {
+   "sujet": "A round jolly grandfather with a bushy white moustache, bald head, wearing a cook's apron over a shirt and bow tie, bust view, sly smile, one eyebrow raised, tapping with one finger on a modern smartphone he holds",
+   "format": "haut"
+  },
+  "dinde-ticket": {
+   "sujet": "A roast turkey on a platter with a very long blank paper cash receipt ribbon coming out of it and curling down",
+   "format": "carre"
+  },
+  "melon": {
+   "sujet": "A British gentleman with a moustache wearing a bowler hat, a pinstripe suit and a tie, bust view, drinking from a small tea cup on a saucer, raised eyebrow, front view",
+   "format": "haut"
+  },
+  "papy-chapeau": {
+   "sujet": "A round jolly grandfather with a bushy white moustache and bald head, shirt and bow tie, bust view, holding one top hat upside down in front of him with both hands, the open hat full of coins, begging smile",
+   "format": "haut"
+  },
+  "balance": {
+   "sujet": "An antique two-pan balance scale, a roast turkey on the left pan and a pile of coins on the right pan, front view",
+   "format": "carre"
+  },
+  "glouton": {
+   "sujet": "A modern young man in a hooded sweatshirt with a napkin around his neck, cheeks full, greedily biting a huge roast turkey leg, bust view",
+   "format": "haut"
+  },
+  "papy-caddie": {
+   "sujet": "A round jolly grandfather with a bushy white moustache, bald head, wearing a cook's apron over a shirt and bow tie, pushing with great effort an enormous shopping cart overflowing with a mountain of food and vegetables, full body, side view",
+   "format": "carre"
+  },
+  "theiere": {
+   "sujet": "A porcelain teapot with one spout on the left and one handle on the right, shattering into pieces, tea splashing everywhere",
+   "format": "carre"
+  },
+  "dame-refus": {
+   "sujet": "An elegant lady with a small feathered hat and pearl necklace, outraged, arms firmly crossed on her chest, chin raised, front view, bust",
+   "format": "haut"
+  },
+  "frites": {
+   "sujet": "A large paper cone full of thick french fries, a small wooden fork stuck in it",
+   "format": "haut"
+  },
+  "papy-porte": {
+   "sujet": "A round jolly grandfather with a bushy white moustache, bald head, wearing a cook's apron over a shirt and bow tie, standing in an open front door decorated with a Christmas wreath, both arms wide open to welcome, warm smile, full body, front view",
+   "format": "haut"
+  },
+  "dinde-caisse": {
+   "sujet": "An antique ornate brass cash register with rows of round blank keys and a crank handle, a whole roast turkey sitting on top of it, front view",
+   "format": "carre"
+  },
+  "table": {
+   "sujet": "A long Christmas dinner table seen from the side with six adult guests seated, all of them frozen and staring down at the smartphone in their hand, dishes on the table",
+   "format": "large"
+  },
+  "tel-assiette": {
+   "sujet": "A modern smartphone with a blank white screen lying in the middle of a dinner plate, a fork on the left and a knife on the right, seen from above",
+   "format": "large"
+  },
+  "tirelire-dinde": {
+   "sujet": "A piggy bank, ceramic pig with a coin slot on its back, wearing a Santa hat, a human hand dropping one coin into the slot, side view",
+   "format": "carre"
+  },
+  "vexe": {
+   "sujet": "An offended modern young man in a hooded sweatshirt, nose in the air, eyes closed, a napkin still tied around his neck, walking away to the left with his coat under his arm, full body, side view",
+   "format": "haut"
+  },
+  "cloche-plat": {
+   "sujet": "A single shiny silver dome cloche covering a round silver platter, held up from below by a waiter's white gloved hand, front view",
+   "format": "carre"
+  }
+ },
+ "title": "Ton assiette de Noël, tu la paierais ? 🍽️",
+ "caption": "Au Royaume-Uni, 29 % des hôtes comptent demander une participation à leur famille pour Noël, mais 45 % des Britanniques pensent qu'il ne faudrait jamais le faire (étude commandée par Creditspring) ; en Belgique, 75 % des hôtes paient tout eux-mêmes (iVOX pour Lidl, 1 000 personnes). Les 38,50 € par convive, hors boissons, sont le budget moyen prévu par les Français (OpinionWay pour HelloFresh, 1 033 personnes) : alors, « je paie » ou « je me vexe » ? #noel #argent #famille #tech",
+ "sources": [
+  "https://selectra.info/finance/actualites/marche/repas-fete-budget-par-convive-courses",
+  "https://bourseinside.fr/economie/repas-de-noel-pourquoi-le-budget-moyen-de-3850-e-par-invite-est-si-loin-de-la-table-de-fete-ideale-des-francais/",
+  "https://www.creditspring.co.uk/blog/christmas-bill-etiquette",
+  "https://www.credit-connect.co.uk/news/three-in-ten-christmas-hosts-will-ask-family-to-chip-in-this-year/",
+  "https://news.comm2you.be/le-repas-de-noel-peut-couter-un-peu-plus-cher-trois-hotes-sur-quatre-preferent-regaler-eux-memes-leurs-invites"
+ ]
+}

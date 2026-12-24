@@ -1,0 +1,11 @@
+# Ton assiette de Noël, tu la paierais ?
+- émotion : indignation (avec un sourire) ; thème ARGENT ; domaine : famille ; format court (midi)
+- camp A : recevoir coûte cher, tout le monde se régale, il est normal de partager la note
+- camp B : inviter, c'est offrir ; un invité n'est pas un client
+- arc : ton assiette a un prix, ton hôte t'envoie la note → près de 3 hôtes britanniques sur 10 vont demander une participation → 45 % disent jamais, 3 hôtes belges sur 4 paient tout → et toi, ce soir ?
+- idée visuelle : Noël tenu comme un commerce ; fil rouge : le papy moustachu en tablier et la dinde qui encaisse
+- cinq plans surprenants : assiette de pièces ; invité à tête d'étiquette ; dinde qui imprime un ticket ; dinde sur la caisse enregistreuse ; papy qui fait la quête avec un chapeau plein de pièces
+- temps forts (flash) : « tu la paierais ? », la note, « jamais ! », « pas un client ! »
+- boucle : oui (le téléphone posé dans l'assiette renvoie à l'assiette du début)
+- autres candidats notés (sur 40) : téléphone à table le soir de Noël 27 ; ChatGPT au travail et confiance du patron 30 ; premier smartphone offert à un enfant 29 ; cadeau choisi par ChatGPT 27 ; télépéage et péages 2027 22 ; Tikkie sous 1 € 25 ; localiser ses proches 26 ; cadeau à 0 € 21 ; revente (déjà fait) ; politique à table (hors tech) ; retenu : payer son repas de Noël 34
+- exactitude : 29 % arrondi en « près de 3 sur 10 » ; 38,50 € = budget moyen prévu, hors boissons ; études britannique et belge commandées par des entreprises (nommées en légende)
