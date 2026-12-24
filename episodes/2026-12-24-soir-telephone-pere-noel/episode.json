@@ -1,0 +1,666 @@
+{
+ "slug": "2026-12-24-soir-telephone-pere-noel",
+ "style": "gravure",
+ "musique": "phonk",
+ "plans": [
+  {
+   "dit": "[intense] Et si ton *téléphone*",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "tel-bouche",
+     "taille": 960,
+     "y": 930,
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "dit": "*balançait* le Père Noël ?",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "santa-balance",
+     "taille": 960,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "[fast-paced] Ce soir, un *enfant*",
+   "fond": "noir",
+   "fx": [
+    "neige"
+   ],
+   "objets": [
+    {
+     "img": "bottines",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "te pose *la* question.",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "ours-loupe",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Toi, tu gardes le *secret.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "santa-chut",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Mais s'il la pose",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "ours-tel",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "à une *IA* ?",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "robot-santa",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Clubic a *testé* Gemini,",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "docteur",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "en français, sur *téléphone :*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-bouche",
+     "taille": 880,
+     "y": 930,
+     "miroir": true,
+     "rot": 6,
+     "entre": "droite"
+    }
+   ]
+  },
+  {
+   "dit": "[angry] l'IA a vendu la *mèche !*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "meche",
+     "taille": 960,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "ChatGPT est plus *malin.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "robot-monocle",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Dis-lui que tu as *six* ans :",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "6 ANS",
+     "px": 330,
+     "x": 520,
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "il te parle de *magie,*",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "baguette",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "et te renvoie vers ta *famille.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "parents",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[serious] À *toi* de choisir.",
+   "fond": "noir",
+   "fx": [
+    "neige"
+   ],
+   "objets": [
+    {
+     "img": "poteau",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "*Deux* camps s'affrontent.",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "bonshommes",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Un : tu protèges le *rêve.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "chevalier",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Étude *américaine :*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "professeur",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "environ un enfant sur *trois*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "trois-ours",
+     "taille": 960,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "a mal vécu la *vérité.*",
+   "fond": "rouge",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "ours-larme",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Souvent, la peine *s'efface*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "fond",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "en quelques *semaines.*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "sablier",
+     "taille": 860,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Environ *neuf* adultes sur dix",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "mot": "9 SUR 10",
+     "px": 235,
+     "x": 500,
+     "y": 900,
+     "entre": "pop"
+    }
+   ]
+  },
+  {
+   "dit": "veulent *perpétuer* la magie.",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "papa-barbe",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[angry] Deux : tu *mens* à ton enfant !",
+   "fond": "noir",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "nez",
+     "taille": 960,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "Une enquête *britannique*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "cabine",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "a reçu 1~200{mille deux cents} *réponses.*",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "malle",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "*30~%*{Trente pour cent} disent",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "compteur": {
+      "de": 0,
+      "a": 30,
+      "duree": 0.6,
+      "format": "{:.0f} %"
+     },
+     "px": 390,
+     "x": 495,
+     "y": 900
+    }
+   ]
+  },
+  {
+   "dit": "que leur *confiance* dans les adultes",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "main-fissure",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "en a pris un *coup.*",
+   "fond": "rouge",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "coup",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Et *15~%*{quinze pour cent}",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "chiffre": "15",
+     "unite": "POUR CENT",
+     "px": 560,
+     "pxu": 170
+    }
+   ]
+  },
+  {
+   "dit": "se sont sentis *trahis…*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "ours-boude",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[whispering] par leurs propres *parents.*",
+   "fond": "noir",
+   "fx": [
+    "calme"
+   ],
+   "objets": [
+    {
+     "img": "demasque",
+     "taille": 960,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "[intense] Alors ce *soir,*",
+   "fond": "rouge",
+   "fx": [
+    "flash"
+   ],
+   "objets": [
+    {
+     "img": "cheminee",
+     "taille": 920,
+     "y": 930
+    }
+   ],
+   "impact": 0
+  },
+  {
+   "dit": "s'il te *regarde* dans les yeux :",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "ours-yeux",
+     "taille": 960,
+     "y": 930,
+     "zoom": 0.08
+    }
+   ]
+  },
+  {
+   "dit": "tu gardes le *secret,*",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "santa-chut",
+     "taille": 900,
+     "y": 930,
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "dit": "ou tu dis la *vérité* ?",
+   "fond": "noir",
+   "fx": [
+    "glitch"
+   ],
+   "objets": [
+    {
+     "img": "boite-verite",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "Écris « secret » ou « *vérité* »,",
+   "fond": "rouge",
+   "fx": [],
+   "objets": [
+    {
+     "img": "santa-tel",
+     "taille": 920,
+     "y": 930
+    }
+   ]
+  },
+  {
+   "dit": "et abonne-toi à *La~Notif* !",
+   "fond": "noir",
+   "fx": [],
+   "objets": [
+    {
+     "img": "tel-scotch",
+     "taille": 900,
+     "y": 930
+    },
+    {
+     "ondes": 430,
+     "y": 900,
+     "a": "La Notif"
+    }
+   ]
+  }
+ ],
+ "gravures": {
+  "tel-bouche": {
+   "sujet": "One modern smartphone with thin rounded edges, no logo, standing upright, its whole screen filled by one huge wide open shouting human mouth with teeth and tongue, close-up, comical",
+   "format": "haut"
+  },
+  "santa-balance": {
+   "sujet": "A tall antique two-pan balance scale, front view, a tiny Santa Claus with a long white beard, fur-trimmed coat and hat, sitting frightened in the left pan, a smartphone lying in the right pan",
+   "format": "carre"
+  },
+  "bottines": {
+   "sujet": "A pair of tiny worn leather ankle boots with laces standing side by side in front of a stone fireplace with a burning fire",
+   "format": "carre"
+  },
+  "ours-loupe": {
+   "sujet": "An old stitched teddy bear with round button eyes, wearing a detective deerstalker cap, holding a big magnifying glass in front of one eye, full body, standing, comical",
+   "format": "haut"
+  },
+  "santa-chut": {
+   "sujet": "Santa Claus with a long white beard, fur-trimmed coat and hat, bust view, one single index finger pressed on his lips to ask for silence, conspiratorial look",
+   "format": "haut"
+  },
+  "ours-tel": {
+   "sujet": "An old stitched teddy bear with round button eyes, sitting on the floor, holding a smartphone with a blank white screen between its two paws, front view",
+   "format": "carre"
+  },
+  "robot-santa": {
+   "sujet": "A clunky riveted metal robot with a cylindrical head and round glass bulb eyes wearing a Santa hat and a badly glued fake white beard, bust view, front view",
+   "format": "haut"
+  },
+  "docteur": {
+   "sujet": "A serious scientist in a white lab coat and round glasses pressing a stethoscope on a large smartphone standing upright on a table, side view",
+   "format": "carre"
+  },
+  "meche": {
+   "sujet": "A clunky riveted metal robot street peddler with round glass bulb eyes, a tray hung from its neck, proudly holding up one big burning candle with a long wick, front view, comical",
+   "format": "haut"
+  },
+  "robot-monocle": {
+   "sujet": "A sly riveted metal robot with a cylindrical tin head and round glass bulb eyes, wearing a top hat and a bow tie, arms crossed, bust view, front view, comical",
+   "format": "haut"
+  },
+  "baguette": {
+   "sujet": "A top hat upside down with a burst of stars and sparkles rising out of it, a magic wand above it",
+   "format": "carre"
+  },
+  "parents": {
+   "sujet": "A modern father with a beard and a modern mother with short hair, two adults side by side, bust view, panicked, sweating, biting their lips, front view",
+   "format": "large"
+  },
+  "poteau": {
+   "sujet": "A wooden signpost with two completely blank arrow boards pointing in opposite directions, left and right, covered with snow on top",
+   "format": "haut"
+  },
+  "bonshommes": {
+   "sujet": "Two snowmen with top hats and scarves facing each other, fencing with long carrots as swords, dynamic, side view",
+   "format": "large"
+  },
+  "chevalier": {
+   "sujet": "A medieval knight in full plate armour wearing a Santa hat on top of his helmet, standing guard behind a huge shield, front view, comical",
+   "format": "haut"
+  },
+  "professeur": {
+   "sujet": "An old bearded professor with spectacles measuring the very long white beard of Santa Claus with a tape measure, side view, comical",
+   "format": "large"
+  },
+  "trois-ours": {
+   "sujet": "Exactly three old stitched teddy bears sitting side by side in a row, front view, the one in the middle crying with big tears",
+   "format": "large"
+  },
+  "ours-larme": {
+   "sujet": "An old stitched teddy bear with round button eyes, bust view, head bowed, one big tear rolling down its cheek, holding a handkerchief",
+   "format": "haut"
+  },
+  "fond": {
+   "sujet": "A half melted snowman sinking in a puddle, top hat sliding down, carrot nose drooping",
+   "format": "carre"
+  },
+  "papa-barbe": {
+   "sujet": "A modern man with short dark hair in striped pyjamas looking in a hand mirror and putting on a fake white Santa beard with an elastic, bust view",
+   "format": "haut"
+  },
+  "nez": {
+   "sujet": "A gentleman in a suit with an absurdly long pointed wooden nose, side view, bust, looking innocent, holding a wrapped gift box",
+   "format": "large"
+  },
+  "cabine": {
+   "sujet": "A British royal guard with a tall bearskin hat holding a clipboard with blank paper and a pencil, bust view, front view",
+   "format": "haut"
+  },
+  "malle": {
+   "sujet": "An old open wooden travel trunk overflowing with hundreds of sealed envelopes, old toys and a spinning top",
+   "format": "carre"
+  },
+  "main-fissure": {
+   "sujet": "Two hands shaking in a handshake, made of cracked porcelain, big cracks and small shards falling, side view",
+   "format": "large"
+  },
+  "coup": {
+   "sujet": "A boxing glove on a long coiled spring bursting out of an open wrapped gift box, dynamic, side view",
+   "format": "carre"
+  },
+  "ours-boude": {
+   "sujet": "An old stitched teddy bear with round button eyes, standing with arms firmly crossed on its chest, angry frowning eyebrows, sulking, front view, comical",
+   "format": "haut"
+  },
+  "demasque": {
+   "sujet": "A clean-shaven modern man wearing a Santa Claus coat and hat, a big fake white beard pulled down under his chin around his neck, bare smooth face, embarrassed grimace, bust view, front view",
+   "format": "haut"
+  },
+  "cheminee": {
+   "sujet": "A brick chimney on a snowy roof with two legs in boots and fur-trimmed trousers sticking up out of the top, Santa Claus stuck head first, comical",
+   "format": "haut"
+  },
+  "ours-yeux": {
+   "sujet": "Extreme close-up of the face of an old stitched teddy bear with two enormous shiny round button eyes staring straight at the viewer",
+   "format": "carre"
+  },
+  "boite-verite": {
+   "sujet": "One open wrapped gift box with its lid lifted off to the side, dazzling rays of light bursting out of it, front view",
+   "format": "carre"
+  },
+  "santa-tel": {
+   "sujet": "Santa Claus with a long white beard, fur-trimmed coat and hat, bust view, wearing small round glasses, typing with one finger on a smartphone, worried look",
+   "format": "haut"
+  },
+  "tel-scotch": {
+   "sujet": "One modern smartphone with thin rounded edges, no logo, standing upright, wrapped with a knotted cloth gag scarf tied tightly around its middle, comical, front view",
+   "format": "haut"
+  }
+ },
+ "title": "Et si ton téléphone balançait le Père Noël ? 🎅",
+ "caption": "Interrogé en français sur smartphone, Gemini vend la mèche (test de Clubic, 19 décembre) ; ChatGPT, à qui Axios a dit avoir six ans, parle de magie et renvoie vers la famille. Côté parents, une étude américaine (48 enfants, 383 adultes) rassure, une enquête de l'université d'Exeter (1 200 réponses, surtout des souvenirs d'adultes) beaucoup moins : tu es plutôt « secret » ou « vérité » ? #noel #parents #ia #tech",
+ "sources": [
+  "https://www.clubic.com/actualite-645178-gemini-pere-noel-n-existe-pas-test-francais-smartphone.html",
+  "https://www.androidauthority.com/gemini-for-home-santa-3748456/",
+  "https://www.axios.com/2026/12/13/christmas-2026-ai-santa-chatgpt",
+  "https://news.utdallas.edu/health-medicine/santa-beliefs-2023",
+  "https://www.eurekalert.org/news-releases/714614"
+ ]
+}

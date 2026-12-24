@@ -1,0 +1,12 @@
+# Et si ton téléphone balançait le Père Noël ?
+- émotion : tendresse inquiète ; thème AMOUR (parents et enfants) ; domaine : enfants ; format long (soir)
+- camp A (secret) : on protège le rêve ; un tiers seulement des enfants le vit mal, la peine passe souvent en quelques semaines, la grande majorité des adultes perpétue
+- camp B (vérité) : c'est mentir à son enfant ; 30 % disent que leur confiance dans les adultes a été touchée, 15 % se sont sentis trahis par leurs parents
+- arc : ton téléphone peut vendre la mèche → deux IA, deux attitudes → deux camps, chacun son étude → « s'il te regarde dans les yeux ? »
+- idée visuelle : un secret d'État gardé par le Père Noël ; fil rouge : le téléphone à grande bouche, l'ours en peluche (qui remplace l'enfant : pas de mineur à l'image) et le Père Noël
+- cinq plans surprenants : Père Noël pesé sur une balance ; robot camelot qui vend une mèche ; bonshommes de neige à l'escrime à la carotte ; homme au nez démesuré ; robot déguisé en Père Noël
+- temps forts (flash) : « balançait », la mèche, « tu mens », « ce soir »
+- boucle : oui (le téléphone à grande bouche, enfin ficelé d'un ruban, renvoie au premier plan)
+- prudence : diffusion un 24 décembre au soir, la vidéo et la légende ne disent jamais la réponse
+- exactitude : Clubic 19/12 et tests d'Android Authority 18/12 (Gemini sur téléphone) ; Axios 13/12 (ChatGPT, « six ans ») ; UT Dallas 2023 (48 enfants, 383 adultes ; un tiers d'émotions négatives, moins d'un tiers au-delà de quelques semaines, 87 à 95 % veulent perpétuer) ; Exeter 2018 (1 200 réponses, résultats intermédiaires)
+- autres candidats (sur 40) : ChatGPT au travail 30 ; premier smartphone à un enfant 29 ; IA amoureuse, est-ce tromper ? 31 ; fouiller le téléphone de l'autre 29 (pas de fait récent) ; localiser ses proches 26 ; téléphone à table 27 ; Gemini qui surveille la maison 24 ; faille Apple 20 ; jouets à IA 28 ; politique à table et IA 22 ; retenu 35
