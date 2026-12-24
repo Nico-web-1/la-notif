@@ -3,13 +3,15 @@
 Elles passent AVANT toute recherche. La tâche de **midi** prend la première marquée `[court]`, celle du **soir** la première marquée `[long]` (s'il n'y en a plus de ce type, la première de la liste, à la longueur du créneau).
 Nicolas peut déposer ici ses histoires (ou les coller dans une conversation, et Claude les ajoute en tête de liste). **Il faut le TEXTE (copié-collé) ou des captures : Reddit est fermé aux outils de Claude, un lien seul ne suffit pas.**
 
-Chaque fiche donne les FAITS du récit, dans l'ordre. Ils ne changent pas ; ce qui n'y est pas ne s'affirme pas. Prénoms, visages et décors sont à inventer. Relire la page source avant d'écrire. Aucun de ces récits n'est vérifié : la légende le dit toujours.
+Chaque fiche donne les FAITS du récit, dans l'ordre. Ils ne changent pas ; ce qui n'y est pas ne s'affirme pas. Prénoms, visages et décors sont à inventer. Relire la page source avant d'écrire. Une accroche « validée par Nicolas » se reprend telle quelle ; seules les indications de jeu entre crochets et les `|` s'ajoutent. Aucun de ces récits n'est vérifié : la légende le dit toujours.
 Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des trucs croustillants, des histoires amoureuses, vraiment hardcore, des histoires de fou ».
 
 ## À faire
 
 ### 1. L'écran de veille `[court]`
 - **Pitch** : il rentre du travail, la télé est en veille… et diffuse les photos de sa femme avec un autre, dans leur propre salon.
+- **Accroche validée par Nicolas, à dire MOT POUR MOT (premières phrases de la vidéo)** : « Imagine : tu rentres du travail, ta télé est en veille… et elle affiche ta femme avec un autre. Dans ton salon. »
+- **Première image** : la télé en gros plan, photo floutée à l'écran, puis sa tête à lui.
 - **Faits** : homme de 34 ans, marié depuis 5 ans. Le matin, il a éteint la télé. Le soir, l'écran de veille tourne : il affiche la photothèque de sa femme. On la voit avec une amie et un inconnu, poses très suggestives, dans leur salon. Elle dit être repassée à midi pour une clé USB. Le lendemain, les photos ont disparu. Il fait confirmer par un ami informaticien qu'elles viennent bien du compte de sa femme. Il voit un message signé d'un cœur, appelle le numéro : un homme, « Rob », décroche. Le soir, confrontation : elle avoue. Un quatrième prenait les photos : la femme de Rob. Il y avait un deuxième téléphone, d'autres liaisons, et les week-ends « de travail » étaient avec Rob. Elle pose ses clés sur la table et part à l'hôtel. Ensuite, une quinzaine d'appels manqués et plus de 150 messages pour demander pardon. Il ne revient pas.
 - **Deux camps** : à sa place, tu décroches une seule fois, ou jamais ?
 - **Images** : télé du salon (`L.ecran`), clés sur la table, second téléphone. Photos montrées habillées et floutées, jamais explicites.
@@ -17,6 +19,8 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ### 2. 13 h 25 `[long]`
 - **Pitch** : son fiancé la trompe avec sa meilleure amie. Et toute sa famille le sait : ils en parlent dans une conversation de groupe depuis un an.
+- **Accroche validée par Nicolas, à dire MOT POUR MOT (premières phrases de la vidéo)** : « Ton fiancé te trompe avec ta meilleure amie. Et toute ta famille le sait depuis un an. Même ta mère. »
+- **Première image** : le téléphone du fiancé qui s'allume dans le noir, ouvert sur la conversation de groupe.
 - **Faits** : elle a 22 ans, le mariage est imminent. Son fiancé est sous la douche, son téléphone vibre : la meilleure amie, demoiselle d'honneur, pour des fleurs. Il ment, elle doute. La nuit, elle fouille : une conversation archivée réunit son fiancé, sa meilleure amie, son demi-frère, sa demi-sœur… et sa mère. Un an plus tôt, les deux amants ont tout avoué au groupe. La mère les a d'abord engueulés, puis a demandé au fiancé s'il aimait vraiment l'autre, et a accepté de les couvrir. Le frère et la sœur ont suggéré qu'il lui propose un couple libre. Elle fait des captures de tout et ne dit rien. Le lendemain : dîner de répétition, tout le monde est là. Elle a programmé l'envoi des captures aux deux familles et à tous les amis pour 13 h 25. À 13 h 25, tous les téléphones vibrent en même temps. Elle sourit. Ça hurle dans tous les sens ; la tante s'en prend à la mère. Le fiancé lui court après, une cousine la fait monter en voiture. Bilan : mariage annulé, le mari de la mère demande le divorce, les deux amants se disputent, elle s'installe chez sa tante et coupe les ponts avec sa mère.
 - **Deux camps** : devant tout le monde, génial ou cruel ?
 - **À éviter** : l'âge auquel le couple s'est formé, le passé de la mère.
