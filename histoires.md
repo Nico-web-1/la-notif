@@ -20,14 +20,14 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 - **Faits** : elle a 22 ans, le mariage est imminent. Son fiancé est sous la douche, son téléphone vibre : la meilleure amie, demoiselle d'honneur, pour des fleurs. Il ment, elle doute. La nuit, elle fouille : une conversation archivée réunit son fiancé, sa meilleure amie, son demi-frère, sa demi-sœur… et sa mère. Un an plus tôt, les deux amants ont tout avoué au groupe. La mère les a d'abord engueulés, puis a demandé au fiancé s'il aimait vraiment l'autre, et a accepté de les couvrir. Le frère et la sœur ont suggéré qu'il lui propose un couple libre. Elle fait des captures de tout et ne dit rien. Le lendemain : dîner de répétition, tout le monde est là. Elle a programmé l'envoi des captures aux deux familles et à tous les amis pour 13 h 25. À 13 h 25, tous les téléphones vibrent en même temps. Elle sourit. Ça hurle dans tous les sens ; la tante s'en prend à la mère. Le fiancé lui court après, une cousine la fait monter en voiture. Bilan : mariage annulé, le mari de la mère demande le divorce, les deux amants se disputent, elle s'installe chez sa tante et coupe les ponts avec sa mère.
 - **Deux camps** : devant tout le monde, génial ou cruel ?
 - **À éviter** : l'âge auquel le couple s'est formé, le passé de la mère.
-- **Images** : horloge qui avance, téléphones qui s'allument l'un après l'autre (`salleFete`, `figurants`), silence juste avant.
+- **Images** : horloge qui avance, téléphones qui s'allument l'un après l'autre (une salle de réception (à dessiner), `figurants`), silence juste avant.
 - **Source** : r/relationship_advice, lue sur Someecards (18 août 2025) : https://www.someecards.com/lifestyle/infidelity/family-hiding-fiance-affair-bff/
 
 ### 3. Le collier `[court]`
 - **Pitch** : la maîtresse de son mari meurt. Il veut aller lui rendre hommage. Et sa femme l'accompagne.
 - **Faits** : elle a 50 ans, mariée depuis 25 ans. Trois ans plus tôt, il a eu une liaison d'un an et demi ; il disait que l'autre était la personne dont il ne pouvait pas se passer. C'est l'autre qui a rompu. L'épouse est restée. Un jour, elle apprend que cette femme est morte. Il s'effondre, écrit au frère de la défunte en se présentant comme un ami, veut aller à la veillée. Ils y vont tous les deux. Tout le monde dit du bien d'elle. Aucun des deux ne parle. En rentrant, elle demande le divorce. Il ne proteste pas. Peu après, il commande un collier en forme de cœur, gravé au nom de l'autre.
 - **Deux camps** : a-t-il le droit de pleurer sa maîtresse ?
-- **Images** : `eglise`, bougies, `collier`.
+- **Images** : un lieu de recueillement (à dessiner), bougies, `collier`.
 - **Source** : r/offmychest, u/Fearless-Cloud-234, lue sur Someecards (3 décembre 2026) : https://www.someecards.com/lifestyle/infidelity/husband-mourning-affair-partner/
 
 ### 4. Triple trahison `[long]`
