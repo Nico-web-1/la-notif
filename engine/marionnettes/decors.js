@@ -42,7 +42,7 @@ export function parking(film, nom, heure, { numeros = ['11', '12', '13'], enseig
 }
 
 // dans une pièce, murs et plafond ne doivent pas faire écran à la lumière
-const interieur = (L) => L.racine.traverse((o) => { if (o.isMesh && o.geometry.type === 'BoxGeometry') { const p = o.geometry.parameters; if (Math.max(p.width, p.height, p.depth) > 2.9) o.castShadow = false; } });
+export const interieur = (L) => L.racine.traverse((o) => { if (o.isMesh && o.geometry.type === 'BoxGeometry') { const p = o.geometry.parameters; if (Math.max(p.width, p.height, p.depth) > 2.9) o.castShadow = false; } });
 
 // ---------- palier : porte d'appartement au centre ----------
 export function palier(film, nom, { numero = '14', couleur = '#7a2f3a' } = {}) {

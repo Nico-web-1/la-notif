@@ -1,3 +1,4 @@
+import garnir from '/engine/marionnettes/garde-robe.js';
 // Marionnettes découpées : personnages dessinés en vecteurs (Canvas 2D), articulés, de face ou de dos.
 // Unités : pieds à y = 0, sommet du crâne vers y = -540, largeur utile x de -230 à 230.
 // dessiner(ctx, fiche, pose) : la fiche décrit QUI (peau, cheveux, vêtements), la pose décrit CE QU'IL FAIT à cet instant.
@@ -144,6 +145,7 @@ function visage(T, f, p, e) {
     c.translate(dx, 0);
     const cl = p.cligne ? { ...e, ph: 0.92, pb: 0.12 } : e;
     oeil(c, f, -34, -1, cl, regard); oeil(c, f, 34, 1, cl, regard);
+    if (f.barbe === 'pleine') { const col = f.cheveux, g = P('M-77,-440 Q-68,-408 -38,-405 Q0,-416 38,-405 Q68,-408 77,-440 L77,-418 Q74,-390 58,-368 Q40,-338 0,-336 Q-40,-338 -58,-368 Q-74,-390 -77,-418Z M-23,-388 Q-22,-374 0,-373 Q22,-374 23,-388 Q0,-398 -23,-388Z'); c.save(); c.translate(-dx * 0.6, 0); c.fillStyle = col; c.fill(g, 'evenodd'); c.save(); c.clip(g, 'evenodd'); volume(c, -80, -440, 80, -334, 1); let d = ''; for (let i = -9; i <= 9; i++) d += `M${i * 8},${-398 + Math.abs(i) * -2} q${i * 0.6},14 ${-i * 0.4},34 `; meches(c, col, d, 2); c.restore(); c.strokeStyle = TR; c.lineWidth = 3; c.stroke(g); c.restore(); }
     if (f.barbe === 'bouc') { const col = fonce(f.cheveux, 0.05), g = P('M-26,-398 Q0,-407 26,-398 Q31,-376 24,-362 Q0,-346 -24,-362 Q-31,-376 -26,-398 M-17,-390 Q-19,-376 -14,-374 Q0,-371 14,-374 Q19,-376 17,-390 Q0,-396 -17,-390Z'); c.fillStyle = col; c.fill(g, 'evenodd'); c.strokeStyle = TR; c.lineWidth = 2.6; c.stroke(g); c.strokeStyle = rgba(clair(col, 0.4), 0.5); c.lineWidth = 1.4; c.stroke(P('M-12,-360 l1,6 M-3,-359 l0,7 M6,-359 l0,7 M14,-361 l-1,6')); }
     bouche(c, f, p.bouche || e.b, p.parle || 0);
     if (f.moustache) { const col = f.moustache === true ? f.cheveux : f.moustache, g = P('M0,-407 Q-14,-412 -27,-402 Q-39,-392 -45,-380 Q-30,-384 -20,-386 Q-8,-388 0,-394 Q8,-388 20,-386 Q30,-384 45,-380 Q39,-392 27,-402 Q14,-412 0,-407Z'); c.fillStyle = col; c.fill(g); c.strokeStyle = TR; c.lineWidth = 3.4; c.stroke(g); c.strokeStyle = rgba(clair(col, 0.4), 0.55); c.lineWidth = 1.7; c.stroke(P('M-30,-391 l10,-9 M-20,-391 l10,-10 M-9,-395 l5,-7 M30,-391 l-10,-9 M20,-391 l-10,-10 M9,-395 l-5,-7')); }
@@ -231,10 +233,10 @@ function jambes(T, f, p, dos) {
       else T.forme(P('M-23,196 Q-25,178 -16,174 L16,174 Q25,178 23,196 L24,212 Q0,217 -24,212Z'), ch.c, (c) => { volume(c, -26, 170, 26, 216, 1); c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(-30, 208, 60, 8); });
     };
     if (!f.jupe) { shoe(); T.forme(P('M-25,-6 L25,-6 Q26,90 23,186 Q0,192 -23,186 Q-26,90 -25,-6Z'), f.bas, (c) => { if (f.carreaux) { c.fillStyle = rgba(f.carreaux, 0.5); for (let x = -26; x < 26; x += 17) c.fillRect(x, -10, 7, 210); for (let y = 4; y < 200; y += 22) c.fillRect(-30, y, 60, 7); } volume(c, -26, -10, 26, 192, 1); plis(c, s < 0 ? 'M-22,86 Q-10,92 -2,88 M-20,98 Q-8,102 4,96 M20,150 Q8,156 0,152' : 'M22,84 Q10,92 2,88 M20,97 Q8,102 -4,96 M-20,152 Q-8,157 0,153'); if (f.bandeBas) { c.fillStyle = f.bandeBas; c.fillRect(-30, 140, 60, 14); } }); if (ch.type === 'pantoufle' && !dos) T.forme(P('M-10,196 q-7,-3 -5,-9 q2,-7 9,-5 q2,-6 9,-4 q6,2 4,8 q7,1 5,8 q-2,6 -9,4 q-3,5 -8,2 q-3,2 -5,-4Z'), '#f4ead8', null, { ep: 3 }); }
-    else { T.forme(P('M-10,120 H10 V186 H-10Z'), mele(f.peau, '#3a2030', 0.25), null); shoe(); }
+    else { T.forme(P(f.jupe === 'courte' ? 'M-11,56 H11 V186 H-11Z' : 'M-10,120 H10 V186 H-10Z'), mele(f.peau, '#3a2030', 0.25), null); shoe(); }
     T.pop();
   }
-  if (f.jupe) T.forme(P('M-50,-222 L50,-222 Q66,-140 68,-72 Q0,-58 -68,-72 Q-66,-140 -50,-222Z'), f.bas, (c) => { volume(c, -68, -222, 68, -60, 1); let d = ''; for (let i = -4; i <= 4; i++) d += `M${i * 10},-214 L${i * 15},-66 `; plis(c, d, 0.4, 2.4); });
+  if (f.jupe) { const long = f.jupe === 'longue', yb = long ? -12 : f.jupe === 'courte' ? -122 : -72, lb = long ? 92 : f.jupe === 'courte' ? 62 : 68, k = f.bas || f.haut; T.forme(P(`M-50,-222 L50,-222 Q${lb - 6},${(yb - 222) / 2} ${lb},${yb} Q0,${yb + 14} ${-lb},${yb} Q${-lb + 6},${(yb - 222) / 2} -50,-222Z`), k, (c) => { volume(c, -lb, -222, lb, yb + 12, 1); let d = ''; for (let i = -4; i <= 4; i++) d += `M${i * 10},-214 L${(i * lb) / 4.6},${yb + 6} `; plis(c, d, 0.36, 2.4); if (f.dentelle) { c.strokeStyle = rgba(fonce(k, 0.4), 0.5); c.lineWidth = 2.2; let e = ''; for (const y of [yb - 6, yb - 20]) for (let x = -lb; x < lb; x += 14) e += `M${x},${y} q7,-10 14,0 `; c.stroke(P(e)); } }); }
 }
 
 // ---------- mains et objets tenus ----------
@@ -257,17 +259,20 @@ export const OBJETS = { // dessinés dans le repère de la main (doigts vers +y)
 function bras(T, f, s, b, partie, dos) {
   const [ep, co] = b.a, L1 = 50, L2 = 46, x0 = s * 49, y0 = -329, a1 = ep * RAD, a2 = (ep - co) * RAD;
   const ex = x0 + s * Math.sin(a1) * L1, ey = y0 + Math.cos(a1) * L1, wx = ex + s * Math.sin(a2) * L2, wy = ey + Math.cos(a2) * L2;
-  const k = f.manches || f.haut, ang = Math.atan2(wx - ex, wy - ey);
+  const nu = f.brasNus || f.manchesCourtes, L0 = f.femme ? 29 : 33, k = nu ? f.peau : f.manches || f.haut, ang = Math.atan2(wx - ex, wy - ey);
   T.push(); T.move(wx, wy); T.rot(-ang / RAD + (b.poignet || 0) * s); T.ech(s * 1.16, 1.16);
   if (b.tient && OBJETS[b.tient]) { T.push(); T.move(b.ox || 0, (b.oy ?? 14)); T.rot((b.orot || 0) + (ang / RAD) * s * (b.droit === false ? 0 : 1)); T.ech(s * (b.oech || 1), b.oech || 1); OBJETS[b.tient](T, b); T.pop(); }
   const m = b.main || (b.tient ? 'poing' : 'repos');
   T.forme(P(MAINS[m]), f.peau, (c) => { volume(c, -20, -4, 20, 48, 0.9); }, { ep: 3.8 });
   T.trait((c) => { c.strokeStyle = rgba(TR, 0.75); c.lineWidth = 2.2; c.stroke(P(DETAIL[m])); });
   T.pop();
-  T.membre([[x0, y0], [ex, ey], [wx, wy]], 33, k, (c) => { if (f.bandeManche) { c.strokeStyle = f.bandeManche; c.lineWidth = 6; c.lineCap = 'butt'; c.stroke(P(`M${ex + (wx - ex) * 0.35 - Math.cos(ang) * 16.5},${ey + (wy - ey) * 0.35 + Math.sin(ang) * 16.5} L${ex + (wx - ex) * 0.35 + Math.cos(ang) * 16.5},${ey + (wy - ey) * 0.35 - Math.sin(ang) * 16.5}`)); }
+  T.membre([[x0, y0], [ex, ey], [wx, wy]], L0, k, (c) => { if (f.bandeManche) { c.strokeStyle = f.bandeManche; c.lineWidth = 6; c.lineCap = 'butt'; c.stroke(P(`M${ex + (wx - ex) * 0.35 - Math.cos(ang) * 16.5},${ey + (wy - ey) * 0.35 + Math.sin(ang) * 16.5} L${ex + (wx - ex) * 0.35 + Math.cos(ang) * 16.5},${ey + (wy - ey) * 0.35 - Math.sin(ang) * 16.5}`)); }
     c.strokeStyle = 'rgba(31,17,29,.5)'; c.lineWidth = 2.2; const n = [Math.cos(ang) * 1, -Math.sin(ang) * 1]; c.stroke(P(`M${ex - n[0] * 13},${ey - n[1] * 13} q${n[0] * 7 + 2},${n[1] * 7 + 5} ${n[0] * 13},${n[1] * 13} M${ex - n[0] * 11 + (wx - ex) * 0.2},${ey - n[1] * 11 + (wy - ey) * 0.2} l${n[0] * 9},${n[1] * 9}`)); }, { bout: 'round' });
-  T.push(); T.move(wx, wy); T.rot(-ang / RAD); T.forme(P('M-17.5,-9 Q0,-12 17.5,-9 L16.5,4 Q0,7 -16.5,4Z'), f.poignets || fonce(k, 0.22), null, { ep: 3.6 }); T.pop();
+  if (f.manchesCourtes) T.membre([[x0, y0], [x0 + (ex - x0) * 0.62, y0 + (ey - y0) * 0.62]], L0 + 5, f.haut, null);
+  if (!nu) { T.push(); T.move(wx, wy); T.rot(-ang / RAD); T.forme(P('M-17.5,-9 Q0,-12 17.5,-9 L16.5,4 Q0,7 -16.5,4Z'), f.poignets || fonce(k, 0.22), null, { ep: 3.6 }); T.pop(); }
 }
+
+garnir({ P, volume, plis, meches, brillant, halo, rgba, fonce, clair, TR, CHEVEUX, HAUTS, OBJETS, TORSE });
 
 // ---------- personnage complet ----------
 export function dessiner(ctx, f, pose, ech, liseré = '#f0c08a') {
@@ -280,6 +285,8 @@ export function dessiner(ctx, f, pose, ech, liseré = '#f0c08a') {
   if (p.marche != null) { const b = Math.sin(m) * (p.course ? 26 : 13); if (!p.g) G.a = [10 + Math.max(0, b), 6 + Math.max(0, b) * 1.6]; if (!p.d) D.a = [10 + Math.max(0, -b), 6 + Math.max(0, -b) * 1.6]; }
   const cotes = [[-1, dos ? D : G], [1, dos ? G : D]]; // g et d = gauche et droite de l'IMAGE quand il est de face
   for (const [s, b] of cotes) if (b.derriere) bras(T, f, s, b, 0, dos);
+  if (!dos) { const h = CHEVEUX[f.coiffure || 'court']; if (h.fond || f.voile) { T.push(); T.move(0, -352 + (p.hoche || 0)); T.rot(p.tete || 0); T.ech(f.tete || 1); T.move(0, 352); if (f.voile) T.forme(P('M-70,-540 Q-128,-440 -112,-236 Q0,-214 112,-236 Q128,-440 70,-540Z'), rgba('#fbf6ee', 0.62), (c) => { plis(c, 'M-84,-500 Q-108,-380 -92,-236 M84,-500 Q108,-380 92,-236', 0.18); }, { ep: 3 }); h.fond?.(T, f); T.pop(); } }
+  if (['robe', 'peignoir'].includes(f.hautType)) T.forme(P('M-42,-352 Q0,-360 42,-352 Q52,-346 50,-318 L-50,-318 Q-52,-346 -42,-352Z'), f.peau, (c) => volume(c, -54, -360, 54, -316, 1));
   T.forme(P('M-19,-366 H19 L22,-340 Q0,-328 -22,-340Z'), fonce(f.peau, 0.18), null, { ep: 3.6 });
   if (f.hautType === 'sweat' && !dos) T.forme(P('M-50,-348 Q-58,-388 0,-392 Q58,-388 50,-348Z'), fonce(f.haut, 0.35), null); // capuche derrière la nuque
   HAUTS[f.hautType || 'sweat'](T, f, dos);
@@ -288,7 +295,8 @@ export function dessiner(ctx, f, pose, ech, liseré = '#f0c08a') {
     const h = CHEVEUX[f.coiffure || 'court'];
     if (h.derriere && !dos) h.derriere(T, f);
     if (dos) { for (const s of [-1, 1]) T.forme(P(`M${s * 78},-462 C${s * 99},-474 ${s * 103},-440 ${s * 92},-424 C${s * 85},-414 ${s * 77},-420 ${s * 76},-430Z`), f.peau, (c) => volume(c, -110, -480, 110, -410, 0.8)); T.forme(P(CRANE(f.machoire || 1)), f.peau, (c) => volume(c, -80, -545, 80, -345, 1.4)); h.dos(T, f); if (h.derriere) h.derriere(T, f); }
-    else { visage(T, f, p, e); h.face(T, f); }
+    else { visage(T, f, p, e); h.face(T, f); if (f.voile) T.forme(P('M-52,-546 L-36,-566 L-22,-552 L-10,-576 L0,-556 L10,-576 L22,-552 L36,-566 L52,-546 Q0,-562 -52,-546Z'), '#f1e3bd', null, { ep: 3 }); }
+    if (dos && f.voile) T.forme(P('M-66,-556 Q0,-586 66,-556 Q124,-420 108,-150 Q0,-126 -108,-150 Q-124,-420 -66,-556Z'), rgba('#fbf6ee', 0.72), (c) => plis(c, 'M-40,-540 Q-76,-340 -64,-150 M40,-540 Q76,-340 64,-150 M0,-560 V-140', 0.2), { ep: 3 });
     T.pop(); };
   if (p.teteDevant) { for (const [s, b] of cotes) if (!b.derriere) { T.push(); bras(T, f, s, b, 1, dos); T.pop(); } tete(); }
   else { tete(); T.push(); T.move(0, -214); T.ech(f.carrure || 1, 1); T.move(0, 214); for (const [s, b] of cotes) if (!b.derriere) bras(T, f, s, b, 1, dos); T.pop(); }
