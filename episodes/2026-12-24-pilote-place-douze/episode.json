@@ -1,0 +1,98 @@
+{
+  "slug": "2026-12-24-pilote-place-douze",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/stories, u/ZDDict, 18 décembre 2026",
+    "lue_dans": "https://dailydot.com/neighbor-kept-parking-in-mans-assigned-spot-then-tried-to-have-his-car-towed-from-it",
+    "verifiee": false,
+    "invente": [
+      "prénom Théo",
+      "numéro 12",
+      "gérante plutôt que gérant",
+      "apparence des personnages"
+    ]
+  },
+  "title": "Son voisin fait enlever sa voiture… sur SA propre place",
+  "caption": "Il se gare enfin sur sa place. Le lendemain, une dépanneuse embarque sa voiture. Toi, tu l'aurais appelée dès le premier soir ? 📖 Histoire racontée par u/ZDDict sur Reddit (r/stories), récit non vérifié, prénom inventé. #reddit #histoire #voisin #storytime",
+  "sources": [
+    "https://dailydot.com/neighbor-kept-parking-in-mans-assigned-spot-then-tried-to-have-his-car-towed-from-it"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Imagine : on embarque ta voiture… sur ta propre place. C'est arrivé à ce type en pantoufles. Et celui qui a appelé la fourrière… c'est son voisin.",
+    "[calm] Un mois plus tôt, un nouveau voisin emménage en face. Et très vite, il gare son SUV sur la place 12{douze}. Sauf que la 12{douze}, c'est celle de Théo.",
+    "Alors Théo laisse un mot sur le pare-brise. Poli. Le lendemain, le mot est en boule, par terre. Et le SUV n'a pas bougé.",
+    "[serious] Il va frapper à sa porte. Et là, le voisin lui sort : « Premier arrivé, premier servi. T'as qu'à te garer dans la rue. »",
+    "Théo va voir la gérante. Elle est formelle : une place par appartement. Et la fourrière, son numéro est affiché à l'entrée.",
+    "[tense] Théo pourrait appeler. Il préfère se garer dans la rue, prendre le SUV en photo… et attendre.",
+    "Deux jours plus tard, la place est vide. Enfin. Il se gare chez lui.",
+    "[intense] Le lendemain matin, une dépanneuse soulève sa voiture. Le voisin a appelé avant lui.",
+    "Théo déboule en pantoufles, son bail dans une main, sa carte d'identité dans l'autre. Le dépanneur lit le bail. Il regarde le numéro, peint au sol. Et il repose la voiture.",
+    "[calm] Sauf qu'on ne dérange pas une dépanneuse pour rien. C'est le SUV du voisin qui prend l'avertissement. Et 150{cent cinquante} dollars de frais.",
+    "Depuis, il n'a plus jamais touché à la place 12{douze}. Il attend même que Théo soit rentré… pour monter l'escalier.",
+    "[serious] Et toi… t'aurais appelé la fourrière dès le premier soir ?"
+  ],
+  "actes": [
+    [
+      0,
+      "course"
+    ],
+    [
+      8.2,
+      "malice"
+    ],
+    [
+      28.1,
+      "silence"
+    ],
+    [
+      28.7,
+      "malice"
+    ],
+    [
+      34.4,
+      "tension"
+    ],
+    [
+      39.6,
+      "sourire"
+    ],
+    [
+      43.0,
+      "tension"
+    ],
+    [
+      46.1,
+      "malice"
+    ],
+    [
+      47.7,
+      "course"
+    ],
+    [
+      52.8,
+      "tension"
+    ],
+    [
+      55.0,
+      "silence"
+    ],
+    [
+      56.2,
+      "malice"
+    ],
+    [
+      62.2,
+      "sourire"
+    ],
+    [
+      65.0,
+      "malice"
+    ],
+    [
+      68.0,
+      "tension"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><style>@font-face{font-family:Outfit;font-weight:800;src:url(/node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2)}body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+const q = new URLSearchParams(location.search), slug = q.get('ep');
+await document.fonts.load('800 40px Outfit');
+const M = await import('/engine/marionnettes/monde.js');
+const V = await (await fetch(`/out/${slug}/mots.json`)).json();
+await Promise.all(['bois.jpg'].map((n) => { const im = M.image('/engine/marionnettes/matieres/' + n); return im.decode(); }));
+const { default: monter } = await import(`/episodes/${slug}/scenes.js`);
+const film = await monter({ V, qualite: Number(q.get('qualite') || 1) }); M.sousTitres(film, V.groupes);
+await M.charger(); film.prepare();
+window.film = film; window.infos = { duree: V.duree, images: Math.round(V.duree * film.fps), fps: film.fps, etapes: film.etapes.map((e) => [Number(e.t.toFixed(2)), e.L.nom]), chocs: film.chocs, sons: film.sons || [] };
+window.image = (f, k = 0.93) => film.image(f).toDataURL('image/jpeg', k).split(',')[1];
+</script></html>
