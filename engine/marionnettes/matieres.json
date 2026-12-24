@@ -1,0 +1,19 @@
+{ "textures": {
+  "asphalte": {"id": "asphalt_02", "px": 1024, "r": 4, "sat": 0.9, "gain": 1.15},
+  "brique": {"id": "red_brick_03", "px": 768, "r": 3, "sat": 1.15, "gain": 1.1},
+  "brique2": {"id": "brick_wall_001", "px": 768, "r": 3, "sat": 1.1, "gain": 1.1},
+  "enduit": {"id": "painted_plaster_wall", "px": 768, "r": 5, "sat": 0.8, "gain": 1.2},
+  "bois": {"id": "weathered_brown_planks", "px": 768, "r": 4, "sat": 1.15, "gain": 1.15},
+  "planches": {"id": "brown_planks_03", "px": 768, "r": 4, "sat": 1.1, "gain": 1.2},
+  "parquet": {"id": "wood_floor", "px": 1024, "r": 4, "sat": 1.1, "gain": 1.1},
+  "herbe": {"id": "leafy_grass", "px": 1024, "r": 4, "sat": 1.25, "gain": 1.15},
+  "trottoir": {"id": "concrete_pavement", "px": 768, "r": 4, "sat": 0.9, "gain": 1.15},
+  "tuiles": {"id": "clay_roof_tiles_02", "px": 768, "r": 3, "sat": 1.15, "gain": 1.1},
+  "paves": {"id": "cobblestone_floor_08", "px": 1024, "r": 4, "sat": 1.0, "gain": 1.15},
+  "carrelage": {"id": "floor_tiles_06", "px": 768, "r": 4, "sat": 1.0, "gain": 1.1}
+ }, "ciels": {
+  "jour": {"id": "kloofendal_48d_partly_cloudy_puresky", "az": 200, "bas": -4, "expo": 0.9},
+  "matin": {"id": "belfast_sunset_puresky", "az": 0, "bas": -3, "expo": 1.0},
+  "soir": {"id": "industrial_sunset_puresky", "az": 0, "bas": -3, "expo": 1.0},
+  "gris": {"id": "overcast_soil_puresky", "az": 60, "bas": -3, "expo": 0.9}
+ } }
