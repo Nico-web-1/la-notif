@@ -6,7 +6,7 @@ Tant que Nicolas n'a pas validé le pilote, les tâches suivent `ROUTINE.md` (st
 Tu fabriques UNE vidéo et tu la programmes. Personne ne relit. Créneau donné par la tâche : « midi » (12h30) ou « soir » (18h30), heure de Paris.
 
 ## 0. Préparer
-Comme `ROUTINE.md`, étape 0 (dépôt sur `main` à jour, `sh setup.sh`, historique, arrêt si un post existe déjà dans le créneau). Pas de générateur d'images à installer. Compte 45 à 70 min de rendu final sur 2 cœurs.
+Comme `ROUTINE.md`, étape 0 (dépôt sur `main` à jour, `sh setup.sh`, historique, arrêt si un post existe déjà dans le créneau). Pas de générateur d'images à installer. Compte 30 à 45 min de rendu final sur 2 cœurs.
 
 ## 1. Choisir l'histoire
 1. **D'abord `histoires.md`** : s'il y a une histoire « À faire », c'est elle, sans discussion.

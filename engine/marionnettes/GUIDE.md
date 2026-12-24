@@ -18,7 +18,7 @@ Modèle complet, à lire en entier avant d'écrire : `episodes/2026-12-24-pilote
     node engine/marionnettes/rendu.mjs <slug> --planche=0.75       # REGARDE toutes les out/<slug>/planche-N.jpg
     node engine/marionnettes/rendu.mjs <slug> --a=8.4,26.5 --qualite=1  # instants précis (out/<slug>/instants.jpg)
     python3 engine/marionnettes/son.py <slug>                      # après --planche (il lit infos.json : lieux et bruitages)
-    node engine/marionnettes/rendu.mjs <slug>                      # vidéo finale (en arrière-plan, délai 7200000)
+    node engine/marionnettes/rendu.mjs <slug>                      # vidéo finale : environ 30 min pour 70 s sur 2 cœurs (en arrière-plan, délai 7200000)
     python3 engine/marionnettes/controle.py <slug>                 # REGARDE out/<slug>/controle.jpg
 
 ## episode.json
