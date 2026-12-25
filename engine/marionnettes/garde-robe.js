@@ -64,4 +64,10 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     micro: (T) => { T.forme(P('M-7,-6 h14 l-3,44 h-8Z'), '#3a3340', null); T.forme(P('M0,-34 a16,16 0 1 1 -0.1,0Z'), '#8b8494', (c) => { volume(c, -16, -36, 16, 0, 1); c.strokeStyle = rgba(TR, 0.4); c.lineWidth = 1.6; let d = ''; for (let i = -14; i < 16; i += 6) d += `M${i},-36 V0 M-18,${i - 18} H18 `; c.stroke(P(d)); }); },
     collier: (T, o) => { T.trait((c) => { c.strokeStyle = TR; c.lineWidth = 6; c.stroke(P('M-20,8 Q-34,56 0,64 Q34,56 20,8')); c.strokeStyle = '#e8c066'; c.lineWidth = 3; c.stroke(P('M-20,8 Q-34,56 0,64 Q34,56 20,8')); coeur(c, 0, 76, 20, '#e8c066'); if (o.mot) { c.fillStyle = TR; c.font = '800 13px Outfit'; c.textAlign = 'center'; c.fillText(o.mot, 0, 81, 32); } }); },
   });
+  // ajouts du 25 décembre 2026 : appareil photo, clé USB, morceau de cœur en chocolat
+  Object.assign(OBJETS, {
+    appareil(T, o) { T.forme(P('M-14,-34 h28 l6,12 h-40Z'), '#3a3644', null, { ep: 3.4 }); T.forme(P('M-44,-24 h88 q6,0 6,6 v48 q0,6 -6,6 h-88 q-6,0 -6,-6 v-48 q0,-6 6,-6Z'), o.couleur || '#2a2734', (c) => { volume(c, -50, -24, 50, 36, 0.8); c.fillStyle = '#d8432f'; c.fillRect(-52, -10, 104, 7); }); T.forme(P('M0,-14 a22,22 0 1 1 -0.1,0Z'), '#8b8494', (c) => { c.fillStyle = '#1c2450'; c.beginPath(); c.arc(0, 8, 14, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(-5, 3, 4, 0, 7); c.fill(); }, { ep: 3.6 }); T.forme(P('M24,-20 h18 v10 h-18Z'), '#ffe9a8', null, { ep: 2.6 }); },
+    usb(T, o) { T.forme(P('M-9,-34 h18 v20 h-18Z'), '#d9dce4', (c) => { c.fillStyle = TR; c.fillRect(-5, -29, 4, 6); c.fillRect(2, -29, 4, 6); }, { ep: 3 }); T.forme(P('M-14,-14 h28 v44 q0,6 -6,6 h-16 q-6,0 -6,-6Z'), o.couleur || '#e8b84a', (c) => volume(c, -14, -14, 14, 36, 1), { ep: 3.6 }); },
+    choco(T) { T.forme(P('M2,-44 C44,-74 70,-20 0,46 L8,24 L-6,8 L8,-10 L-4,-26Z'), '#6b3a22', (c) => { volume(c, -10, -60, 50, 46, 1); c.fillStyle = '#ffe3b0'; for (const [x, y] of [[28, -36], [34, -18], [26, 0], [14, 16]]) { c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); } }); },
+  });
 }

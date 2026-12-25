@@ -70,7 +70,8 @@ def pointe(rng, d):
 def photo(rng, d=None): t = secs(.2); c = lambda t0: np.where(t >= t0, np.exp(-(t - t0).clip(0) * 160), 0); return hp(rng.standard_normal(len(t)), 1800) * (c(0) + .7 * c(.075)) * .9
 def porte(rng, d=None): t = secs(.42); return np.sin(2 * np.pi * np.cumsum(340 + 130 * np.sin(2 * np.pi * 3.1 * t) + 40 * np.sin(2 * np.pi * 23 * t)) / SR) * np.sin(np.pi * t / .42) ** 2 * .1 + .25 * lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 30)
 def joie(rng, d=None): y = np.zeros(int(.9 * SR)); [y.__setitem__(slice(int(i * .07 * SR), int(i * .07 * SR) + int(.5 * SR)), y[int(i * .07 * SR):int(i * .07 * SR) + int(.5 * SR)] + celesta(n, .5)) for i, n in enumerate((74, 78, 81, 86))]; return y * .45
-SONS = {"papier": (papier, .5), "tape": (lambda r, d=None: impact(r, "bois") * .6 + 0, .32), "toc": (lambda r, d=None: impact(r, "bois"), .42), "voiture": (moteur, .24), "treuil": (treuil, .2), "ferraille": (lambda r, d=None: impact(r, "metal"), .34), "pas": (pas, .34), "pointe": (pointe, .24), "photo": (photo, .5), "porte": (porte, .8), "fermer": (lambda r, d=None: impact(r, "bois"), .4), "joie": (joie, .5)}
+def vibre(rng, d=.8): t = secs(d); return lp(2 * ((158 * t) % 1) - 1, 900) * (np.sin(2 * np.pi * 2.4 * t) > -.35) * (1 + .3 * np.sin(2 * np.pi * 31 * t)) * fen(t, .01, .05) * .5
+SONS = {"vibre": (vibre, .3), "papier": (papier, .5), "tape": (lambda r, d=None: impact(r, "bois") * .6 + 0, .32), "toc": (lambda r, d=None: impact(r, "bois"), .42), "voiture": (moteur, .24), "treuil": (treuil, .2), "ferraille": (lambda r, d=None: impact(r, "metal"), .34), "pas": (pas, .34), "pointe": (pointe, .24), "photo": (photo, .5), "porte": (porte, .8), "fermer": (lambda r, d=None: impact(r, "bois"), .4), "joie": (joie, .5)}
 GRAVES = {"claque": ("bois", .62), "tampon": ("sourd", .4), "pose": ("sourd", .42)}
 
 def main():

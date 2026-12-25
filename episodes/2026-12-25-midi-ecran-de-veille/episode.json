@@ -1,0 +1,96 @@
+{
+  "slug": "2026-12-25-midi-ecran-de-veille",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/relationships, u/redcarpedblues",
+    "lue_dans": "https://www.someecards.com/news/infidelity/evidence-of-my-wifes-infidelity-in-the-screensaver/",
+    "verifiee": false,
+    "invente": [
+      "prénom Hugo",
+      "apparence de tous les personnages",
+      "décors",
+      "le cœur en chocolat posé sur la table (dans le récit, le mari est bien chocolatier)",
+      "l'atelier de l'ami",
+      "messages et nombres vus à l'écran, sauf « plus de 150 »"
+    ]
+  },
+  "title": "Sa télé en veille affiche sa femme… avec un autre, dans son salon",
+  "caption": "Il rentre du travail, et l'écran de veille a tout balancé. Toi, tu décroches une seule fois, ou jamais ? 📺 Histoire racontée par u/redcarpedblues sur Reddit (r/relationships), récit non vérifié, prénom inventé. #storytime #reddit #couple #infidelite",
+  "sources": [
+    "https://www.someecards.com/news/infidelity/evidence-of-my-wifes-infidelity-in-the-screensaver/"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Imagine : tu rentres du travail, ta télé est en veille… et elle affiche ta femme avec un autre. Dans ton salon.",
+    "[calm] C'est arrivé à Hugo. Sur les photos : sa femme, une amie, un inconnu. Des poses très suggestives. Et quelqu'un tient l'appareil.",
+    "Le soir, elles ont disparu. « T'es passée à midi ? » Oui, pour une clé USB. Il se tait.",
+    "Un soir, elle file au bain. Dans son sac, un deuxième téléphone vibre. Un message, signé d'un cœur.",
+    "Un ami vérifie la télé : les photos viennent bien du compte de sa femme. Il appelle le numéro. Un homme décroche : Rob.",
+    "[tense] Vingt-deux heures, elle rentre. « Parle-moi de Rob. » Elle avoue. Lui, et d'autres. [intense] Et les photos… c'est la femme de Rob qui les prenait.",
+    "[calm] Elle pose ses clés et part à l'hôtel. Depuis : plus de 150{cent cinquante} messages pour demander pardon.",
+    "[serious] Toi, tu décroches une fois… ou jamais ?"
+  ],
+  "actes": [
+    [
+      0,
+      "course"
+    ],
+    [
+      5.1,
+      "silence"
+    ],
+    [
+      6.1,
+      "malice"
+    ],
+    [
+      17.4,
+      "silence"
+    ],
+    [
+      18.1,
+      "malice"
+    ],
+    [
+      20.5,
+      "tension"
+    ],
+    [
+      23.95,
+      "malice"
+    ],
+    [
+      27.2,
+      "tension"
+    ],
+    [
+      29.2,
+      "silence"
+    ],
+    [
+      29.95,
+      "tension"
+    ],
+    [
+      34.9,
+      "silence"
+    ],
+    [
+      35.9,
+      "course"
+    ],
+    [
+      37.35,
+      "malice"
+    ],
+    [
+      39.2,
+      "course"
+    ],
+    [
+      42.1,
+      "tension"
+    ]
+  ]
+}

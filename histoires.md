@@ -8,15 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 1. L'écran de veille `[court]`
-- **Pitch** : il rentre du travail, la télé est en veille… et diffuse les photos de sa femme avec un autre, dans leur propre salon.
-- **Accroche validée par Nicolas, à dire MOT POUR MOT (premières phrases de la vidéo)** : « Imagine : tu rentres du travail, ta télé est en veille… et elle affiche ta femme avec un autre. Dans ton salon. »
-- **Première image** : la télé en gros plan, photo floutée à l'écran, puis sa tête à lui.
-- **Faits** : homme de 34 ans, marié depuis 5 ans. Le matin, il a éteint la télé. Le soir, l'écran de veille tourne : il affiche la photothèque de sa femme. On la voit avec une amie et un inconnu, poses très suggestives, dans leur salon. Elle dit être repassée à midi pour une clé USB. Le lendemain, les photos ont disparu. Il fait confirmer par un ami informaticien qu'elles viennent bien du compte de sa femme. Il voit un message signé d'un cœur, appelle le numéro : un homme, « Rob », décroche. Le soir, confrontation : elle avoue. Un quatrième prenait les photos : la femme de Rob. Il y avait un deuxième téléphone, d'autres liaisons, et les week-ends « de travail » étaient avec Rob. Elle pose ses clés sur la table et part à l'hôtel. Ensuite, une quinzaine d'appels manqués et plus de 150 messages pour demander pardon. Il ne revient pas.
-- **Deux camps** : à sa place, tu décroches une seule fois, ou jamais ?
-- **Images** : télé du salon (`L.ecran`), clés sur la table, second téléphone. Photos montrées habillées et floutées, jamais explicites.
-- **Source** : r/relationships, lue sur Someecards (24 novembre 2026) : https://www.someecards.com/news/infidelity/evidence-of-my-wifes-infidelity-in-the-screensaver/
-
 ### 2. 13 h 25 `[long]`
 - **Pitch** : son fiancé la trompe avec sa meilleure amie. Et toute sa famille le sait : ils en parlent dans une conversation de groupe depuis un an.
 - **Accroche validée par Nicolas, à dire MOT POUR MOT (premières phrases de la vidéo)** : « Ton fiancé te trompe avec ta meilleure amie. Et toute ta famille le sait depuis un an. Même ta mère. »
@@ -107,3 +98,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | Date | Histoire | Source | Dossier |
 |---|---|---|---|
 | pilote, non publié | Le voisin qui fait enlever la voiture… de la bonne place | r/stories, u/ZDDict, 18 décembre 2026 (lue dans le Daily Dot) | 2026-12-24-pilote-place-douze |
+| 2026-12-25 midi | L'écran de veille qui affiche sa femme avec un autre, dans son salon | r/relationships, u/redcarpedblues (lue sur Someecards, 24 novembre 2026) | 2026-12-25-midi-ecran-de-veille |

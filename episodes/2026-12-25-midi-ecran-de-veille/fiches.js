@@ -1,0 +1,9 @@
+// Qui est qui (personnages inventés). Rob et sa femme portent la même chemise : l'indice est sous nos yeux dès le début.
+export const PANTOUFLES = { type: 'pantoufle', c: '#d8432f' };
+export const HUGO = { peau: '#efbd9a', yeux: '#4f7f8c', cheveux: '#b0572c', coiffure: 'court', barbe: 'pleine', age: 0.2, carrure: 1.04, hautType: 'sweat', haut: '#3f8a5c', bas: '#4a3a52', chaussures: PANTOUFLES };
+export const CLARA = { femme: true, peau: '#f3cdb4', yeux: '#5a3a22', cheveux: '#2a1c2a', coiffure: 'carre', levres: '#b8293c', age: 0.15, hautType: 'costume', haut: '#7d3f9e', dessous: '#f3e6d6', bas: '#5d2f78', jupe: 'mi', carrure: 0.9, chaussures: { type: 'ville', c: '#2a1c2a' } };
+export const CLARA_BAIN = { ...CLARA, hautType: 'peignoir', haut: '#9a5cc0', bas: '#9a5cc0', coiffure: 'chignon', chaussures: { type: 'pantoufle', c: '#e8d3f0' } };
+export const ANN = { femme: true, peau: '#e9b48c', yeux: '#4f8a5c', cheveux: '#e0b04c', coiffure: 'queue', levres: '#d0506a', age: 0.1, hautType: 'tshirt', haut: '#ec7f9c', bas: '#3a4f7a', manchesCourtes: true, carrure: 0.9, chaussures: { type: 'basket', c: '#f0e4d0' } };
+export const ROB = { peau: '#d59a72', yeux: '#5a3a22', cheveux: '#33232a', coiffure: 'coiffe', moustache: '#33232a', age: 0.35, machoire: 1.1, carrure: 1.08, hautType: 'chemise', haut: '#2fb3b8', rayures: '#fff0c0', bas: '#efe2c8', chaussures: PANTOUFLES };
+export const FEMME_ROB = { femme: true, peau: '#e2ad88', yeux: '#4f7f8c', cheveux: '#d9d2dc', sourcils: '#6f6872', coiffure: 'boucle', lunettes: '#d8432f', levres: '#d8432f', age: 0.45, hautType: 'chemise', haut: '#2fb3b8', rayures: '#fff0c0', bas: '#efe2c8', chaussures: { type: 'basket', c: '#d8432f' } };
+export const AMI = { peau: '#7a4a36', yeux: '#3a2418', cheveux: '#1f161c', coiffure: 'boucle', barbe: 'courte', lunettes: '#e8b84a', age: 0.2, hautType: 'tshirt', haut: '#e8742c', motif: '#ffe08a', manchesCourtes: true, bas: '#3f4a5c', chaussures: { type: 'basket', c: '#e9ddc2' } };
