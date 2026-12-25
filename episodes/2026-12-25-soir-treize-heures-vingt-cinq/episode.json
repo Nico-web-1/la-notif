@@ -1,0 +1,107 @@
+{
+  "slug": "2026-12-25-soir-treize-heures-vingt-cinq",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/relationship_advice, auteure anonyme",
+    "lue_dans": "https://www.someecards.com/lifestyle/infidelity/family-hiding-fiance-affair-bff/",
+    "verifiee": false,
+    "invente": [
+      "prénoms Léa, Tom et Chloé",
+      "apparence de tous les personnages",
+      "décors (chambre à la robe, balcon, restaurant-chalet et son coucou, maison de la tante)",
+      "mots lus à l'écran, sauf l'heure de 13 h 25"
+    ]
+  },
+  "title": "Son fiancé la trompe avec sa meilleure amie… et sa mère les couvre",
+  "caption": "Sa mère, son frère et sa sœur savaient depuis un an. Elle a tout envoyé à 13 h 25, en plein dîner : génial, ou cruel ? 📱 Histoire racontée sur Reddit (r/relationship_advice), récit non vérifié, prénoms inventés. #storytime #reddit #couple #mariage",
+  "sources": [
+    "https://www.someecards.com/lifestyle/infidelity/family-hiding-fiance-affair-bff/"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Ton fiancé te trompe avec ta meilleure amie. Et toute ta famille le sait depuis un an. Même ta mère.",
+    "[calm] C'est arrivé à Léa, 22{vingt-deux} ans. Tom, son fiancé, prend sa douche. Son téléphone sonne sans arrêt. C'est Chloé, la meilleure amie. « C'est pour les fleurs du mariage. » Bizarre.",
+    "[whispering] La nuit, Léa fait semblant de dormir. Puis elle fouille. Un groupe caché : Tom, Chloé, son frère, sa sœur… et sa mère.",
+    "[calm] Un an plus tôt, Tom et Chloé ont tout avoué. La mère les engueule. Puis elle demande à Tom : « Tu l'aimes vraiment ? » Il dit oui. Alors elle les couvre. Le frère et la sœur | suggèrent un couple libre.",
+    "[tense] Léa capture tout. Et pendant une semaine, elle ne dit rien.",
+    "[calm] Dîner de répétition. Tom fait un discours sur l'amour de sa vie. Chloé applaudit. Léa regarde l'heure. 13{Treize} h{heures} 25{vingt-cinq}…",
+    "[intense] Les téléphones se mettent à vibrer. Partout. Les captures. Pour les familles, et tous les amis. Tout était programmé. Et elle sourit.",
+    "[calm] La tante hurle sur la mère. Tom court après Léa. Trop tard : sa cousine démarre. Bilan : elle le quitte, son beau-père divorce, et elle ne veut plus voir sa mère.",
+    "[serious] Devant tout le monde… génial, ou cruel ?"
+  ],
+  "actes": [
+    [
+      0,
+      "course"
+    ],
+    [
+      4.3,
+      "silence"
+    ],
+    [
+      5.4,
+      "malice"
+    ],
+    [
+      14.5,
+      "tension"
+    ],
+    [
+      21.4,
+      "silence"
+    ],
+    [
+      22.3,
+      "malice"
+    ],
+    [
+      24.8,
+      "course"
+    ],
+    [
+      26.6,
+      "tension"
+    ],
+    [
+      27.6,
+      "malice"
+    ],
+    [
+      31.4,
+      "tension"
+    ],
+    [
+      35,
+      "sourire"
+    ],
+    [
+      39.1,
+      "tension"
+    ],
+    [
+      40.75,
+      "silence"
+    ],
+    [
+      41.5,
+      "course"
+    ],
+    [
+      47.4,
+      "sourire"
+    ],
+    [
+      48.3,
+      "course"
+    ],
+    [
+      52.9,
+      "malice"
+    ],
+    [
+      56.8,
+      "tension"
+    ]
+  ]
+}
