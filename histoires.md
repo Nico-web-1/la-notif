@@ -9,6 +9,7 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 ## À faire
 
 ### 5. Sa femme, c'était moi. En ligne, c'était ma sœur `[court]`
+- **Accroche imposée par Nicolas (26 décembre, pour la vidéo du 27), à reprendre mot pour mot** : « Il était vingt-trois heures quand Julie a ouvert l'ordinateur de son mari. En ligne, il était marié avec la sœur de Julie. Et ils avaient des enfants. » L'heure n'est pas dans le récit (demande de Nicolas) : la noter dans `histoire.invente` et écrire « prénoms et heure inventés » dans la légende.
 - **Pitch** : elle ouvre l'ordinateur de son mari. En ligne, il est marié avec sa sœur, et il a des enfants.
 - **Faits** : elle remarque qu'il parle trop de sa sœur. Elle fouille son ordinateur : il écrit à un ami qu'il est amoureux de la sœur. Puis elle découvre que, sur ses jeux en ligne, il se fait passer pour le mari de sa sœur et le père de ses enfants. Photo de profil : la sœur, les petits et lui, prise à une fête de Noël. À elle, il a toujours dit ne pas vouloir d'enfants. Confronté : il a honte, il l'aime encore mais n'est plus amoureux ; jouer ce rôle lui donnait un frisson dont il avait besoin. Elle demande le divorce et ne veut plus jamais de nouvelles.
 - **Deux camps** : tu le dis à ta sœur, oui ou non ?
@@ -16,6 +17,7 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 - **Source** : r/TrueOffMyChest, lue dans Newsweek (21 septembre 2022) : https://www.newsweek.com/man-pretending-wife-sister-kids-family-online-sparks-outrage-1744795
 
 ### 6. Le pari `[long]`
+- **Accroche imposée par Nicolas (26 décembre, pour la vidéo du 27), à reprendre mot pour mot** : « Tu te rappelles de Comment se faire larguer en dix leçons ? C'est exactement ce qui est arrivé à Camille. Sauf que là, le pari, c'est entre son fiancé et sa meilleure amie. » Ne rien dire d'autre du film, et ne montrer ni son affiche ni ses acteurs.
 - **Pitch** : deux semaines avant le mariage, sa meilleure amie craque : « ton fiancé et moi, on avait fait un pari ».
 - **Faits** : fin de l'enterrement de vie de jeune fille, elles rangent la location. L'amie de 11 ans avoue : elle sortait en secret avec lui avant même qu'elle le rencontre. Le pari : s'il arrivait à se faire épouser, l'amie se mettrait en couple avec lui pour de bon. Elle est encore amoureuse et compte le lui dire. La mariée s'en va, ne parle à personne pendant trois jours : lui est à Hong Kong. Elle va le chercher à l'aéroport et l'interroge. Sa version : c'est l'amie qui a lancé ce pari, il ne l'a pas pris au sérieux, il est tombé amoureux pour de vrai. Elle le croit… mais annule le mariage. Un mois plus tard, sa publication Reddit, lue sur TikTok, tombe sous les yeux de l'amie, qui exige qu'elle l'efface. Elle refuse.
 - **Deux camps** : tu l'épouses quand même ?
