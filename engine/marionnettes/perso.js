@@ -139,6 +139,7 @@ function visage(T, f, p, e) {
     // nez
     c.fillStyle = rgba(clair(f.peau, 0.55), 0.5); c.fill(P(`M${-3 + dx},-446 L${3 + dx},-446 L${5 + dx},-418 Q${dx},-413 ${-6 + dx},-418Z`));
     c.strokeStyle = rgba(TR, 0.8); c.lineWidth = 2.7; c.stroke(P(`M${7 + dx},-441 Q${11 + dx},-424 ${11 + dx},-417 M${-9 + dx},-412 Q${dx},-405 ${10 + dx},-412`));
+    if (p.larmes) { const k = p.larmes % 1; c.strokeStyle = 'rgba(150,212,240,.85)'; c.lineWidth = 7; c.lineCap = 'round'; for (const s of [-1, 1]) c.stroke(P(`M${s * 37 + dx},-426 Q${s * 45 + dx},-404 ${s * 41 + dx},-378`)); c.fillStyle = '#d9f1fb'; c.strokeStyle = 'rgba(40,60,90,.75)'; c.lineWidth = 2; for (const [s, d] of [[-1, 0], [1, 0.5]]) { const y = -420 + ((k + d) % 1) * 62, x = s * 43 + dx, r = 7.5, g = P(`M${x},${y - r * 1.9} Q${x + r * 1.3},${y} ${x},${y + r} Q${x - r * 1.3},${y} ${x},${y - r * 1.9}Z`); c.fill(g); c.stroke(g); } } // larmes: phase 0..1 (ex. t * 0.9)
     if (p.sueur) { c.fillStyle = '#cfeaf6'; c.strokeStyle = 'rgba(40,60,90,.7)'; c.lineWidth = 1.8; for (const [x, y, r] of [[-54, -488, 5], [50, -500, 6], [62, -462, 4.5], [-63, -455, 4]]) { const g = P(`M${x},${y - r * 1.9} Q${x + r * 1.3},${y} ${x},${y + r} Q${x - r * 1.3},${y} ${x},${y - r * 1.9}Z`); c.fill(g); c.stroke(g); } }
   });
   T.trait((c) => {

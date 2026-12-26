@@ -1,0 +1,98 @@
+{
+  "slug": "2026-12-26-midi-le-collier",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/offmychest, u/Fearless-Cloud-234",
+    "lue_dans": "https://www.someecards.com/lifestyle/infidelity/husband-mourning-affair-partner/",
+    "verifiee": false,
+    "invente": [
+      "prénoms Hélène, Marc et Iris",
+      "apparence de tous les personnages",
+      "décors (mur d'assiettes, lac et pédalo-cygne, kiosque, bijouterie)",
+      "les iris de la veillée",
+      "textes vus à l'écran, sauf « un ami »"
+    ]
+  },
+  "title": "La maîtresse de son mari meurt : elle l'accompagne à la veillée",
+  "caption": "Il pleure sa maîtresse, et sa femme l'accompagne à la veillée. A-t-il le droit d'être en deuil devant elle : oui, ou non ? 🕯️ Histoire racontée par u/Fearless-Cloud-234 sur Reddit (r/offmychest), récit non vérifié, prénoms inventés. #storytime #reddit #couple #infidelite",
+  "sources": [
+    "https://www.someecards.com/lifestyle/infidelity/husband-mourning-affair-partner/"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Imagine : la maîtresse de ton mari vient de mourir. Il est en deuil, sous tes yeux. Et il veut aller lui rendre hommage.",
+    "[calm] C'est arrivé à Hélène, mariée depuis vingt-cinq ans. Il y a trois ans, Marc la trompe avec Iris. Ça dure un an et demi. Il lui dit même : « Je ne peux pas vivre sans elle. » Mais c'est Iris qui le quitte. Et Hélène reste.",
+    "[tense] Aujourd'hui, Iris est morte. Marc contacte son frère. Il se présente comme… un ami.",
+    "[calm] Hélène voudrait qu'il l'oublie. Pourtant, à la veillée, elle est là, avec lui. Tout le monde dit du bien d'Iris. [whispering] Hélène sait. Elle se tait. Lui aussi.",
+    "[calm] Après, elle demande le divorce. Il ne proteste pas.",
+    "Puis il commande un collier. Un cœur. Et à l'intérieur… [intense] un prénom gravé : Iris.",
+    "[serious] Alors, il a le droit de la pleurer… oui ou non ?"
+  ],
+  "actes": [
+    [
+      0,
+      "tension"
+    ],
+    [
+      6.1,
+      "malice"
+    ],
+    [
+      14.45,
+      "silence"
+    ],
+    [
+      15.0,
+      "course"
+    ],
+    [
+      16.6,
+      "tension"
+    ],
+    [
+      21.1,
+      "silence"
+    ],
+    [
+      21.8,
+      "malice"
+    ],
+    [
+      24.3,
+      "tension"
+    ],
+    [
+      26.35,
+      "sourire"
+    ],
+    [
+      27.95,
+      "silence"
+    ],
+    [
+      28.6,
+      "tension"
+    ],
+    [
+      31.45,
+      "course"
+    ],
+    [
+      33.2,
+      "malice"
+    ],
+    [
+      35.3,
+      "silence"
+    ],
+    [
+      37.3,
+      "course"
+    ],
+    [
+      38.3,
+      "tension"
+    ]
+  ]
+}

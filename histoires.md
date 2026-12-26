@@ -8,13 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 3. Le collier `[court]`
-- **Pitch** : la maîtresse de son mari meurt. Il veut aller lui rendre hommage. Et sa femme l'accompagne.
-- **Faits** : elle a 50 ans, mariée depuis 25 ans. Trois ans plus tôt, il a eu une liaison d'un an et demi ; il disait que l'autre était la personne dont il ne pouvait pas se passer. C'est l'autre qui a rompu. L'épouse est restée. Un jour, elle apprend que cette femme est morte. Il s'effondre, écrit au frère de la défunte en se présentant comme un ami, veut aller à la veillée. Ils y vont tous les deux. Tout le monde dit du bien d'elle. Aucun des deux ne parle. En rentrant, elle demande le divorce. Il ne proteste pas. Peu après, il commande un collier en forme de cœur, gravé au nom de l'autre.
-- **Deux camps** : a-t-il le droit de pleurer sa maîtresse ?
-- **Images** : un lieu de recueillement (à dessiner), bougies, `collier`.
-- **Source** : r/offmychest, u/Fearless-Cloud-234, lue sur Someecards (3 décembre 2026) : https://www.someecards.com/lifestyle/infidelity/husband-mourning-affair-partner/
-
 ### 4. Triple trahison `[long]`
 - **Pitch** : elle paie sa meilleure amie pour porter leur bébé. Le test ADN tombe : son mari est bien le père. Elle, elle n'est pas la mère.
 - **Faits** : elle ne peut pas porter d'enfant. Elle cumule plusieurs emplois pour financer une mère porteuse. Une amie de fac se propose. Deux tentatives de FIV échouent, la troisième marche : un garçon. Pendant ce temps, l'amie et le mari se rapprochent ; elle la trouve parfois chez elle, trouve ça innocent. Le petit a les yeux marron, eux les ont bleus. Chez le médecin, le groupe sanguin ne colle pas : « biologiquement impossible ». Elle pense à une erreur de la clinique. Le test ADN tranche : il est le père, elle n'est pas la mère. Le mari avoue avoir couché avec l'amie plusieurs fois pendant les tentatives. Elle parle de triple trahison, demande le divorce et veut renoncer à ses droits sur l'enfant. Son mari, l'amie et leur entourage lui donnent tort.
@@ -90,3 +83,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | pilote, non publié | Le voisin qui fait enlever la voiture… de la bonne place | r/stories, u/ZDDict, 18 décembre 2026 (lue dans le Daily Dot) | 2026-12-24-pilote-place-douze |
 | 2026-12-25 midi | L'écran de veille qui affiche sa femme avec un autre, dans son salon | r/relationships, u/redcarpedblues (lue sur Someecards, 24 novembre 2026) | 2026-12-25-midi-ecran-de-veille |
 | 2026-12-25 soir | 13 h 25 : sa famille couvre son fiancé et sa meilleure amie, elle envoie tout en plein dîner | r/relationship_advice, auteure anonyme (lue sur Someecards, 18 août 2025) | 2026-12-25-soir-treize-heures-vingt-cinq |
+| 2026-12-26 midi | Le collier : sa maîtresse meurt, sa femme l'accompagne à la veillée | r/offmychest, u/Fearless-Cloud-234 (lue sur Someecards, 3 décembre 2026) | 2026-12-26-midi-le-collier |

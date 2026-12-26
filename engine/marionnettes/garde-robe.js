@@ -70,4 +70,9 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     usb(T, o) { T.forme(P('M-9,-34 h18 v20 h-18Z'), '#d9dce4', (c) => { c.fillStyle = TR; c.fillRect(-5, -29, 4, 6); c.fillRect(2, -29, 4, 6); }, { ep: 3 }); T.forme(P('M-14,-14 h28 v44 q0,6 -6,6 h-16 q-6,0 -6,-6Z'), o.couleur || '#e8b84a', (c) => volume(c, -14, -14, 14, 36, 1), { ep: 3.6 }); },
     choco(T) { T.forme(P('M2,-44 C44,-74 70,-20 0,46 L8,24 L-6,8 L8,-10 L-4,-26Z'), '#6b3a22', (c) => { volume(c, -10, -60, 50, 46, 1); c.fillStyle = '#ffe3b0'; for (const [x, y] of [[28, -36], [34, -18], [26, 0], [14, 16]]) { c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); } }); },
   });
+  // ajouts du 26 décembre 2026 : mouchoir, bougie de veillée, ticket
+  Object.assign(OBJETS, {
+    mouchoir(T, o) { T.forme(P('M-34,-30 Q-18,-44 0,-34 Q20,-46 36,-28 Q30,-6 42,18 Q22,20 14,40 Q-4,26 -22,38 Q-26,16 -42,10 Q-30,-8 -34,-30Z'), o.couleur || '#fbf6ea', (c) => { volume(c, -42, -46, 42, 40, 0.8); c.strokeStyle = rgba(TR, 0.45); c.lineWidth = 2.6; c.stroke(P('M-16,-26 Q-8,0 -18,24 M12,-28 Q8,-4 18,24')); }); },
+    bougie(T, o) { T.forme(P('M-9,-34 h18 v42 h-18Z'), '#fff3d6', (c) => volume(c, -9, -34, 9, 8, 0.8), { ep: 3.4 }); T.forme(P('M-22,-2 h44 l-9,30 h-26Z'), o.couleur || '#f0c9a0', (c) => volume(c, -22, -2, 22, 28, 1), { ep: 3.4 }); const h = 24 * (o.flamme || 1); T.trait((c) => { c.fillStyle = 'rgba(255,200,100,.16)'; c.beginPath(); c.arc(0, -36 - h * 0.5, h * 1.1, 0, 7); c.fill(); c.fillStyle = '#ff9a34'; c.fill(P(`M0,${-36 - h * 1.5} Q${h * 0.7},${-36 - h * 0.4} 0,-34 Q${-h * 0.7},${-36 - h * 0.4} 0,${-36 - h * 1.5}Z`)); c.fillStyle = '#fff1a8'; c.fill(P(`M0,${-36 - h * 0.8} Q${h * 0.35},${-36 - h * 0.2} 0,-34 Q${-h * 0.35},${-36 - h * 0.2} 0,${-36 - h * 0.8}Z`)); }); },
+  });
 }
