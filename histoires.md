@@ -9,7 +9,7 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 ## À faire
 
 ### 5. Sa femme, c'était moi. En ligne, c'était ma sœur `[court]`
-- **Accroche imposée par Nicolas (26 décembre, pour la vidéo du 27), à reprendre mot pour mot** : « Il était vingt-trois heures quand Julie a ouvert l'ordinateur de son mari. En ligne, il était marié avec la sœur de Julie. Et ils avaient des enfants. » L'heure n'est pas dans le récit (demande de Nicolas) : la noter dans `histoire.invente` et écrire « prénoms et heure inventés » dans la légende.
+- **Accroche imposée par Nicolas (26 décembre, pour la vidéo du 27), à reprendre mot pour mot** : « Il était vingt-trois heures quand Julie a ouvert l'ordinateur de son mari. En ligne, il était marié avec la sœur de Julie. Et père de ses enfants. » L'heure n'est pas dans le récit (demande de Nicolas) : la noter dans `histoire.invente` et écrire « prénoms et heure inventés » dans la légende.
 - **Pitch** : elle ouvre l'ordinateur de son mari. En ligne, il est marié avec sa sœur, et il a des enfants.
 - **Faits** : elle remarque qu'il parle trop de sa sœur. Elle fouille son ordinateur : il écrit à un ami qu'il est amoureux de la sœur. Puis elle découvre que, sur ses jeux en ligne, il se fait passer pour le mari de sa sœur et le père de ses enfants. Photo de profil : la sœur, les petits et lui, prise à une fête de Noël. À elle, il a toujours dit ne pas vouloir d'enfants. Confronté : il a honte, il l'aime encore mais n'est plus amoureux ; jouer ce rôle lui donnait un frisson dont il avait besoin. Elle demande le divorce et ne veut plus jamais de nouvelles.
 - **Deux camps** : tu le dis à ta sœur, oui ou non ?
