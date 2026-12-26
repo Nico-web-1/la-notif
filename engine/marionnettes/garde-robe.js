@@ -75,4 +75,12 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     mouchoir(T, o) { T.forme(P('M-34,-30 Q-18,-44 0,-34 Q20,-46 36,-28 Q30,-6 42,18 Q22,20 14,40 Q-4,26 -22,38 Q-26,16 -42,10 Q-30,-8 -34,-30Z'), o.couleur || '#fbf6ea', (c) => { volume(c, -42, -46, 42, 40, 0.8); c.strokeStyle = rgba(TR, 0.45); c.lineWidth = 2.6; c.stroke(P('M-16,-26 Q-8,0 -18,24 M12,-28 Q8,-4 18,24')); }); },
     bougie(T, o) { T.forme(P('M-9,-34 h18 v42 h-18Z'), '#fff3d6', (c) => volume(c, -9, -34, 9, 8, 0.8), { ep: 3.4 }); T.forme(P('M-22,-2 h44 l-9,30 h-26Z'), o.couleur || '#f0c9a0', (c) => volume(c, -22, -2, 22, 28, 1), { ep: 3.4 }); const h = 24 * (o.flamme || 1); T.trait((c) => { c.fillStyle = 'rgba(255,200,100,.16)'; c.beginPath(); c.arc(0, -36 - h * 0.5, h * 1.1, 0, 7); c.fill(); c.fillStyle = '#ff9a34'; c.fill(P(`M0,${-36 - h * 1.5} Q${h * 0.7},${-36 - h * 0.4} 0,-34 Q${-h * 0.7},${-36 - h * 0.4} 0,${-36 - h * 1.5}Z`)); c.fillStyle = '#fff1a8'; c.fill(P(`M0,${-36 - h * 0.8} Q${h * 0.35},${-36 - h * 0.2} 0,-34 Q${-h * 0.35},${-36 - h * 0.2} 0,${-36 - h * 0.8}Z`)); }); },
   });
+  // ajouts du 26 décembre 2026 (soir) : robe de grossesse, résultat de test ADN, bonnet bleu
+  Object.assign(HAUTS, {
+    grossesse(T, f, dos) { HAUTS.robe(T, f, dos); if (dos) return; T.forme(P('M-50,-262 C-62,-316 62,-316 50,-262 C66,-206 34,-184 0,-184 C-34,-184 -66,-206 -50,-262Z'), f.haut, (c) => { volume(c, -60, -310, 60, -184, 1.2); brillant(c, f.haut, 'M-34,-278 Q-12,-300 14,-296 Q-10,-286 -26,-262Z'); c.strokeStyle = rgba(TR, 0.55); c.lineWidth = 2.6; c.stroke(P('M-4,-232 q4,5 8,0')); }); },
+  });
+  Object.assign(OBJETS, {
+    adn(T, o) { T.forme(P('M-52,-66 h104 v112 h-104Z'), '#fffaf0', (c) => { c.fillStyle = '#2a3f8f'; c.fillRect(-54, -68, 110, 30); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '800 20px Outfit'; c.fillText('TEST ADN', 0, -51); for (const [y, t, k, v] of [[-18, 'PÈRE', '#1f8f5a', 1], [20, 'MÈRE', '#d3222f', 0]]) { c.fillStyle = TR; c.textAlign = 'left'; c.font = '800 21px Outfit'; c.fillText(t, -46, y, 56); c.strokeStyle = k; c.lineWidth = 8; c.lineCap = 'round'; c.stroke(P(v ? `M20,${y} l8,9 l15,-19` : `M22,${y - 10} l20,20 M42,${y - 10} l-20,20`)); } }); },
+    bonnet(T, o) { T.forme(P('M-30,16 Q-34,-34 0,-36 Q34,-34 30,16Z'), o.couleur || '#5fa8e8', (c) => volume(c, -32, -36, 32, 16, 1)); T.forme(P('M-34,10 h68 v14 h-68Z'), '#fbf6ea', null, { ep: 3.4 }); T.forme(P('M0,-52 a11,11 0 1 1 -0.1,0Z'), '#fbf6ea', null, { ep: 3.4 }); },
+  });
 }

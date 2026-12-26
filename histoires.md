@@ -8,13 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 4. Triple trahison `[long]`
-- **Pitch** : elle paie sa meilleure amie pour porter leur bébé. Le test ADN tombe : son mari est bien le père. Elle, elle n'est pas la mère.
-- **Faits** : elle ne peut pas porter d'enfant. Elle cumule plusieurs emplois pour financer une mère porteuse. Une amie de fac se propose. Deux tentatives de FIV échouent, la troisième marche : un garçon. Pendant ce temps, l'amie et le mari se rapprochent ; elle la trouve parfois chez elle, trouve ça innocent. Le petit a les yeux marron, eux les ont bleus. Chez le médecin, le groupe sanguin ne colle pas : « biologiquement impossible ». Elle pense à une erreur de la clinique. Le test ADN tranche : il est le père, elle n'est pas la mère. Le mari avoue avoir couché avec l'amie plusieurs fois pendant les tentatives. Elle parle de triple trahison, demande le divorce et veut renoncer à ses droits sur l'enfant. Son mari, l'amie et leur entourage lui donnent tort.
-- **Deux camps** : partir aussi de la vie du petit, compréhensible ou impardonnable ?
-- **À éviter** : montrer l'enfant de face ou en détresse (un berceau, une photo floue suffisent) ; tout jugement médical.
-- **Source** : r/AmItheAsshole, u/ThrowRA-3xbetrayal, lue sur Yahoo / Upworthy (11 septembre 2026) : https://www.yahoo.com/lifestyle/articles/heartbroken-wife-files-divorce-dna-180044968.html
-
 ### 5. Sa femme, c'était moi. En ligne, c'était ma sœur `[court]`
 - **Pitch** : elle ouvre l'ordinateur de son mari. En ligne, il est marié avec sa sœur, et il a des enfants.
 - **Faits** : elle remarque qu'il parle trop de sa sœur. Elle fouille son ordinateur : il écrit à un ami qu'il est amoureux de la sœur. Puis elle découvre que, sur ses jeux en ligne, il se fait passer pour le mari de sa sœur et le père de ses enfants. Photo de profil : la sœur, les petits et lui, prise à une fête de Noël. À elle, il a toujours dit ne pas vouloir d'enfants. Confronté : il a honte, il l'aime encore mais n'est plus amoureux ; jouer ce rôle lui donnait un frisson dont il avait besoin. Elle demande le divorce et ne veut plus jamais de nouvelles.
@@ -84,3 +77,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-25 midi | L'écran de veille qui affiche sa femme avec un autre, dans son salon | r/relationships, u/redcarpedblues (lue sur Someecards, 24 novembre 2026) | 2026-12-25-midi-ecran-de-veille |
 | 2026-12-25 soir | 13 h 25 : sa famille couvre son fiancé et sa meilleure amie, elle envoie tout en plein dîner | r/relationship_advice, auteure anonyme (lue sur Someecards, 18 août 2025) | 2026-12-25-soir-treize-heures-vingt-cinq |
 | 2026-12-26 midi | Le collier : sa maîtresse meurt, sa femme l'accompagne à la veillée | r/offmychest, u/Fearless-Cloud-234 (lue sur Someecards, 3 décembre 2026) | 2026-12-26-midi-le-collier |
+| 2026-12-26 soir | Triple trahison : le test ADN dit que son mari est le père, et qu'elle n'est pas la mère | r/AITAH, u/ThrowRA-3xbetrayal (lue sur Someecards, 9 mars 2026, et Upworthy) | 2026-12-26-soir-triple-trahison |

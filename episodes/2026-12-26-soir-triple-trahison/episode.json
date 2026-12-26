@@ -1,0 +1,125 @@
+{
+  "slug": "2026-12-26-soir-triple-trahison",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/AITAH, u/ThrowRA-3xbetrayal (2024)",
+    "lue_dans": "https://www.someecards.com/lifestyle/aita/divorce-husband-after-finding-out-not-biologically-mom",
+    "verifiee": false,
+    "invente": [
+      "prénoms Nora et Clara",
+      "apparence de tous les personnages",
+      "décors (clinique, café de nuit, laboratoire, jardin d'hiver…)",
+      "mots lus à l'écran, sauf les groupes sanguins A+, O+ et B+"
+    ]
+  },
+  "title": "Test ADN : son mari est bien le père… mais elle n'est pas la mère",
+  "caption": "Son mari est bien le père. Elle, elle n'est pas la mère. Après ça : tu restes pour le petit, ou tu pars ? 🧬 Histoire racontée par u/ThrowRA-3xbetrayal sur Reddit (r/AITAH), récit non vérifié, prénoms inventés. #storytime #reddit #couple #trahison",
+  "sources": [
+    "https://www.someecards.com/lifestyle/aita/divorce-husband-after-finding-out-not-biologically-mom",
+    "https://www.upworthy.com/heartbroken-wife-files-for-divorce-after-dna-test-reveals-2-year-old-son-isnt-hers-ex1/"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Ton amie porte ton bébé, à ta place. | Deux ans plus tard, test ADN : ton mari est bien le père. Mais toi… tu n'es pas la mère.",
+    "[calm] Nora ne peut pas porter d'enfant. Une mère porteuse, c'est trop cher. Alors Clara, une amie de fac, se propose.",
+    "Première FIV{fiv} : ratée. Deuxième : ratée. Troisième : c'est un garçon ! Pour payer, Nora cumule trois boulots.",
+    "[whispering] Parfois, elle rentre… et Clara est là. Avec son mari. Elle laisse couler.",
+    "[calm] Le petit a les yeux marron. Eux, les yeux bleus. Rare, mais possible. Puis vient la prise de sang. Son groupe sanguin ? Impossible, avec Nora pour mère.",
+    "[tense] Nora croit à une erreur de la clinique. Elle fait le test ADN… [intense] Le père, c'est son mari. La mère ? Pas elle.",
+    "Il avoue. Pendant les FIV{fiv}, il couchait avec Clara. C'est elle, la mère. Et il ose : « C'est ton obsession du bébé qui m'a éloigné. »",
+    "[calm] Nora demande le divorce. Elle veut même renoncer au petit. Ses parents sont contre : « Le sang ne fait pas une famille. »",
+    "[tense] Cinq mois plus tard, elle n'a plus le choix. Clara a récupéré son fils. Nora n'a plus aucun droit. Et ça fait plus mal que prévu.",
+    "[serious] Toi, après ça… tu restes pour le petit, ou tu pars ?"
+  ],
+  "actes": [
+    [
+      0,
+      "malice"
+    ],
+    [
+      2.6,
+      "tension"
+    ],
+    [
+      6.2,
+      "silence"
+    ],
+    [
+      7.0,
+      "course"
+    ],
+    [
+      8.0,
+      "malice"
+    ],
+    [
+      14.9,
+      "tension"
+    ],
+    [
+      17.4,
+      "sourire"
+    ],
+    [
+      18.1,
+      "course"
+    ],
+    [
+      20.1,
+      "malice"
+    ],
+    [
+      23.3,
+      "silence"
+    ],
+    [
+      24.1,
+      "malice"
+    ],
+    [
+      28.0,
+      "tension"
+    ],
+    [
+      30.2,
+      "course"
+    ],
+    [
+      31.9,
+      "tension"
+    ],
+    [
+      36.9,
+      "silence"
+    ],
+    [
+      38.3,
+      "malice"
+    ],
+    [
+      41.1,
+      "course"
+    ],
+    [
+      45.1,
+      "malice"
+    ],
+    [
+      50.6,
+      "sourire"
+    ],
+    [
+      54.4,
+      "tension"
+    ],
+    [
+      55.9,
+      "silence"
+    ],
+    [
+      57.7,
+      "tension"
+    ]
+  ]
+}
