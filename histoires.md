@@ -8,13 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 6. Le pari `[long]`
-- **Accroche imposée par Nicolas (26 décembre, pour la vidéo du 27), à reprendre mot pour mot** : « Tu te rappelles de Comment se faire larguer en dix leçons ? C'est exactement ce qui est arrivé à Camille. Sauf que là, le pari, c'est entre son fiancé et sa meilleure amie. » Ne rien dire d'autre du film, et ne montrer ni son affiche ni ses acteurs.
-- **Pitch** : deux semaines avant le mariage, sa meilleure amie craque : « ton fiancé et moi, on avait fait un pari ».
-- **Faits** : fin de l'enterrement de vie de jeune fille, elles rangent la location. L'amie de 11 ans avoue : elle sortait en secret avec lui avant même qu'elle le rencontre. Le pari : s'il arrivait à se faire épouser, l'amie se mettrait en couple avec lui pour de bon. Elle est encore amoureuse et compte le lui dire. La mariée s'en va, ne parle à personne pendant trois jours : lui est à Hong Kong. Elle va le chercher à l'aéroport et l'interroge. Sa version : c'est l'amie qui a lancé ce pari, il ne l'a pas pris au sérieux, il est tombé amoureux pour de vrai. Elle le croit… mais annule le mariage. Un mois plus tard, sa publication Reddit, lue sur TikTok, tombe sous les yeux de l'amie, qui exige qu'elle l'efface. Elle refuse.
-- **Deux camps** : tu l'épouses quand même ?
-- **Source** : r/offmychest, u/HoodiexTA, lue sur Someecards (8 mai 2024) : https://www.someecards.com/lifestyle/weddings/best-friend-confesses-to-betting-on-wedding/
-
 ### 7. La nuit de noces en famille `[court]`
 - **Pitch** : sa fiancée lui explique la tradition : la nuit de noces, c'est chez ses parents. Et la famille attend derrière la porte.
 - **Faits** : il a 23 ans, ils préparent le mariage. Elle dit qu'ils n'auront pas besoin de suite nuptiale tout de suite. Pourquoi ? La première nuit se passe dans la chambre de ses parents, pendant que la famille attend dehors pour applaudir. Ensuite, on découpe un morceau du drap, cousu dans une tapisserie que garde la belle-mère. Il refuse. Elle propose de faire semblant. La belle-mère lui écrit qu'il ne comprend pas l'importance de la famille. Le récit s'arrête là : on ne sait pas s'ils se sont mariés (le dire).
@@ -73,3 +66,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-26 midi | Le collier : sa maîtresse meurt, sa femme l'accompagne à la veillée | r/offmychest, u/Fearless-Cloud-234 (lue sur Someecards, 3 décembre 2026) | 2026-12-26-midi-le-collier |
 | 2026-12-26 soir | Triple trahison : le test ADN dit que son mari est le père, et qu'elle n'est pas la mère | r/AITAH, u/ThrowRA-3xbetrayal (lue sur Someecards, 9 mars 2026, et Upworthy) | 2026-12-26-soir-triple-trahison |
 | 2026-12-27 midi | Marié en ligne : sur ses jeux, son mari se dit marié avec la sœur de sa femme | r/TrueOffMyChest, auteure anonyme (lue dans Newsweek et YourTango, 21 septembre 2022) | 2026-12-27-midi-marie-en-ligne |
+| 2026-12-27 soir | Le pari : son fiancé et sa meilleure amie avaient parié sur son mariage | r/offmychest, u/HoodiexTA (lue sur Someecards, 8 mai 2024, et Bored Panda) | 2026-12-27-soir-le-pari |

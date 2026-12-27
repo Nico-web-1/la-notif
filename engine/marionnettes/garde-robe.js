@@ -83,4 +83,10 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     adn(T, o) { T.forme(P('M-52,-66 h104 v112 h-104Z'), '#fffaf0', (c) => { c.fillStyle = '#2a3f8f'; c.fillRect(-54, -68, 110, 30); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = '800 20px Outfit'; c.fillText('TEST ADN', 0, -51); for (const [y, t, k, v] of [[-18, 'PÈRE', '#1f8f5a', 1], [20, 'MÈRE', '#d3222f', 0]]) { c.fillStyle = TR; c.textAlign = 'left'; c.font = '800 21px Outfit'; c.fillText(t, -46, y, 56); c.strokeStyle = k; c.lineWidth = 8; c.lineCap = 'round'; c.stroke(P(v ? `M20,${y} l8,9 l15,-19` : `M22,${y - 10} l20,20 M42,${y - 10} l-20,20`)); } }); },
     bonnet(T, o) { T.forme(P('M-30,16 Q-34,-34 0,-36 Q34,-34 30,16Z'), o.couleur || '#5fa8e8', (c) => volume(c, -32, -36, 32, 16, 1)); T.forme(P('M-34,10 h68 v14 h-68Z'), '#fbf6ea', null, { ep: 3.4 }); T.forme(P('M0,-52 a11,11 0 1 1 -0.1,0Z'), '#fbf6ea', null, { ep: 3.4 }); },
   });
+  // ajouts du 27 décembre 2026 (soir) : balai, jeton de pari
+  const mention = (c, t, x, y, px, k, max) => { c.fillStyle = k; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${px}px Outfit`; c.fillText(t, x, y, max); };
+  Object.assign(OBJETS, {
+    balai(T, o) { T.forme(P('M-5,-120 h10 v196 h-10Z'), '#d99a5c', (c) => volume(c, -5, -120, 5, 76, 1), { ep: 3.6 }); T.forme(P('M-16,72 h32 l14,58 q-30,10 -60,0Z'), o.couleur || '#ffcf3a', (c) => { volume(c, -30, 72, 30, 136, 1); c.strokeStyle = rgba(TR, 0.5); c.lineWidth = 2.6; c.stroke(P('M-10,84 L-16,130 M0,84 V132 M10,84 L16,130')); }, { ep: 3.6 }); },
+    jeton(T, o) { T.forme(P('M0,-26 a28,28 0 1 1 -0.1,0Z'), o.couleur || '#e2343f', (c) => { c.strokeStyle = '#fff6e0'; c.lineWidth = 9; c.setLineDash([11, 11]); c.beginPath(); c.arc(0, 2, 24, 0, 7); c.stroke(); c.setLineDash([]); c.fillStyle = '#fff6e0'; c.beginPath(); c.arc(0, 2, 16, 0, 7); c.fill(); mention(c, o.mot || 'PARI', 0, 3, 12, TR, 28); }); },
+  });
 }

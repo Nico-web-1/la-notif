@@ -1,0 +1,9 @@
+# Le pari : contrôle éditorial (27 décembre 2026, soir)
+
+- **Chaque phrase est-elle dans la source ?** Oui (Someecards, relue en entier, recoupée avec Bored Panda). Fin de l'enterrement de vie de jeune fille, elles rangent la location ; amies depuis onze ans ; l'amie avoue qu'elle fréquentait le fiancé avant, et le pari : s'il se faisait épouser, elle se mettrait avec lui pour de bon ; elle a encore des sentiments et propose de le lui dire si la mariée le permet ; trois jours sans en parler à personne, lui à Hong Kong ; elle va le chercher à l'aéroport, il pâlit ; sa version : l'idée venait de l'amie, il n'y croyait pas, il est tombé amoureux ; l'amie avait voulu tout avouer avec lui, il a refusé ; elle le croit, dit qu'il faut annuler le mariage, et accepte d'essayer de reconstruire ; un mois plus tard, la lecture sur TikTok arrive à l'amie, qui demande d'effacer ; refus : « c'est aussi mon histoire ».
+- **La fin est-elle exacte ?** Oui. La page ne dit pas s'ils sont restés ensemble : on dit seulement qu'elle veut bien lui laisser une chance.
+- **Écarts avec la fiche** : ajoutés, parce qu'ils sont dans la page : la permission demandée, son refus d'avouer, la seconde chance. « L'idée vient de Jade » reste dans sa bouche à lui.
+- **Rien de la liste « jamais » ?** Rien. Aucune boisson montrée ni dite. Le film de l'accroche est seulement nommé : ni affiche, ni acteur.
+- **Un inconnu comprend-il qui est qui ?** Oui : Camille bleu ciel, son fiancé rouge, Jade vert jade.
+- **Inventé** : prénoms, visages, décors, mots lus à l'écran, le salon de coiffure (dans le récit, une connaissance transfère la vidéo à l'amie).
+- **Clins d'œil muets** : Camille est le lot d'une machine à pinces ; « Jade craque » et la piñata aussi ; les bagages portent ses excuses ; il referme la malle SECRET sur Jade ; la pièce montée s'effondre et il finit coiffé d'un étage ; à la fin, c'est lui dans la machine.
