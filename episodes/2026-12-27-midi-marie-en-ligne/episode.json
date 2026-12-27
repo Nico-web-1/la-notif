@@ -1,0 +1,100 @@
+{
+  "slug": "2026-12-27-midi-marie-en-ligne",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/TrueOffMyChest, auteure anonyme, septembre 2022",
+    "lue_dans": "https://www.newsweek.com/man-pretending-wife-sister-kids-family-online-sparks-outrage-1744795",
+    "verifiee": false,
+    "invente": [
+      "prénom Julie",
+      "l'heure (vingt-trois heures) : accroche imposée par Nicolas ; la source dit seulement « pendant qu'il dort »",
+      "apparence de tous les personnages",
+      "décors (repaire de joueur, pont aux cadenas, plage, monde du jeu)",
+      "texte gravé dans l'alliance",
+      "nombre d'enfants (deux cubes sans visage)",
+      "textes vus à l'écran"
+    ]
+  },
+  "title": "En ligne, son mari a une autre famille : celle de sa sœur",
+  "caption": "Elle ouvre l'ordinateur de son mari, et découvre qu'en ligne il est marié avec sa sœur. Toi, tu le dis à ta sœur : oui, ou non ? 💻 Histoire racontée sur Reddit (r/TrueOffMyChest), récit non vérifié, prénom et heure inventés. #storytime #reddit #couple #trahison",
+  "sources": [
+    "https://www.newsweek.com/man-pretending-wife-sister-kids-family-online-sparks-outrage-1744795",
+    "https://www.yourtango.com/entertainment/woman-leaves-husband-after-discovering-secretly-love-sister"
+  ],
+  "pause": 0.3,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Il était vingt-trois heures quand Julie a ouvert l'ordinateur de son mari. En ligne, il était marié avec la sœur de Julie. Et père de ses enfants.",
+    "[calm] Moins de deux semaines avant, il lui offre un week-end à Paris. Et une nouvelle alliance, gravée.",
+    "Mais il fait une fixation sur la sœur de Julie. Alors, pendant qu'il dort, Julie fouille. Des centaines de photos de sa sœur, prises en cachette, en vacances. Sur certaines, il a coupé Julie.",
+    "[tense] À un ami, il écrit qu'il est amoureux de la sœur. [intense] Et sur ses jeux en ligne… il se dit marié avec elle. Sa photo de profil ? Elle, les petits et lui, à Noël. À Julie, il avait dit : « Je ne veux pas d'enfants. »",
+    "[calm] Elle le confronte. Il a honte. Il n'est plus amoureux depuis deux ans. Et il la supplie de ne rien dire à sa sœur.",
+    "Elle veut divorcer. [serious] Et toi, tu le dis à ta sœur… oui ou non ?"
+  ],
+  "actes": [
+    [
+      0,
+      "tension"
+    ],
+    [
+      4.4,
+      "silence"
+    ],
+    [
+      5.2,
+      "course"
+    ],
+    [
+      6.9,
+      "sourire"
+    ],
+    [
+      11.2,
+      "tension"
+    ],
+    [
+      15.7,
+      "malice"
+    ],
+    [
+      20.1,
+      "silence"
+    ],
+    [
+      20.8,
+      "malice"
+    ],
+    [
+      23.2,
+      "silence"
+    ],
+    [
+      23.6,
+      "sourire"
+    ],
+    [
+      29.4,
+      "tension"
+    ],
+    [
+      31.2,
+      "silence"
+    ],
+    [
+      31.8,
+      "course"
+    ],
+    [
+      32.9,
+      "tension"
+    ],
+    [
+      37.3,
+      "silence"
+    ],
+    [
+      37.9,
+      "malice"
+    ]
+  ]
+}

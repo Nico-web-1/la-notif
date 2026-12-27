@@ -1,0 +1,9 @@
+// Qui est qui (personnages inventés). Julie = orange, sa sœur = magenta (mêmes cheveux, mêmes yeux : ça se voit qu'elles sont sœurs), son mari = vert citron.
+export const JULIE = { femme: true, peau: '#e9b591', yeux: '#2f8f86', cheveux: '#6a3324', sourcils: '#4a2218', coiffure: 'carre', levres: '#b83a34', age: 0.2, carrure: 0.93, hautType: 'sweat', haut: '#ff7a2f', bas: '#3a3f6a', chaussures: { type: 'pantoufle', c: '#fff0d8' } };
+export const JULIE_SORTIE = { ...JULIE, hautType: 'costume', haut: '#f26a22', dessous: '#fff3df', bas: '#3a3f6a', chaussures: { type: 'ville', c: '#3a2024' } };
+export const JULIE_PLAGE = { ...JULIE, hautType: 'tshirt', motif: '#fff3df', manchesCourtes: true, bas: '#fff0d8', chaussures: { type: 'basket', c: '#3a3f6a' } };
+export const SOEUR = { femme: true, peau: '#e9b591', yeux: '#2f8f86', cheveux: '#6a3324', sourcils: '#4a2218', coiffure: 'long', levres: '#c22a5c', age: 0.25, carrure: 0.92, hautType: 'cardigan', haut: '#ec3f8c', dessous: '#ffe9f0', bas: '#5a2a5c', chaussures: { type: 'ville', c: '#5a2a5c' } };
+export const SOEUR_MARIEE = { ...SOEUR, hautType: 'robe', haut: '#fffaf4', bas: '#fffaf4', jupe: 'longue', dentelle: true, ceinture: '#ec3f8c', voile: true };
+export const MARI = { peau: '#dca37c', yeux: '#6b4a2a', cheveux: '#2c2026', coiffure: 'ebouriffe', barbe: 'bouc', lunettes: '#2c2026', age: 0.3, machoire: 0.98, carrure: 1.03, hautType: 'sweat', haut: '#a8d62f', bas: '#4a4658', chaussures: { type: 'pantoufle', c: '#f3e4c4' } };
+export const MARI_SORTIE = { ...MARI, hautType: 'blouson', haut: '#93c223', dessous: '#fff3df', chaussures: { type: 'basket', c: '#fbf6ea' } };
+export const MARI_NOCES = { ...MARI, hautType: 'costume', haut: '#8fbf22', dessous: '#fffaf0', cravate: '#ec3f8c', noeud: true, fleur: '#ec3f8c', bas: '#5f8218', chaussures: { type: 'ville', c: '#2c2026' } };
