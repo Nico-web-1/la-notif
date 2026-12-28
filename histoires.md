@@ -8,12 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 8. Les cartes de remerciement `[long]`
-- **Pitch** : elle prépare les cartes de remerciement du mariage sur l'ordinateur de son mari, et tombe sur un dossier nommé « Amis ».
-- **Faits** : presque 8 ans ensemble. Vers la quatrième année, il avoue avoir embrassé une collègue ; il jure qu'elle a déménagé et refuse d'en dire plus. Cet été-là, il part en stage dans un parc national. Au mariage d'amis, on présente à la narratrice une ancienne collègue : c'est elle ; la mariée du jour lâche des piques sur les briseuses de ménage. Après leur propre mariage, elle ouvre le dossier « Amis » : lui et la collègue, en kayak, à la pêche, en camping, aux dates du stage. Elle le réveille en pleine nuit : il explose, la traite de jalouse, dort dans la chambre d'amis. Elle écrit à la mariée, qui répond : elle les avait surpris sur le parking du travail et lui avait fait promettre de tout avouer. Elle propose même de témoigner. Rendez-vous dans un parc : elle le laisse mentir une dernière fois, puis annonce le divorce. Elle garde le chien.
-- **Deux camps** : un baiser avoué, tu pardonnes ?
-- **Source** : r/CharlotteDobreYouTube, lue sur Someecards (17 avril 2026) : https://www.someecards.com/lifestyle/relationships/discovered-husbands-secret-while-making-wedding-thank-you-notes/
-
 ### 9. L'enterrement du meilleur ami `[court]`
 - **Pitch** : son meilleur ami meurt. Quelques jours après, sa femme lui avoue qu'elle a couché avec lui pendant presque un an. Et elle insiste pour qu'il aille à l'enterrement.
 - **Faits** : 35 ans, marié depuis plus de huit ans, ami de fac. Après le décès, elle avoue : ça a commencé quand il travaillait tard et qu'elle se sentait seule ; c'était fini depuis des mois. Il ne peut pas « se tenir devant son cercueil et faire comme si tout allait bien ». Elle le trouve cruel : l'ami ne peut plus lui faire de mal, et que va penser la famille ? Sa propre mère lui demande de faire la part des choses. Le récit s'arrête sur sa question : on ne sait pas s'il y est allé (le dire).
@@ -47,6 +41,33 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 - **À préciser** : c'est une vengeance de 1999, pas un conseil.
 - **Source** : r/confession, u/Reasonable_Bag6044, 3 octobre 2026, lue sur Upworthy : https://amplify.upworthy.com/her-college-boyfriend-cheated-on-her-with-her-close-friend-9-months-later-he-emailed-her-6-words-that-revealed-her-silent-revenge-had-worked
 
+### 14. « Juste un high five » `[long]`
+- **Pitch** : elle trouve un travail à sa sœur dans l'entreprise de son mari. Au repas de Noël, elle le voit caresser la main de sa sœur en passant derrière elle.
+- **Faits** : elle a 31 ans, lui 29, huit ans ensemble, trois de mariage. Sa sœur, 28 ans, revient en ville après dix ans d'absence ; il ne l'avait vue que deux fois. Elle demande à son mari de l'aider à entrer dans son entreprise : même service. À Noël, il ne veut d'abord pas venir ; puis longues discussions à deux (« un projet à rendre »), il caresse sa paume et retient ses doigts, dit que c'était « juste un high five », et va manger à la petite table avec elle. Trois semaines plus tard, week-end dans un chalet sans réseau : il avoue. Sentiments depuis juin, liaison depuis octobre. Il n'aime plus sa femme. Divorce ; il lui propose la maison, elle refuse. La sœur se vante en ligne, et la mère trouve leur histoire « mignonne ». Elle coupe les ponts avec ses parents et sa sœur.
+- **Deux camps** : couper les ponts avec ses parents aussi, normal ou trop dur ?
+- **Source** : r/relationships, u/RevolutionaryNoise3, lue sur Someecards (11 juillet 2026) : https://www.someecards.com/lifestyle/relationships/wife-suspects-husband-sister-affair-work-together-update/
+
+### 15. Cinq minutes avant la cérémonie `[court]`
+- **Pitch** : cinq minutes avant le mariage, la demoiselle d'honneur annonce que tout est annulé : le marié vient de surprendre la mariée avec son oncle à lui.
+- **Faits** : racontée par une demoiselle d'honneur. La mariée, 29 ans, a imposé 2 000 dollars de robes, des vacances annulées pour son enterrement de vie de jeune fille, et interdit au marié d'inviter ses amies célibataires. Le jour même, elle fait pleurer tout le monde. Cinq minutes avant, la témoin (la sœur du marié) dit aux filles de partir : il a surpris la mariée avec son oncle, dans une pièce à côté. Ensuite, la mariée réclame 5 000 dollars pour les frais d'annulation. La narratrice refuse et coupe contact.
+- **Deux camps** : tu paies ta part des frais, ou jamais de la vie ?
+- **À éviter** : rien d'explicite (« il la surprend avec son oncle » suffit).
+- **Source** : r/weddingshaming, auteure anonyme, lue dans People repris par Yahoo (22 janvier 2024) : https://sg.news.yahoo.com/couple-wedding-canceled-bride-caught-202849290.html
+
+### 16. Même salle, même date, autre mariée `[long]`
+- **Pitch** : la famille arrive au mariage de John et Rachel. Sur la pancarte : « Mariage de John et Kristen ».
+- **Faits** : racontée 25 ans après par la cousine du marié (45 ans). John trompe sa fiancée Rachel avec un amour de jeunesse ; Rachel l'apprend et rompt. Lui garde la date, la salle, le traiteur, l'orchestre, et épouse l'autre à la place. Il dit que c'était fini depuis un mois ; Rachel, jointe au téléphone pendant la cérémonie, dit deux semaines, et qu'il a refusé d'annuler pour qu'elle récupère son argent. La cousine et une bonne partie de la famille se lèvent et s'en vont. Il ne leur parle plus depuis 25 ans. Sa fille, 23 ans, essaie de renouer.
+- **Deux camps** : tu te lèves et tu pars, ou tu restes par politesse ?
+- **À vérifier avant d'écrire** : le subreddit n'est pas donné par la page (sans doute un fil « AITA ») ; dire « sur Reddit » si on ne le trouve pas.
+- **Source** : lue dans Grazia : https://graziadaily.co.uk/life/real-life/reddit-aita-wedding-thread/
+
+### 17. Le cadeau d'anniversaire `[court]`
+- **Pitch** : dix jours avant son anniversaire, elle trouve un gros paquet « joyeux anniversaire » chez son copain. Dedans, des photos de lui… avec sa sœur.
+- **Faits** : elle a 19 ans, lui 20, un an ensemble ; sa sœur a 20 ans et fête son anniversaire le même mois. Seule chez lui, elle ouvre le paquet : polaroïds où ils s'embrassent, maquillage, et une lettre qui dit à la sœur qu'elle est la seule qu'il veut. Or il lui avait dit que les cadeaux faits main, c'est trop de travail. Confronté, il nie, puis s'excuse quand elle parle des polaroïds. La sœur l'appelle et assume tout. Elle la bloque ; pour lui, elle hésite encore (le dire).
+- **Deux camps** : lequel des deux est le pire, lui ou la sœur ?
+- **À préciser** : tous majeurs.
+- **Source** : r/relationship_advice, auteure anonyme, lue sur Someecards (11 août 2026) : https://www.someecards.com/lifestyle/infidelity/evidence-that-my-bf-is-cheating-with-my-sister/
+
 ## En réserve (source trop faible, ne pas raconter en l'état)
 - **Quatre enfants, quatre pères** : à la mort de sa femme, un homme trouve des lettres d'amour ; le test ADN révèle que leurs quatre enfants ont quatre pères différents, tous du village. Trouvé seulement sur des sites de reprise, sans subreddit ni auteur : https://www.larusworld.com/2026/09/man-finds-out-his-late-wife-had-been.html
 
@@ -61,3 +82,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-27 midi | Marié en ligne : sur ses jeux, son mari se dit marié avec la sœur de sa femme | r/TrueOffMyChest, auteure anonyme (lue dans Newsweek et YourTango, 21 septembre 2022) | 2026-12-27-midi-marie-en-ligne |
 | 2026-12-27 soir | Le pari : son fiancé et sa meilleure amie avaient parié sur son mariage | r/offmychest, u/HoodiexTA (lue sur Someecards, 8 mai 2024, et Bored Panda) | 2026-12-27-soir-le-pari |
 | 2026-12-28 midi | La nuit de noces en famille : chez les beaux-parents, avec ovation à la sortie et drap cousu dans la tapisserie | r/relationship_advice, auteur anonyme, mai 2020 (lue dans LADbible, Distractify et Bored Panda) | 2026-12-28-midi-nuit-de-noces |
+| 2026-12-28 soir | Le dossier « Amis » : en faisant ses cartes de remerciement, elle trouve l'autre femme dans l'ordinateur de son mari | r/CharlotteDobreYouTube, auteure anonyme (lue sur Someecards, 17 avril 2026, et Bored Panda) | 2026-12-28-soir-dossier-amis |
