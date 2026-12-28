@@ -1,0 +1,110 @@
+{
+  "slug": "2026-12-28-midi-nuit-de-noces",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/relationship_advice, auteur anonyme, mai 2020",
+    "lue_dans": "https://www.ladbible.com/community/weird/reddit-wedding-night-ritual-bride-groom-family-244341-20240217",
+    "verifiee": false,
+    "invente": [
+      "prénoms Paul et Lise",
+      "apparence de tous les personnages",
+      "décors (réception d'hôtel, couloir à gradins, atelier de couture, jardin aux draps)",
+      "textes vus à l'écran",
+      "prénoms et années brodés sur la tapisserie"
+    ]
+  },
+  "title": "Sa nuit de noces : chez ses beaux-parents, la famille derrière la porte",
+  "caption": "Sa fiancée lui explique la tradition : la nuit de noces se passe chez ses parents, et la famille attend dehors. Toi, tu fais semblant, ou tu pars ? 🚪 Histoire racontée sur Reddit (r/relationship_advice), récit non vérifié, prénoms inventés. #storytime #reddit #couple #mariage",
+  "sources": [
+    "https://www.ladbible.com/community/weird/reddit-wedding-night-ritual-bride-groom-family-244341-20240217",
+    "https://www.distractify.com/p/sex-ritual-wedding-night-aita"
+  ],
+  "pause": 0.42,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Ta nuit de noces, tu la passes dans la chambre de tes beaux-parents. Et derrière la porte, toute la famille attend… pour applaudir.",
+    "[calm] Paul prépare son mariage. Sa fiancée lui dit : « La suite nuptiale, pas tout de suite. » Il demande pourquoi.",
+    "[tense] Elle finit par avouer. Dans sa famille, la première nuit se passe chez ses parents. Tout le monde attend dehors. Et quand les mariés sortent, c'est l'ovation.",
+    "Et après, il y a le drap. [whispering] On en découpe un morceau… [intense] et on le coud dans une immense tapisserie. Celle de la belle-mère.",
+    "[calm] Paul refuse. Alors sa fiancée propose : « On n'a qu'à faire semblant. » Et là, la belle-mère lui écrit : « Tu ne comprends pas l'importance de la famille. » Sa tradition est plus vieille que lui.",
+    "L'histoire s'arrête là. On ne sait pas s'ils se sont mariés. [serious] Et toi… tu fais semblant, ou tu pars ?"
+  ],
+  "actes": [
+    [
+      0,
+      "tension"
+    ],
+    [
+      3.8,
+      "silence"
+    ],
+    [
+      4.3,
+      "malice"
+    ],
+    [
+      5.7,
+      "sourire"
+    ],
+    [
+      6.9,
+      "malice"
+    ],
+    [
+      12.0,
+      "tension"
+    ],
+    [
+      14.0,
+      "malice"
+    ],
+    [
+      18.1,
+      "silence"
+    ],
+    [
+      18.9,
+      "sourire"
+    ],
+    [
+      20.4,
+      "tension"
+    ],
+    [
+      22.8,
+      "silence"
+    ],
+    [
+      23.6,
+      "course"
+    ],
+    [
+      27.1,
+      "tension"
+    ],
+    [
+      28.8,
+      "malice"
+    ],
+    [
+      31.8,
+      "silence"
+    ],
+    [
+      32.4,
+      "tension"
+    ],
+    [
+      36.4,
+      "silence"
+    ],
+    [
+      37.0,
+      "malice"
+    ],
+    [
+      38.8,
+      "tension"
+    ]
+  ]
+}

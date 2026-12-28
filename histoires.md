@@ -8,13 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 7. La nuit de noces en famille `[court]`
-- **Pitch** : sa fiancée lui explique la tradition : la nuit de noces, c'est chez ses parents. Et la famille attend derrière la porte.
-- **Faits** : il a 23 ans, ils préparent le mariage. Elle dit qu'ils n'auront pas besoin de suite nuptiale tout de suite. Pourquoi ? La première nuit se passe dans la chambre de ses parents, pendant que la famille attend dehors pour applaudir. Ensuite, on découpe un morceau du drap, cousu dans une tapisserie que garde la belle-mère. Il refuse. Elle propose de faire semblant. La belle-mère lui écrit qu'il ne comprend pas l'importance de la famille. Le récit s'arrête là : on ne sait pas s'ils se sont mariés (le dire).
-- **Deux camps** : tu fais semblant pour avoir la paix, ou tu pars ?
-- **Images** : tapisserie rapiécée, famille l'oreille collée à la porte, rien d'autre. Rien d'explicite.
-- **Source** : Reddit, 2020, lue dans LADbible (17 février 2024) : https://www.ladbible.com/community/weird/reddit-wedding-night-ritual-bride-groom-family-244341-20240217
-
 ### 8. Les cartes de remerciement `[long]`
 - **Pitch** : elle prépare les cartes de remerciement du mariage sur l'ordinateur de son mari, et tombe sur un dossier nommé « Amis ».
 - **Faits** : presque 8 ans ensemble. Vers la quatrième année, il avoue avoir embrassé une collègue ; il jure qu'elle a déménagé et refuse d'en dire plus. Cet été-là, il part en stage dans un parc national. Au mariage d'amis, on présente à la narratrice une ancienne collègue : c'est elle ; la mariée du jour lâche des piques sur les briseuses de ménage. Après leur propre mariage, elle ouvre le dossier « Amis » : lui et la collègue, en kayak, à la pêche, en camping, aux dates du stage. Elle le réveille en pleine nuit : il explose, la traite de jalouse, dort dans la chambre d'amis. Elle écrit à la mariée, qui répond : elle les avait surpris sur le parking du travail et lui avait fait promettre de tout avouer. Elle propose même de témoigner. Rendez-vous dans un parc : elle le laisse mentir une dernière fois, puis annonce le divorce. Elle garde le chien.
@@ -67,3 +60,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-26 soir | Triple trahison : le test ADN dit que son mari est le père, et qu'elle n'est pas la mère | r/AITAH, u/ThrowRA-3xbetrayal (lue sur Someecards, 9 mars 2026, et Upworthy) | 2026-12-26-soir-triple-trahison |
 | 2026-12-27 midi | Marié en ligne : sur ses jeux, son mari se dit marié avec la sœur de sa femme | r/TrueOffMyChest, auteure anonyme (lue dans Newsweek et YourTango, 21 septembre 2022) | 2026-12-27-midi-marie-en-ligne |
 | 2026-12-27 soir | Le pari : son fiancé et sa meilleure amie avaient parié sur son mariage | r/offmychest, u/HoodiexTA (lue sur Someecards, 8 mai 2024, et Bored Panda) | 2026-12-27-soir-le-pari |
+| 2026-12-28 midi | La nuit de noces en famille : chez les beaux-parents, avec ovation à la sortie et drap cousu dans la tapisserie | r/relationship_advice, auteur anonyme, mai 2020 (lue dans LADbible, Distractify et Bored Panda) | 2026-12-28-midi-nuit-de-noces |

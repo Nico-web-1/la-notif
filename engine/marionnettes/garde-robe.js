@@ -89,4 +89,10 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     balai(T, o) { T.forme(P('M-5,-120 h10 v196 h-10Z'), '#d99a5c', (c) => volume(c, -5, -120, 5, 76, 1), { ep: 3.6 }); T.forme(P('M-16,72 h32 l14,58 q-30,10 -60,0Z'), o.couleur || '#ffcf3a', (c) => { volume(c, -30, 72, 30, 136, 1); c.strokeStyle = rgba(TR, 0.5); c.lineWidth = 2.6; c.stroke(P('M-10,84 L-16,130 M0,84 V132 M10,84 L16,130')); }, { ep: 3.6 }); },
     jeton(T, o) { T.forme(P('M0,-26 a28,28 0 1 1 -0.1,0Z'), o.couleur || '#e2343f', (c) => { c.strokeStyle = '#fff6e0'; c.lineWidth = 9; c.setLineDash([11, 11]); c.beginPath(); c.arc(0, 2, 24, 0, 7); c.stroke(); c.setLineDash([]); c.fillStyle = '#fff6e0'; c.beginPath(); c.arc(0, 2, 16, 0, 7); c.fill(); mention(c, o.mot || 'PARI', 0, 3, 12, TR, 28); }); },
   });
+  // ajouts du 28 décembre 2026 : grands ciseaux de couture, main en mousse de supporter, seau de pop-corn
+  Object.assign(OBJETS, {
+    ciseaux(T, o) { const k = o.ouvre ?? 0.5; for (const s of [-1, 1]) { T.push(); T.rot(s * (4 + 16 * k)); T.forme(P(`M${-s * 7},14 L${s * 5},14 L${s * 2},96 Q0,106 ${-s * 3},92Z`), '#dfe6ee', (c) => volume(c, -10, 14, 10, 104, 0.8), { ep: 3.4 }); T.pop(); T.push(); T.rot(-s * (4 + 16 * k)); T.forme(P(`M${s * 12},-30 a15,20 0 1 1 -0.1,0Z M${s * 12},-20 a7,11 0 1 0 0.1,0Z`), o.couleur || '#ffb52e', null, { ep: 3.4 }); T.pop(); } T.forme(P('M0,6 a7,7 0 1 1 -0.1,0Z'), '#ffcf5a', null, { ep: 3 }); },
+    mousse(T, o) { T.forme(P('M-30,54 L-34,4 Q-36,-14 -20,-14 L-16,-14 L-16,-74 Q-6,-92 6,-74 L8,-18 Q38,-22 38,2 L32,54 Q0,62 -30,54Z'), o.couleur || '#ffcf3a', (c) => { volume(c, -36, -90, 38, 60, 1); c.strokeStyle = rgba(TR, 0.55); c.lineWidth = 3; c.stroke(P('M8,-18 V4 M22,-16 V4')); mention(c, o.mot || 'BRAVO', 0, 28, 19, TR, 56); }); },
+    popcorn(T, o) { for (const [x, y] of [[-18, -28], [0, -36], [18, -28], [-9, -22], [10, -22]]) T.forme(P(nuage(x, y, 10, 10, 6, 6) + 'Z'), '#fff3c4', null, { ep: 3 }); T.forme(P('M-28,-20 H28 L20,38 H-20Z'), '#fffaf0', (c) => { c.fillStyle = o.couleur || '#2f7fd0'; for (const x of [-26, -6, 14]) c.fillRect(x, -22, 10, 64); volume(c, -28, -20, 28, 38, 0.9); }); },
+  });
 }
