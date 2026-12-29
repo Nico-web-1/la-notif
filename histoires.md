@@ -8,12 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 9. L'enterrement du meilleur ami `[court]`
-- **Pitch** : son meilleur ami meurt. Quelques jours après, sa femme lui avoue qu'elle a couché avec lui pendant presque un an. Et elle insiste pour qu'il aille à l'enterrement.
-- **Faits** : 35 ans, marié depuis plus de huit ans, ami de fac. Après le décès, elle avoue : ça a commencé quand il travaillait tard et qu'elle se sentait seule ; c'était fini depuis des mois. Il ne peut pas « se tenir devant son cercueil et faire comme si tout allait bien ». Elle le trouve cruel : l'ami ne peut plus lui faire de mal, et que va penser la famille ? Sa propre mère lui demande de faire la part des choses. Le récit s'arrête sur sa question : on ne sait pas s'il y est allé (le dire).
-- **Deux camps** : tu y vas ou pas ?
-- **Source** : r/AmITheJerk, u/nebulafizz, 30 novembre 2026, lue dans le Daily Dot : https://dailydot.com/man-asks-if-hes-wrong-to-skip-his-best-friends-funeral-after-his-wife-admitted-to-an-affair-with-him
-
 ### 10. Le stylo `[long]`
 - **Pitch** : à la fête du bureau, chez le patron, quelqu'un ouvre la mauvaise porte. Dedans : le patron et la meilleure amie de sa femme.
 - **Faits** : fête chez le patron pour un gros contrat. La personne qui raconte descend aux toilettes du sous-sol et tombe sur eux. Elle s'enfuit à pied, prend un VTC. Elle écrit aux RH, qui minimisent. Au déjeuner d'équipe, elle fait semblant de ne se souvenir de rien et complimente le repas. La maîtresse la coince aux toilettes : personne ne te croira, le patron fait ce que je veux. Sauf qu'elle a acheté un stylo enregistreur, oublié dans sa poche de chemise : tout est enregistré. La rumeur monte, les RH paniquent. Un collègue avoue les avoir surpris lui aussi. Et la femme du patron lui écrit : elle s'excuse pour son mari et sa meilleure amie, elle divorce.
@@ -83,3 +77,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-27 soir | Le pari : son fiancé et sa meilleure amie avaient parié sur son mariage | r/offmychest, u/HoodiexTA (lue sur Someecards, 8 mai 2024, et Bored Panda) | 2026-12-27-soir-le-pari |
 | 2026-12-28 midi | La nuit de noces en famille : chez les beaux-parents, avec ovation à la sortie et drap cousu dans la tapisserie | r/relationship_advice, auteur anonyme, mai 2020 (lue dans LADbible, Distractify et Bored Panda) | 2026-12-28-midi-nuit-de-noces |
 | 2026-12-28 soir | Le dossier « Amis » : en faisant ses cartes de remerciement, elle trouve l'autre femme dans l'ordinateur de son mari | r/CharlotteDobreYouTube, auteure anonyme (lue sur Someecards, 17 avril 2026, et Bored Panda) | 2026-12-28-soir-dossier-amis |
+| 2026-12-29 midi | L'enterrement du meilleur ami : sa femme avoue presque un an de liaison avec le mort et insiste pour qu'il y aille | r/AmITheJerk, u/nebulafizz, 30 novembre 2026 (lue dans le Daily Dot et Attack of the Fanboy) | 2026-12-29-midi-enterrement-ami |

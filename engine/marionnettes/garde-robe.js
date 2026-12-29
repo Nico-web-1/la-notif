@@ -95,4 +95,8 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     mousse(T, o) { T.forme(P('M-30,54 L-34,4 Q-36,-14 -20,-14 L-16,-14 L-16,-74 Q-6,-92 6,-74 L8,-18 Q38,-22 38,2 L32,54 Q0,62 -30,54Z'), o.couleur || '#ffcf3a', (c) => { volume(c, -36, -90, 38, 60, 1); c.strokeStyle = rgba(TR, 0.55); c.lineWidth = 3; c.stroke(P('M8,-18 V4 M22,-16 V4')); mention(c, o.mot || 'BRAVO', 0, 28, 19, TR, 56); }); },
     popcorn(T, o) { for (const [x, y] of [[-18, -28], [0, -36], [18, -28], [-9, -22], [10, -22]]) T.forme(P(nuage(x, y, 10, 10, 6, 6) + 'Z'), '#fff3c4', null, { ep: 3 }); T.forme(P('M-28,-20 H28 L20,38 H-20Z'), '#fffaf0', (c) => { c.fillStyle = o.couleur || '#2f7fd0'; for (const x of [-26, -6, 14]) c.fillRect(x, -22, 10, 64); volume(c, -28, -20, 28, 38, 0.9); }); },
   });
+  // ajout du 29 décembre 2026 : jumelles de théâtre
+  Object.assign(OBJETS, {
+    jumelles(T, o) { for (const s of [-1, 1]) T.forme(P(`M${s * 34 - 24},-22 h48 l5,44 h-58Z`), o.couleur || '#ffc23a', (c) => { volume(c, s * 34 - 30, -24, s * 34 + 30, 24, 1); }); T.trait((c) => { for (const s of [-1, 1]) { c.fillStyle = '#241a34'; c.beginPath(); c.arc(s * 34, 0, 18, 0, 7); c.fill(); c.strokeStyle = TR; c.lineWidth = 3.4; c.stroke(); c.fillStyle = '#9fe0f0'; c.beginPath(); c.arc(s * 34 - 5, -5, 6, 0, 7); c.fill(); } }); T.forme(P('M-10,-8 h20 v14 h-20Z'), '#8a5a1c', null, { ep: 3.4 }); },
+  });
 }

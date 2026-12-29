@@ -1,0 +1,32 @@
+{
+  "slug": "2026-12-29-midi-enterrement-ami",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/AmITheJerk, u/nebulafizz, 30 novembre 2026",
+    "lue_dans": "https://dailydot.com/man-asks-if-hes-wrong-to-skip-his-best-friends-funeral-after-his-wife-admitted-to-an-affair-with-him",
+    "verifiee": false,
+    "invente": [
+      "prénoms Victor et Bruno",
+      "apparence de tous les personnages",
+      "décors (pressing, photomaton du métro, tours la nuit, petit théâtre)",
+      "textes vus à l'écran"
+    ]
+  },
+  "title": "Son meilleur ami meurt… et sa femme avoue qu'elle couchait avec lui",
+  "caption": "Sa femme et son meilleur ami, pendant presque un an. Et elle insiste pour qu'il aille à l'enterrement. Toi, tu y vas : oui, ou non ? 🖤 Histoire racontée par u/nebulafizz sur Reddit (r/AmITheJerk), récit non vérifié, prénoms inventés. #storytime #reddit #couple #trahison",
+  "sources": [
+    "https://dailydot.com/man-asks-if-hes-wrong-to-skip-his-best-friends-funeral-after-his-wife-admitted-to-an-affair-with-him",
+    "https://attackofthefanboy.com/social-media/a-man-says-his-wife-confessed-to-cheating-with-his-best-friend-for-almost-a-year-weeks-after-the-friend-died-then-she-told-him-to-go-to-the-funeral/"
+  ],
+  "pause": 0.42,
+  "queue": 1.1,
+  "texte": [
+    "[intense] Ton meilleur ami vient de mourir. Et là, ta femme t'avoue qu'elle a couché avec lui. Pendant presque un an. Et elle insiste… pour que tu ailles à son enterrement.",
+    "[calm] Victor et Bruno se connaissent depuis la fac. Pour Victor, Bruno, c'est la famille. Puis Bruno meurt. [whispering] Et là… sa femme avoue tout.",
+    "[tense] Ça a commencé quand Victor travaillait tard. Elle se sentait seule. Elle jure que c'était fini depuis des mois.",
+    "[calm] Victor refuse d'aller à l'enterrement. Rester devant le cercueil, et faire comme si tout allait bien ? Impossible. Sa femme le traite de cruel. [intense] « Il ne peut plus te faire de mal. » Et puis, que va penser la famille de Bruno ?",
+    "[calm] Même la mère de Victor s'y met : la trahison, c'est une chose. L'enterrement, c'en est une autre.",
+    "L'histoire s'arrête là. On ne sait pas s'il y est allé. [serious] Et toi… tu y vas, ou pas ?"
+  ],
+  "actes": [[0, "tension"], [3.1, "silence"], [3.6, "malice"], [5.8, "tension"], [8.4, "sourire"], [13.3, "silence"], [14.4, "tension"], [20.4, "malice"], [21.6, "tension"], [24.7, "sourire"], [26.0, "silence"], [26.7, "malice"], [28.3, "tension"], [31.7, "silence"], [32.3, "malice"], [37.2, "tension"], [39.4, "silence"], [40.2, "malice"]]
+}
