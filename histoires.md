@@ -1,74 +1,93 @@
-# Histoires à raconter
+# Légendes à raconter
 
 Elles passent AVANT toute recherche. La tâche de **midi** prend la première marquée `[court]`, celle du **soir** la première marquée `[long]` (s'il n'y en a plus de ce type, la première de la liste, à la longueur du créneau).
-Nicolas peut déposer ici ses histoires (ou les coller dans une conversation, et Claude les ajoute en tête de liste). **Il faut le TEXTE (copié-collé) ou des captures : Reddit est fermé aux outils de Claude, un lien seul ne suffit pas.**
+Nicolas peut déposer ici ses légendes (ou les coller dans une conversation, et Claude les ajoute en tête de liste).
 
-Chaque fiche donne les FAITS du récit, dans l'ordre. Ils ne changent pas ; ce qui n'y est pas ne s'affirme pas. Prénoms, visages et décors sont à inventer. Relire la page source avant d'écrire. Une accroche « validée par Nicolas » se reprend telle quelle ; seules les indications de jeu entre crochets et les `|` s'ajoutent. Aucun de ces récits n'est vérifié : la légende le dit toujours.
-Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des trucs croustillants, des histoires amoureuses, vraiment hardcore, des histoires de fou ».
+Chaque fiche donne les FAITS de la légende, dans l'ordre. Ils ne changent pas ; ce qui n'y est pas ne s'affirme pas. Visages, décors, lumière et mise en scène sont à inventer. Relire la page source avant d'écrire.
+Réserve constituée le 29 décembre 2026 après la demande de Nicolas : « des légendes qui font peur : des fantômes, des monstres… une ambiance glaçante dans chaque vidéo ».
+`ambiance` = fond sonore à mettre dans `episode.json` (`vent`, `marais`, `pluie`, `foret`, `maison`).
 
 ## À faire
 
-### 11. La languette `[court]`
-- **Pitch** : devant plus de vingt personnes, il pose un genou à terre. Dans l'écrin, une languette de canette.
-- **Faits** : elle a 40 ans, lui 38, et il enchaîne les blagues lourdes ; elle lui a déjà dit d'arrêter. Anniversaire de monsieur, chez sa mère. Silence dans la pièce, il s'agenouille. Elle est coincée : dire oui par pression, ou être humiliée. Elle demande à voir la boîte. Il hésite, ouvre : une languette de canette. Elle vide son sac devant tout le monde et le quitte sur-le-champ. Une demi-heure de marche pour trouver un VTC, les cousins derrière elle. Elle explique ensuite pourquoi sur Facebook. La famille est partagée.
-- **Deux camps** : rupture justifiée, ou elle n'a pas d'humour ?
-- **Source** : r/AITAH, u/Secret-Assistance225, 7 700 votes, lue dans Newsweek (7 mars 2025) : https://www.newsweek.com/woman-dumps-boyfriend-after-fake-proposal-reddit-2041057
+### L1. La femme des neiges `[long]` (ambiance : vent)
+- **Pitch** : une femme en blanc souffle sur ton compagnon endormi. Il meurt gelé. Elle te laisse vivre, à une condition.
+- **Faits** : Japon, province de Musashi. Deux bûcherons, un vieux (Mosaku) et son apprenti de 18 ans (Minokichi), pris par une tempête de neige, s'abritent dans une petite cabane sans feu. Le jeune se réveille : la porte est forcée, une femme tout en blanc est penchée sur le vieux et souffle sur lui, son souffle ressemble à une fumée blanche. Elle se penche sur lui : elle l'épargne parce qu'il est jeune, mais s'il en parle à quiconque, même à sa mère, elle le saura et le tuera. Au matin, le vieux est mort gelé. Il se tait. L'hiver suivant, il rencontre O-Yuki, une grande jeune femme qui voyage seule ; elle reste, ils se marient, ils ont des enfants ; les années passent et elle ne vieillit pas. Un soir, à la lampe, il dit qu'elle ressemble à une femme qu'il a vue une nuit, et raconte. Elle : « C'était moi. » Elle l'épargne pour les enfants, lui ordonne d'en prendre soin, devient brume blanche et sort par le trou à fumée. Jamais revue.
+- **Dernière question** : tu aurais gardé le secret toute ta vie ?
+- **À éviter** : montrer les enfants (les mentionner suffit).
+- **Source** : Lafcadio Hearn, « Yuki-Onna », Kwaidan (1904), domaine public : https://www.gutenberg.org/cache/epub/1210/pg1210.txt
 
-### 12. « Fais attention à elle » `[long]`
-- **Pitch** : elle est enceinte de huit semaines quand elle découvre avec qui son mari la trompe : la fille qui la harcelait à l'école.
-- **Faits** : 28 ans, mariée depuis deux ans. Un message s'affiche pendant qu'il est sous la douche. Elle lit la conversation pendant deux semaines en réinstallant l'application en cachette : l'autre pose sans arrêt des questions sur elle. Son mari ne sait pas qui est cette femme pour elle. Elle décide de partir sans donner la raison, pour ne pas leur offrir ce plaisir. Une amie vient la chercher. Le lendemain, il débarque, pas rasé, et demande un petit-déjeuner. Elle lui annonce la grossesse : elle garde le bébé, il n'est obligé à rien. Le téléphone de son mari s'allume : c'est l'autre. Elle dit qu'elle sait très bien qui c'est, raconte ce qu'elle a subi, et lâche : « fais attention à elle ». Divorce demandé.
-- **Deux camps** : partir sans dire pourquoi, classe ou erreur ?
-- **À éviter** : scènes d'école ou de harcèlement entre mineurs (une phrase suffit).
-- **Source** : r/relationship_advice, lue sur Someecards (21 juillet 2026) : https://www.someecards.com/lifestyle/infidelity/my-husband-is-having-an-affair-with-my-school-bully/
+### L2. La faux de l'Ankou `[court]` (ambiance : vent)
+- **Pitch** : la nuit de Noël, un homme au grand chapeau lui demande de réparer sa faux. Elle est montée à l'envers.
+- **Faits** : Bretagne, à Ploumilliau. Fanch, forgeron, travaille tard la veille de Noël ; sa femme est à la messe de minuit ; elle lui avait dit de ne plus travailler à l'Élévation. Il n'entend pas les cloches. La porte s'ouvre : un grand homme un peu voûté, large chapeau de feutre. La cloche de l'Élévation a sonné depuis plus d'un quart d'heure. Il demande juste de river un clou à sa faux. Le tranchant est tourné vers l'extérieur ; Fanch le remarque, l'homme refuse qu'on change : « Il y a faux et faux. » La réparation faite, il refuse de payer en argent et donne « un bon avertissement » : va te coucher, pense à ta fin, envoie chercher un prêtre, c'était ton dernier travail. Fanch meurt au chant du coq, « pour avoir forgé la faux de l'Ankou ».
+- **Dernière question** : à minuit, quelqu'un frappe chez toi : tu ouvres ?
+- **Source** : Anatole Le Braz, La Légende de la mort, texte publié ici : https://armanel.e-monsite.com/pages/textes-integraux/l-ankou-et-le-forgeron.html
 
-### 13. Six mots `[court]`
-- **Pitch** : il l'a trompée avec une amie. Elle n'a rien dit. Neuf mois plus tard, elle reçoit un e-mail de six mots.
-- **Faits** : 1999, à la fac. Elle part en vacances et refuse toutes les occasions. À son retour, il avoue : il a cru qu'elle le tromperait en premier. Elle travaille dans une grande bibliothèque. Un soir, avec une copine, elle ramasse des centaines de cartes d'abonnement dans les magazines et les remplit au nom et à l'adresse de son ex, option « payer plus tard ». Elles traversent l'État en voiture pour les poster. Elle ne lui reparle jamais. Neuf mois après, il lui écrit, en substance : arrête d'envoyer ces merdes chez moi.
-- **Deux camps** : génial, ou elle est allée trop loin ?
-- **À préciser** : c'est une vengeance de 1999, pas un conseil.
-- **Source** : r/confession, u/Reasonable_Bag6044, 3 octobre 2026, lue sur Upworthy : https://amplify.upworthy.com/her-college-boyfriend-cheated-on-her-with-her-close-friend-9-months-later-he-emailed-her-6-words-that-revealed-her-silent-revenge-had-worked
+### L3. Celle qui lavait la nuit `[long]` (ambiance : marais)
+- **Pitch** : elle lave son linge au clair de lune. Une inconnue propose de l'aider. Il ne fallait pas dire oui.
+- **Faits** : Bretagne. Un samedi soir, Fanta, journalière, lave à la rivière pour que le linge sèche avant la messe ; elle frappe fort avec son battoir. Une femme mince arrive, portant sans effort un lourd paquet de linge, lui reproche de prendre sa place la nuit, puis propose de l'aider. Elles lavent ensemble. Fanta dit qu'elle n'a pas soupé ; l'autre lui conseille de rentrer manger et promet de rapporter le linge. Son mari comprend : c'est une « femme de nuit ». Consignes : ranger l'âtre, suspendre le trépied, balayer, poser le balai la tête en bas, jeter l'eau de ses pieds sur le seuil, se coucher vite. Elle obéit. On frappe trois fois. Personne ne répond. Un grand vent se lève ; la femme appelle le trépied, le balai, puis l'eau pour qu'ils lui ouvrent : chacun refuse. Elle repart en maugréant.
+- **Dernière question** : la nuit, quelqu'un propose de t'aider : tu dis oui ?
+- **Source** : Anatole Le Braz, « Celle qui lavait la nuit » (conté à Plougastel-Daoulas en 1890) : https://www.breizh-info.com/2026/03/17/257761/la-legende-de-la-mort-anatole-le-braz-racontee-chaque-jour-sur-breizh-info-com-celle-qui-lavait-la-nuit/
 
-### 14. « Juste un high five » `[long]`
-- **Pitch** : elle trouve un travail à sa sœur dans l'entreprise de son mari. Au repas de Noël, elle le voit caresser la main de sa sœur en passant derrière elle.
-- **Faits** : elle a 31 ans, lui 29, huit ans ensemble, trois de mariage. Sa sœur, 28 ans, revient en ville après dix ans d'absence ; il ne l'avait vue que deux fois. Elle demande à son mari de l'aider à entrer dans son entreprise : même service. À Noël, il ne veut d'abord pas venir ; puis longues discussions à deux (« un projet à rendre »), il caresse sa paume et retient ses doigts, dit que c'était « juste un high five », et va manger à la petite table avec elle. Trois semaines plus tard, week-end dans un chalet sans réseau : il avoue. Sentiments depuis juin, liaison depuis octobre. Il n'aime plus sa femme. Divorce ; il lui propose la maison, elle refuse. La sœur se vante en ligne, et la mère trouve leur histoire « mignonne ». Elle coupe les ponts avec ses parents et sa sœur.
-- **Deux camps** : couper les ponts avec ses parents aussi, normal ou trop dur ?
-- **Source** : r/relationships, u/RevolutionaryNoise3, lue sur Someecards (11 juillet 2026) : https://www.someecards.com/lifestyle/relationships/wife-suspects-husband-sister-affair-work-together-update/
+### L4. L'auto-stoppeuse du virage `[court]` (ambiance : pluie)
+- **Pitch** : quatre amis prennent une femme en stop à minuit. Au virage, elle hurle. Puis la banquette est vide.
+- **Faits** : Palavas-les-Flots, 20 mai 1981, vers minuit. Quatre amis rentrent de la mer et prennent une auto-stoppeuse près du pont des Quatre-Canaux. Elle ne parle pas, monte à l'arrière. Soudain : « Attention au virage, attention au virage ! » Le conducteur ralentit et passe. Les deux passagers arrière hurlent : elle a disparu.
+- **À dire** : « c'est ce qu'ils ont raconté », récit non vérifié. **À éviter** : âge des quatre, boisson.
+- **Dernière question** : tu t'arrêtes, toi, à minuit ?
+- **Source** : https://moonmausoleum.com/the-hitchhiking-woman-in-white-in-palavas-les-flots/?amp=1
 
-### 15. Cinq minutes avant la cérémonie `[court]`
-- **Pitch** : cinq minutes avant le mariage, la demoiselle d'honneur annonce que tout est annulé : le marié vient de surprendre la mariée avec son oncle à lui.
-- **Faits** : racontée par une demoiselle d'honneur. La mariée, 29 ans, a imposé 2 000 dollars de robes, des vacances annulées pour son enterrement de vie de jeune fille, et interdit au marié d'inviter ses amies célibataires. Le jour même, elle fait pleurer tout le monde. Cinq minutes avant, la témoin (la sœur du marié) dit aux filles de partir : il a surpris la mariée avec son oncle, dans une pièce à côté. Ensuite, la mariée réclame 5 000 dollars pour les frais d'annulation. La narratrice refuse et coupe contact.
-- **Deux camps** : tu paies ta part des frais, ou jamais de la vie ?
-- **À éviter** : rien d'explicite (« il la surprend avec son oncle » suffit).
-- **Source** : r/weddingshaming, auteure anonyme, lue dans People repris par Yahoo (22 janvier 2024) : https://sg.news.yahoo.com/couple-wedding-canceled-bride-caught-202849290.html
+### L5. Apparition `[long]` (ambiance : maison)
+- **Pitch** : dans une chambre fermée à clé, une femme en blanc lui tend un peigne : « Peignez-moi. »
+- **Faits** : un vieux marquis raconte. À Rouen, il retrouve un ami brisé par la mort de sa jeune femme. L'ami lui demande d'aller chercher des papiers dans la chambre fermée de la défunte, au château, lui donne les clés, le prie de ne pas les lire. Le vieux serviteur ne veut pas le laisser entrer. Pièce noire ; il ouvre le secrétaire ; il sent quelqu'un derrière lui. Une grande femme en blanc lui demande de peigner ses longs cheveux noirs avec un peigne d'écaille : cela la guérira. Il le fait. Puis elle s'enfuit par une porte qu'il retrouve fermée. Il galope jusqu'à Rouen. Sur ses vêtements : de longs cheveux noirs. L'ami a disparu ; l'enquête ne trouve ni lui ni aucune femme au château.
+- **Dernière question** : tu serais entré dans cette chambre ?
+- **À éviter** : les idées noires de l'ami.
+- **Source** : Maupassant, « Apparition » (1883) : https://americanliterature.com/author/guy-de-maupassant/short-story/the-apparition
 
-### 16. Même salle, même date, autre mariée `[long]`
-- **Pitch** : la famille arrive au mariage de John et Rachel. Sur la pancarte : « Mariage de John et Kristen ».
-- **Faits** : racontée 25 ans après par la cousine du marié (45 ans). John trompe sa fiancée Rachel avec un amour de jeunesse ; Rachel l'apprend et rompt. Lui garde la date, la salle, le traiteur, l'orchestre, et épouse l'autre à la place. Il dit que c'était fini depuis un mois ; Rachel, jointe au téléphone pendant la cérémonie, dit deux semaines, et qu'il a refusé d'annuler pour qu'elle récupère son argent. La cousine et une bonne partie de la famille se lèvent et s'en vont. Il ne leur parle plus depuis 25 ans. Sa fille, 23 ans, essaie de renouer.
-- **Deux camps** : tu te lèves et tu pars, ou tu restes par politesse ?
-- **À vérifier avant d'écrire** : le subreddit n'est pas donné par la page (sans doute un fil « AITA ») ; dire « sur Reddit » si on ne le trouve pas.
-- **Source** : lue dans Grazia : https://graziadaily.co.uk/life/real-life/reddit-aita-wedding-thread/
+### L6. La passagère qui pèse de plus en plus lourd `[court]` (ambiance : marais)
+- **Pitch** : une femme qui boite te demande de la porter de l'autre côté de la rivière. À chaque pas, elle pèse plus lourd.
+- **Faits** : Bretagne. Un vieil homme de Plestin rencontre au bord du Douron une femme : c'est la Peste. Elle boite mais va aussi vite que le vent, et ne peut pas traverser une rivière sans qu'on la porte. Elle vient de dépeupler Lanmeur et va vers Lannion. Il la porte ; à chaque pas elle est plus lourde. Épuisé, il menace de la lâcher au milieu du courant. Elle le supplie de la ramener d'où ils sont partis. Il le fait : Lannion est épargnée. S'il l'avait lâchée au milieu, le monde en aurait été débarrassé pour toujours.
+- **Dernière question** : tu la ramènes, ou tu la lâches ?
+- **Source** : Anatole Le Braz, La Légende de la mort, « L'Ankou » : https://www.breizh-info.com/2026/01/20/255707/la-legende-de-la-mort-anatole-le-braz-racontee-chaque-jour-sur-breizh-info-com-lankou/
 
-### 17. Le cadeau d'anniversaire `[court]`
-- **Pitch** : dix jours avant son anniversaire, elle trouve un gros paquet « joyeux anniversaire » chez son copain. Dedans, des photos de lui… avec sa sœur.
-- **Faits** : elle a 19 ans, lui 20, un an ensemble ; sa sœur a 20 ans et fête son anniversaire le même mois. Seule chez lui, elle ouvre le paquet : polaroïds où ils s'embrassent, maquillage, et une lettre qui dit à la sœur qu'elle est la seule qu'il veut. Or il lui avait dit que les cadeaux faits main, c'est trop de travail. Confronté, il nie, puis s'excuse quand elle parle des polaroïds. La sœur l'appelle et assume tout. Elle la bloque ; pour lui, elle hésite encore (le dire).
-- **Deux camps** : lequel des deux est le pire, lui ou la sœur ?
-- **À préciser** : tous majeurs.
-- **Source** : r/relationship_advice, auteure anonyme, lue sur Someecards (11 août 2026) : https://www.someecards.com/lifestyle/infidelity/evidence-that-my-bf-is-cheating-with-my-sister/
+### L7. Les yeux de Glám `[long]` (ambiance : vent)
+- **Pitch** : il a vaincu le revenant. Mais il a croisé ses yeux sous la lune, et il n'a plus jamais pu rester seul dans le noir.
+- **Faits** : saga islandaise. Une ferme est hantée par Glám, un mort revenu. Grettir, l'homme le plus fort, attend la nuit dans la salle, enroulé dans une couverture. Une tête énorme paraît à la porte. Glám tire trois fois la couverture, ils la déchirent. Lutte, les bancs volent, Glám veut le traîner dehors. Ils passent la porte, le toit éclate, Glám tombe à la renverse. Un nuage quitte la lune : Glám la regarde avec ses yeux. Grettir dira que c'est la seule vue qui l'ait terrifié. Glám le maudit : tu ne deviendras jamais plus fort, tu vivras seul et hors-la-loi, et tu verras toujours mes yeux. Grettir l'achève ; on brûle le corps et on enterre les cendres loin de tout. Depuis, il ne peut plus aller seul dans le noir.
+- **Dernière question** : qui a gagné, lui ou le mort ?
+- **Source** : Saga de Grettir, chapitre sur Glám : https://sacred-texts.com/neu/gre/gre40.htm
 
-## En réserve (source trop faible, ne pas raconter en l'état)
-- **Quatre enfants, quatre pères** : à la mort de sa femme, un homme trouve des lettres d'amour ; le test ADN révèle que leurs quatre enfants ont quatre pères différents, tous du village. Trouvé seulement sur des sites de reprise, sans subreddit ni auteur : https://www.larusworld.com/2026/09/man-finds-out-his-late-wife-had-been.html
+### L8. Le peigne de la banshee `[court]` (ambiance : vent)
+- **Pitch** : en Irlande, si tu trouves un peigne par terre, ne le ramasse pas. Quelqu'un va venir le chercher.
+- **Faits** : la banshee est une femme en blanc qui pleure la nuit ; son cri annonce une mort. Elle peigne ses longs cheveux au clair de lune, assise sur un muret ; le peigne est ce qu'elle a de plus précieux. Dans le récit courant, un homme le prend, court chez lui, s'enferme. Elle hurle dehors jusqu'à faire trembler portes et fenêtres. Il glisse le peigne sous la porte sur une pelle. Elle prend le peigne… et la moitié de la pelle, puis s'en va.
+- **Dernière question** : tu le ramasses ?
+- **Source** : Smithsonian Folklife Magazine : https://folklife.si.edu/magazine/irish-banshee
+
+### L9. La Vénus de bronze `[long]` (ambiance : maison)
+- **Pitch** : le jour de son mariage, il passe la bague au doigt d'une statue. Quand il revient la chercher, le doigt s'est refermé.
+- **Faits** : à Ille, dans le Roussillon. Un archéologue visite M. de Peyrehorade, qui vient de déterrer une Vénus de bronze à la beauté féroce. Avant son mariage, le fils, Alphonse, met la bague destinée à sa fiancée au doigt de la statue pour jouer à la paume. Il gagne, oublie la bague. Revenu la prendre : le doigt de la statue s'est refermé dessus. La nuit, des pas lourds dans l'escalier. Au matin, Alphonse est mort, comme écrasé dans une étreinte. La mariée dit que la statue a pris vie, l'a tenu toute la nuit, puis est retournée sur son socle. Plus tard, la statue est fondue en cloche ; depuis, les vignes ont gelé deux fois.
+- **Dernière question** : la mariée a-t-elle rêvé, ou dit la vérité ?
+- **À éviter** : boisson.
+- **Source** : Prosper Mérimée, « La Vénus d'Ille » (1837) : https://www.gutenberg.org/ebooks/16240 (résumé vérifié : https://en.wikipedia.org/wiki/La_V%C3%A9nus_d%27Ille)
+
+### L10. Le chien noir de l'orage `[court]` (ambiance : pluie)
+- **Pitch** : en 1577, en plein orage, un chien noir entre dans une église. Sur la porte d'une autre, ses brûlures sont encore là.
+- **Faits** : Angleterre, 4 août 1577. Orage. Un chien noir surgit dans l'église de Bungay ; une brochure de l'époque (Abraham Fleming) raconte qu'il court dans l'église et que deux personnes meurent en priant. Le même jour, à l'église de Blythburgh, la porte nord garde des marques de brûlure qu'on appelle « les empreintes du diable ». La légende, notée en 1901 : qui le rencontre mourra avant la fin de l'année ; si tu l'entends hurler, ferme les yeux.
+- **À dire** : récit d'époque, sans doute grossi. **À éviter** : détailler les victimes.
+- **Dernière question** : tu fermes les yeux, ou tu regardes ?
+- **Source** : https://en.wikipedia.org/wiki/Black_Shuck
+
+### L11. Les têtes qui sortent la nuit `[long]` (ambiance : foret)
+- **Pitch** : un voyageur dort chez des inconnus très polis. La nuit, il trouve cinq corps endormis. Sans têtes.
+- **Faits** : Japon. Kwairyō, ancien samouraï devenu moine itinérant, est invité par un bûcheron dans sa cabane de montagne ; quatre personnes y vivent, trop polies pour leur pauvreté. La nuit, il trouve cinq corps allongés sans tête, sans aucune coupure. Il se souvient d'un livre : il cache le corps du maître. Dehors, les têtes volent et mangent des insectes ; celle du maître dit qu'ils mangeront le moine. Une tête va voir : il est parti, et le corps a disparu. Folle de rage, la tête du maître l'attaque ; il les frappe avec un jeune arbre ; les autres fuient, celle du maître mord sa manche et meurt sans lâcher. Il descend en ville, la tête pendue à sa manche : on l'arrête comme meurtrier. Un vieil officier examine la tête : des caractères rouges sur la nuque, aucune trace de lame : c'est une vraie Rokuro-Kubi. On le libère avec honneur.
+- **Dernière question** : tu serais resté dormir ?
+- **Source** : Lafcadio Hearn, « Rokuro-Kubi », Kwaidan (1904) : https://www.gutenberg.org/cache/epub/1210/pg1210.txt
+
+### L12. Le cocher sans tête `[court]` (ambiance : foret)
+- **Pitch** : en Irlande, un cavalier porte sa tête sous le bras. Quand il s'arrête devant une porte, quelqu'un va mourir.
+- **Faits** : le Dullahan, cavalier sans tête sur un cheval noir, ou cocher d'un « carrosse sans bruit » ; il tient sa tête dans la main ou sous le bras. Il sort des cimetières. Il s'arrête à la porte de celui qui va mourir (Croker, 1828). Des récits modernes disent qu'il se sert de sa tête pour regarder au loin et chercher qui va mourir. Des rumeurs disent que l'or le fait disparaître (à dire comme une rumeur).
+- **Dernière question** : on frappe, la nuit : tu regardes par la fenêtre ?
+- **Source** : Thomas Crofton Croker, Fairy Legends of the South of Ireland (1828), résumé : https://en.wikipedia.org/wiki/Dullahan
 
 ## Racontées
-| Date | Histoire | Source | Dossier |
+| Date | Légende | Source | Dossier |
 |---|---|---|---|
-| pilote, non publié | Le voisin qui fait enlever la voiture… de la bonne place | r/stories, u/ZDDict, 18 décembre 2026 (lue dans le Daily Dot) | 2026-12-24-pilote-place-douze |
-| 2026-12-25 midi | L'écran de veille qui affiche sa femme avec un autre, dans son salon | r/relationships, u/redcarpedblues (lue sur Someecards, 24 novembre 2026) | 2026-12-25-midi-ecran-de-veille |
-| 2026-12-25 soir | 13 h 25 : sa famille couvre son fiancé et sa meilleure amie, elle envoie tout en plein dîner | r/relationship_advice, auteure anonyme (lue sur Someecards, 18 août 2025) | 2026-12-25-soir-treize-heures-vingt-cinq |
-| 2026-12-26 midi | Le collier : sa maîtresse meurt, sa femme l'accompagne à la veillée | r/offmychest, u/Fearless-Cloud-234 (lue sur Someecards, 3 décembre 2026) | 2026-12-26-midi-le-collier |
-| 2026-12-26 soir | Triple trahison : le test ADN dit que son mari est le père, et qu'elle n'est pas la mère | r/AITAH, u/ThrowRA-3xbetrayal (lue sur Someecards, 9 mars 2026, et Upworthy) | 2026-12-26-soir-triple-trahison |
-| 2026-12-27 midi | Marié en ligne : sur ses jeux, son mari se dit marié avec la sœur de sa femme | r/TrueOffMyChest, auteure anonyme (lue dans Newsweek et YourTango, 21 septembre 2022) | 2026-12-27-midi-marie-en-ligne |
-| 2026-12-27 soir | Le pari : son fiancé et sa meilleure amie avaient parié sur son mariage | r/offmychest, u/HoodiexTA (lue sur Someecards, 8 mai 2024, et Bored Panda) | 2026-12-27-soir-le-pari |
-| 2026-12-28 midi | La nuit de noces en famille : chez les beaux-parents, avec ovation à la sortie et drap cousu dans la tapisserie | r/relationship_advice, auteur anonyme, mai 2020 (lue dans LADbible, Distractify et Bored Panda) | 2026-12-28-midi-nuit-de-noces |
-| 2026-12-28 soir | Le dossier « Amis » : en faisant ses cartes de remerciement, elle trouve l'autre femme dans l'ordinateur de son mari | r/CharlotteDobreYouTube, auteure anonyme (lue sur Someecards, 17 avril 2026, et Bored Panda) | 2026-12-28-soir-dossier-amis |
-| 2026-12-29 midi | L'enterrement du meilleur ami : sa femme avoue presque un an de liaison avec le mort et insiste pour qu'il y aille | r/AmITheJerk, u/nebulafizz, 30 novembre 2026 (lue dans le Daily Dot et Attack of the Fanboy) | 2026-12-29-midi-enterrement-ami |
-| 2026-12-29 soir | Le stylo : elle surprend son patron avec la meilleure amie de sa femme, et un stylo oublié dans sa poche enregistre tout | r/offmychest, auteure anonyme (lue sur Someecards, 20 février 2026) | 2026-12-29-soir-le-stylo |
+
+(Les histoires Reddit racontées avant le 29 décembre 2026 sont dans `histoires-reddit.md`.)

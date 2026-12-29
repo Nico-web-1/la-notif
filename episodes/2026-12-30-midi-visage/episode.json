@@ -1,0 +1,87 @@
+{
+ "slug": "2026-12-30-midi-visage",
+ "style": "marionnettes",
+ "ambiance": "marais",
+ "histoire": {
+  "source": "Lafcadio Hearn, « Mujina », dans Kwaidan (1904), légende japonaise, domaine public",
+  "lue_dans": "https://www.gutenberg.org/cache/epub/1210/pg1210.txt",
+  "verifiee": false,
+  "invente": [
+   "apparence des personnages",
+   "décors",
+   "lune, brume et silhouettes au fond",
+   "textes vus à l'écran"
+  ]
+ },
+ "title": "Elle pleurait seule au bord de l'eau. Puis elle s'est retournée…",
+ "caption": "Elle pleure, tu t'approches… et tu le regrettes. Toi, tu te serais arrêté ? 🕯️ Légende japonaise du Mujina, racontée par Lafcadio Hearn dans « Kwaidan » (1904). #legende #horreur #paranormal #histoirequifaitpeur",
+ "sources": [
+  "https://www.gutenberg.org/cache/epub/1210/pg1210.txt",
+  "https://americanliterature.com/author/lafcadio-hearn/short-story/mujina"
+ ],
+ "pause": 0.55,
+ "queue": 1.4,
+ "texte": [
+  "[whispering] La nuit, une femme pleure au bord de l'eau. Tu t'approches. Elle se retourne… et elle n'a pas de visage.",
+  "[tense] Tokyo, avant les réverbères. Une côte si noire que, le soir, plus personne ne la monte.",
+  "Un marchand y passe quand même. Au bord du fossé, une femme sanglote, le visage caché dans sa manche. Il lui parle doucement. Elle pleure toujours.",
+  "[whispering] Il pose la main sur son épaule… Elle se retourne, baisse sa manche, et passe la main sur sa figure. [intense] Pas d'yeux. Pas de nez. Pas de bouche.",
+  "[tense] Il hurle, il court dans le noir. Enfin, une lanterne : un marchand de nouilles. « Une femme… elle m'a montré… »",
+  "[whispering] « Quelque chose… comme ça ? » L'homme passe la main sur son visage. Lisse comme un œuf. Et la lumière s'éteint.",
+  "[serious] Et toi, la nuit, tu t'arrêtes… ou tu passes ton chemin ?"
+ ],
+ "actes": [
+  [
+   0,
+   "glace"
+  ],
+  [
+   "Tu",
+   "rampe"
+  ],
+  [
+   "visage-0.04",
+   "effroi"
+  ],
+  [
+   "Tokyo",
+   "glace"
+  ],
+  [
+   "pose",
+   "rampe"
+  ],
+  [
+   "d'yeux-0.08",
+   "effroi"
+  ],
+  [
+   "hurle-0.3",
+   "fuite"
+  ],
+  [
+   "Enfin",
+   "glace"
+  ],
+  [
+   "Quelque",
+   "rampe"
+  ],
+  [
+   "Lisse-0.04",
+   "effroi"
+  ],
+  [
+   "lumière",
+   "silence"
+  ],
+  [
+   "toi-0.2",
+   "glace"
+  ],
+  [
+   "t'arrêtes",
+   "rampe"
+  ]
+ ]
+}

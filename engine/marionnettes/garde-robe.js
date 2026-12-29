@@ -108,4 +108,58 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     loupe(T, o) { T.forme(P('M-7,20 h14 v58 h-14Z'), '#8a2f3f', (c) => volume(c, -7, 20, 7, 78, 1), { ep: 3.8 }); T.forme(P('M0,-66 a44,44 0 1 1 -0.1,0Z'), '#ffc91f', (c) => { volume(c, -44, -66, 44, 22, 0.8); c.fillStyle = '#d8f4ff'; c.beginPath(); c.arc(0, -22, 34, 0, 7); c.fill(); c.strokeStyle = TR; c.lineWidth = 3.6; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.arc(0, -22, 24, 3.4, 4.6); c.stroke(); }); },
     assiette(T, o) { for (const [x, k] of [[-24, '#ff7a5a'], [0, '#ffd23f'], [24, '#7ac74a']]) T.forme(P(`M${x - 11},-8 v-13 q11,-12 22,0 v13Z`), k, null, { ep: 3.2 }); T.forme(P('M-48,-8 H48 Q40,10 0,10 Q-40,10 -48,-8Z'), '#fffaf0', (c) => volume(c, -48, -8, 48, 10, 0.8), { ep: 3.8 }); },
   });
+  // ajouts du 29 décembre 2026 : légendes (revenants, monstres, costumes anciens). Voir aussi epouvante.js.
+  Object.assign(HAUTS, {
+    kimono(T, f, dos) {
+      const k = f.haut, col = f.col || '#efe6d6';
+      T.forme(P('M-44,-350 Q0,-358 44,-350 Q57,-346 58,-324 L53,-240 L68,-24 Q0,-8 -68,-24 L-53,-240 L-58,-324 Q-57,-346 -44,-350Z'), k, (c) => { volume(c, -70, -358, 70, -8, 1); plis(c, 'M-18,-198 Q-28,-116 -32,-26 M22,-190 Q30,-108 38,-26 M-2,-176 L2,-20', 0.42, 3); if (f.motif) { c.fillStyle = f.motif; for (const [x, y] of [[-40, -70], [-12, -44], [30, -92], [48, -46], [10, -130], [-46, -138]]) for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + 7 * Math.cos(i * 1.257), y + 7 * Math.sin(i * 1.257), 4.6, 0, 7); c.fill(); } } });
+      if (!dos) { T.forme(P('M-33,-354 L-44,-340 L-4,-262 L12,-268Z'), col, (c) => volume(c, -46, -356, 14, -260, 0.6), { ep: 3.2 }); T.forme(P('M33,-354 L44,-340 L-6,-264 L-14,-280Z'), col, (c) => volume(c, -16, -356, 46, -260, 0.6), { ep: 3.2 }); }
+      T.forme(P('M-55,-262 Q0,-252 55,-262 L54,-220 Q0,-210 -54,-220Z'), f.obi || '#8c2a3a', (c) => { volume(c, -56, -264, 56, -210, 1); plis(c, 'M-54,-241 Q0,-231 54,-241', 0.45, 3); });
+    },
+    linceul(T, f) { // longue robe de revenant, bas en lambeaux (mettre sansJambes: true)
+      const k = f.haut;
+      T.forme(P('M-44,-350 Q0,-360 44,-350 Q59,-344 59,-320 L58,-214 L78,-22 L58,-48 L48,-2 L32,-38 L16,6 L2,-36 L-14,2 L-30,-40 L-46,-4 L-58,-46 L-78,-18 L-58,-214 L-59,-320 Q-59,-344 -44,-350Z'), k, (c) => { volume(c, -78, -360, 78, 6, 1); plis(c, 'M-24,-296 Q-34,-180 -42,-40 M22,-288 Q34,-168 42,-46 M0,-244 Q-6,-146 2,-44', 0.3, 3); const g = c.createLinearGradient(0, -150, 0, 6); g.addColorStop(0, 'rgba(20,30,60,0)'); g.addColorStop(1, 'rgba(20,30,60,.55)'); c.fillStyle = g; c.fillRect(-90, -150, 180, 160); });
+    },
+    cape(T, f) { // grande cape sombre jusqu'aux pieds (mettre sansJambes: true)
+      T.forme(P('M-46,-356 Q0,-366 46,-356 Q68,-344 72,-298 L88,-8 Q44,6 0,-4 Q-44,8 -88,-8 L-72,-298 Q-68,-344 -46,-356Z'), f.haut, (c) => { volume(c, -88, -366, 88, 8, 1.2); plis(c, 'M-20,-330 Q-30,-180 -42,-8 M20,-330 Q34,-180 44,-8 M0,-316 V-8 M-52,-290 Q-60,-170 -68,-14', 0.6, 3.6); });
+    },
+  });
+  Object.assign(CHEVEUX, {
+    rideau: { // longs cheveux noirs devant le visage, un seul œil entre les mèches
+      fond(T, f) { CHEVEUX.long.fond(T, f); },
+      face(T, f) { const k = f.cheveux; T.forme(P('M-88,-450 Q-98,-562 0,-570 Q98,-562 88,-450 L98,-288 L76,-306 L66,-280 L54,-318 L49,-468 Q40,-494 29,-468 L21,-318 L11,-292 L2,-332 L-9,-286 L-21,-322 L-34,-288 L-46,-318 L-61,-284 L-73,-310 L-98,-288Z'), k, (c) => { V(c); meches(c, k, 'M-70,-520 Q-78,-420 -74,-312 M-48,-548 Q-56,-430 -50,-322 M-20,-560 Q-28,-440 -22,-326 M4,-562 Q-2,-450 2,-334 M20,-552 Q18,-440 14,-300 M56,-540 Q62,-430 60,-300 M76,-500 Q84,-400 80,-312'); brillant(c, k, 'M-54,-545 Q-10,-566 30,-550 Q-6,-540 -48,-522Z'); }); },
+      dos(T, f) { CHEVEUX.long.dos(T, f); },
+    },
+    shimada: { // chignon japonais, peigne rouge
+      derriere(T, f) { const k = f.cheveux; T.forme(P('M-52,-540 Q-66,-616 0,-622 Q66,-616 52,-540Z'), k, (c) => { volume(c, -60, -625, 60, -538, 1); meches(c, k, 'M-40,-552 Q-38,-606 4,-614 M-14,-548 Q-4,-596 40,-600 M20,-548 Q34,-566 48,-566'); }); },
+      face(T, f) { const k = f.cheveux; T.forme(P('M-82,-428 Q-108,-520 -68,-548 Q0,-578 68,-548 Q108,-520 82,-428 L75,-446 Q76,-494 52,-510 Q20,-524 0,-514 Q-20,-524 -52,-510 Q-76,-494 -75,-446Z'), k, (c) => { V(c); brillant(c, k, 'M-56,-540 Q-10,-564 36,-550 Q0,-540 -48,-522Z'); meches(c, k, 'M-6,-560 Q-50,-542 -76,-492 M6,-560 Q48,-546 74,-496'); }); T.forme(P('M-30,-566 Q0,-590 30,-566 L24,-556 Q0,-572 -24,-556Z'), '#b5303c', (c) => volume(c, -32, -592, 32, -554, 0.8), { ep: 3 }); },
+      dos(T, f) { CHEVEUX.chignon.dos(T, f); },
+    },
+    chonmage: { // ancien Japon : front dégagé, petit toupet noué
+      face(T, f) { const k = f.cheveux; T.forme(P('M-80,-436 Q-92,-506 -64,-536 L-54,-526 Q-72,-500 -73,-446Z M80,-436 Q92,-506 64,-536 L54,-526 Q72,-500 73,-446Z'), k, (c) => V(c)); T.forme(P('M-14,-536 Q-20,-552 -6,-556 Q-2,-590 18,-588 Q30,-580 16,-566 Q10,-560 10,-552 Q20,-546 14,-536Z'), k, (c) => V(c), { ep: 3.6 }); },
+      dos: court.dos,
+    },
+    bandeau: { // cheveux courts et serviette nouée en bandeau
+      face(T, f) { court.face(T, f); T.forme(P('M-80,-502 Q0,-526 80,-502 L81,-481 Q0,-505 -81,-481Z'), f.bandeauC || '#f2ece0', (c) => volume(c, -84, -526, 84, -480, 0.8), { ep: 3.4 }); T.forme(P('M74,-502 l24,-14 l-4,18 l14,8 l-28,4Z'), f.bandeauC || '#f2ece0', null, { ep: 3 }); },
+      dos: court.dos,
+    },
+    capuche: { // grande capuche, visage dans l'ombre
+      face(T, f) { const q = f.capucheC || f.haut; T.forme(P('M-92,-372 Q-116,-540 -40,-584 Q0,-604 40,-584 Q116,-540 92,-372 L70,-382 Q84,-500 40,-524 Q0,-540 -40,-524 Q-84,-500 -70,-382Z'), q, (c) => volume(c, -116, -604, 116, -370, 1.3)); T.trait((c) => { const g = c.createLinearGradient(0, -540, 0, -420); g.addColorStop(0, 'rgba(6,4,14,.78)'); g.addColorStop(1, 'rgba(6,4,14,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(0, -500, 76, 62, 0, 0, 7); c.fill(); }); },
+      dos(T, f) { const q = f.capucheC || f.haut; T.forme(P('M-92,-370 Q-116,-540 -40,-584 Q0,-604 40,-584 Q116,-540 92,-370 Q0,-340 -92,-370Z'), q, (c) => volume(c, -116, -604, 116, -360, 1.3)); },
+    },
+    feutre: { // chapeau à très large bord et longs cheveux blancs (l'Ankou)
+      fond(T, f) { CHEVEUX.long.fond(T, f); },
+      face(T, f) { const k = f.cheveux, q = f.chapeau || '#121019'; T.forme(P('M-84,-440 Q-92,-520 -60,-540 L-52,-500 Q-72,-470 -74,-380 Q-86,-360 -96,-340 Q-84,-390 -84,-440Z M84,-440 Q92,-520 60,-540 L52,-500 Q72,-470 74,-380 Q86,-360 96,-340 Q84,-390 84,-440Z'), k, (c) => V(c)); T.forme(P('M-58,-520 Q-62,-600 0,-604 Q62,-600 58,-520Z'), q, (c) => volume(c, -62, -606, 62, -518, 1)); T.forme(P('M-148,-506 Q0,-548 148,-506 Q96,-482 0,-488 Q-96,-482 -148,-506Z'), q, (c) => volume(c, -148, -548, 148, -480, 1)); },
+      dos(T, f) { CHEVEUX.long.dos(T, f); T.forme(P('M-148,-506 Q0,-548 148,-506 Q96,-476 0,-480 Q-96,-476 -148,-506Z'), f.chapeau || '#121019', (c) => volume(c, -148, -548, 148, -476, 1)); },
+    },
+    kasa: { // grand chapeau de paille conique
+      face(T, f) { court.face(T, f); T.forme(P('M-124,-492 Q-30,-590 0,-606 Q30,-590 124,-492 Q0,-522 -124,-492Z'), f.paille || '#c9a35c', (c) => { volume(c, -124, -606, 124, -490, 1); c.strokeStyle = rgba(TR, 0.4); c.lineWidth = 2; for (let i = -5; i <= 5; i++) { c.beginPath(); c.moveTo(0, -606); c.lineTo(i * 24, -494); c.stroke(); } }); },
+      dos(T, f) { court.dos(T, f); T.forme(P('M-124,-482 Q-30,-590 0,-606 Q30,-590 124,-482 Q0,-462 -124,-482Z'), f.paille || '#c9a35c', (c) => volume(c, -124, -606, 124, -470, 1)); },
+    },
+  });
+  Object.assign(OBJETS, {
+    lanterne(T, o) { T.forme(P('M-3,-4 h6 v22 h-6Z'), '#2a1a14', null, { ep: 3 }); T.forme(P('M-20,18 h40 v7 h-40Z'), '#1c1210', null, { ep: 3 }); T.forme(P('M-20,24 Q-34,52 -20,80 H20 Q34,52 20,24Z'), o.couleur || '#ffc46a', (c) => { halo(c, 0, 52, 30, '#fff3c0', 0.95); c.strokeStyle = rgba(TR, 0.45); c.lineWidth = 1.8; for (let y = 32; y < 80; y += 9) { c.beginPath(); c.moveTo(-32, y); c.quadraticCurveTo(0, y + 5, 32, y); c.stroke(); } }); T.forme(P('M-20,80 h40 v7 h-40Z'), '#1c1210', null, { ep: 3 }); T.trait((c) => halo(c, 0, 52, 110, o.couleur || '#ffb04a', 0.34)); },
+    faux(T) { T.forme(P('M-6,-170 h12 v250 h-12Z'), '#5a3a26', (c) => volume(c, -6, -170, 6, 80, 1), { ep: 3.8 }); T.forme(P('M-2,-168 Q-90,-196 -132,-124 Q-78,-156 -2,-140Z'), '#c9d6e6', (c) => volume(c, -132, -196, 0, -124, 0.8), { ep: 3.8 }); },
+    bol(T) { T.forme(P('M-34,-8 H34 Q30,30 0,30 Q-30,30 -34,-8Z'), '#27466b', (c) => { volume(c, -36, -8, 36, 30, 1); c.fillStyle = '#e9e2d0'; c.fillRect(-36, -2, 72, 7); }); T.trait((c) => { c.strokeStyle = 'rgba(230,240,255,.55)'; c.lineWidth = 3; c.stroke(P('M-10,-16 q-8,-12 2,-22 q8,-10 0,-20 M12,-14 q8,-12 -2,-24')); }); },
+  });
 }

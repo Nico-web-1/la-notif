@@ -87,7 +87,7 @@ export class Marionnette {
       let T = this.tex[ech]; if (!T) { T = this.tex[ech] = new THREE.CanvasTexture(document.createElement('canvas')); T.colorSpace = THREE.SRGBColorSpace; T.premultiplyAlpha = true; T.generateMipmaps = true; T.minFilter = THREE.LinearMipmapLinearFilter; T.anisotropy = 2; T.image.width = W; T.image.height = Hh; T.ctx = T.image.getContext('2d', { willReadFrequently: true }); }
       T.ctx.clearRect(0, 0, W, Hh); T.ctx.drawImage(this.c, 0, 0); T.needsUpdate = true; if (!this.m.map) this.m.needsUpdate = true; this.m.map = T; this.om.uniforms.m.value = T;
     }
-    const couche = this.couche; this.corps.rotation.z = couche; this.ombre.visible = Math.abs(couche) < 0.4 && this.y < 0.6; this.tache.visible = this.y < 0.6; this.m.color.set(this.lieu.teinte);
+    const couche = this.couche; this.corps.rotation.z = couche; this.ombre.visible = Math.abs(couche) < 0.4 && this.y < 0.6; this.tache.visible = this.y < 0.6; this.m.color.set(this.teinte || this.lieu.teinte);
   }
 }
 
@@ -118,18 +118,18 @@ export class Film {
     const cible = (n) => { const t = new THREE.WebGLRenderTarget(this.w, this.h, { samples: 4, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(this.w, this.h, THREE.FloatType) }); t.texture.name = n; return t; };
     this.principal = cible('principal'); this.autre = cible('autre'); this.cam = new THREE.PerspectiveCamera(38, W / H, 0.08, 160);
     this.toile = document.createElement('canvas'); this.toile.width = W; this.toile.height = H; this.x = this.toile.getContext('2d');
-    this.post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { c: { value: null }, d: { value: null }, res: { value: new THREE.Vector2(this.w, this.h) }, inv: { value: new THREE.Matrix4() }, prec: { value: new THREE.Matrix4() }, np: { value: new THREE.Vector2(0.08, 160) }, foyer: { value: 5 }, ouv: { value: 1 }, obt: { value: 0.5 }, t: { value: 0 }, nuit: { value: 0 }, flash: { value: 0 }, expo: { value: 1 }, chaud: { value: 0 } },
+    this.post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { c: { value: null }, d: { value: null }, res: { value: new THREE.Vector2(this.w, this.h) }, inv: { value: new THREE.Matrix4() }, prec: { value: new THREE.Matrix4() }, np: { value: new THREE.Vector2(0.08, 160) }, foyer: { value: 5 }, ouv: { value: 1 }, obt: { value: 0.5 }, t: { value: 0 }, nuit: { value: 0 }, flash: { value: 0 }, expo: { value: 1 }, chaud: { value: 0 }, peur: { value: 0 }, effroi: { value: 0 } },
       vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
-      fragmentShader: `varying vec2 v;uniform sampler2D c,d;uniform vec2 res,np;uniform mat4 inv,prec;uniform float foyer,ouv,obt,t,nuit,flash,expo,chaud;
+      fragmentShader: `varying vec2 v;uniform sampler2D c,d;uniform vec2 res,np;uniform mat4 inv,prec;uniform float foyer,ouv,obt,t,nuit,flash,expo,chaud,peur,effroi;
       float prof(vec2 u){float z=texture2D(d,u).x*2.-1.;return 2.*np.x*np.y/(np.y+np.x-z*(np.y-np.x));}
       float coc(float z){float k=(z-foyer)/z;return clamp(k>0.?k*ouv*1.15:-k*ouv*.8,0.,1.)*res.y*.0068;}
       float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
       void main(){float z=prof(v),r=coc(z);vec4 p=inv*vec4(v*2.-1.,texture2D(d,v).x*2.-1.,1.);p/=p.w;vec4 q=prec*p;vec2 av=q.xy/q.w*.5+.5;vec2 vit=(v-av)*obt;float lv=length(vit*res);if(lv>res.y*.07)vit*=res.y*.07/lv;lv=min(lv,res.y*.07);
         vec3 s=texture2D(c,v).rgb;float w=1.;float a0=fract(52.9829189*fract(dot(gl_FragCoord.xy+vec2(5.588*mod(t*2.7,64.)),vec2(.06711056,.00583715))))*6.283;
         if(r>.8||lv>1.2){for(int i=0;i<22;i++){float f=(float(i)+.5)/22.,a=a0+float(i)*2.39996;vec2 o=vec2(cos(a),sin(a))*sqrt(f)*r/res+vit*(mod(float(i)*.618+a0*.159,1.)-.5);vec2 u=clamp(v+o,vec2(.001),vec2(.999));float zs=prof(u),rs=coc(zs);float k=zs<z-.25?clamp(rs/max(r,.6)+lv*.2,0.,1.):1.;s+=texture2D(c,u).rgb*k;w+=k;}}
-        vec3 x=s/w*expo;x=mix(x,x*vec3(.2,.27,.5),nuit);x=x/(1.+max(vec3(0.),x-.75)*.6);x=pow(max(x,0.),vec3(1./2.2));
+        vec3 x=s/w;if(effroi>.03){vec2 dv=(v-vec2(.5,.53))*.045*effroi;float ef=.7*min(effroi,1.);x.r=mix(x.r,texture2D(c,clamp(v+dv,vec2(.001),vec2(.999))).r,ef);x.b=mix(x.b,texture2D(c,clamp(v-dv,vec2(.001),vec2(.999))).b,ef);}x*=expo;x=mix(x,x*vec3(.2,.27,.5),nuit);x=x/(1.+max(vec3(0.),x-.75)*.6);x=pow(max(x,0.),vec3(1./2.2));
         float l=dot(x,vec3(.3,.59,.11));x=mix(vec3(l),x,1.13);x=mix(x,x*x*(3.-2.*x),.2);x+=vec3(.018,-.004,.026)*(1.-l)*(1.-l);x*=mix(vec3(1.),vec3(1.06,1.,.9),.5+chaud*.5);
-        vec2 e=(v-.5)*vec2(.86,1.);x*=1.-.5*smoothstep(.4,.86,length(e));x+=(h(gl_FragCoord.xy*.7+fract(t)*91.)-.5)*.028;x=mix(x,vec3(1.,.98,.94),flash);gl_FragColor=vec4(x,1.);}` });
+        vec2 e=(v-.5)*vec2(.86,1.);x*=1.-.5*smoothstep(.4,.86,length(e));x+=(h(gl_FragCoord.xy*.7+fract(t)*91.)-.5)*.028;if(peur>0.){float g=dot(x,vec3(.3,.59,.11));vec3 f=mix(vec3(g),x,.82);f=mix(f,f*vec3(.8,.95,1.15),1.-smoothstep(.2,.7,g));vec2 e2=(v-vec2(.5,.53))*vec2(1.,1.12);f*=1.-.48*smoothstep(.27,.76,length(e2));f+=(h(gl_FragCoord.xy*1.31+fract(t*1.7)*57.)-.5)*.04;f=max(f,vec3(.016,.022,.037));x=mix(x,f,peur);}x=mix(x,vec3(1.,.98,.94),flash);gl_FragColor=vec4(x,1.);}` });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.post); this.quad.frustumCulled = false; this.sq = new THREE.Scene(); this.sq.add(this.quad); this.co = new THREE.Camera(); this.reglages = () => ({});
   }
   lieu(o) { const l = new Lieu(o); this.lieux.push(l); return l; }
@@ -162,13 +162,13 @@ export class Film {
   image(f) {
     const t = f / this.fps, r = this.r, L = this.etapes.findLast((e) => e.t <= t + 1e-6).L, u = this.post.uniforms;
     const prec = new THREE.PerspectiveCamera(38, this.W / this.H, 0.08, 160); const memeTronçon = this.troncons.findLast((T) => T[0].t <= t + 1e-6)[0].t <= t - 1 / this.fps; this.poseCam(memeTronçon ? t - 1 / this.fps : t, prec); const d = this.poseCam(t), cam = this.cam;
-    const S = { ouv: 1, nuit: 0, flash: 0, expo: 1, chaud: 0, foyer: d, ...(this.reglages(t, L) || {}) };
+    const S = { ouv: 1, nuit: 0, flash: 0, expo: 1, chaud: 0, peur: this.peur || 0, effroi: 0, foyer: d, ...(this.reglages(t, L) || {}) };
     L.maj(t, cam, this.h);
     let vu = null; // portique visible depuis ce lieu
     for (const p of this.passages) { const i = p.A === L ? 0 : p.B === L ? 1 : -1; if (i < 0) continue; const q = p.voiles[i], v = new THREE.Box3().setFromObject(q), fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); q.visible = false; const ds = Math.abs(cam.position.z - p.z); const bonCote = i === 0 ? (p.recul ? cam.position.z < p.z : cam.position.z > p.z) : (p.recul ? cam.position.z > p.z : cam.position.z < p.z); if (bonCote && fr.intersectsBox(v) && (!vu || ds < vu.ds)) vu = { p, i, q, ds }; }
     if (vu) { const B = vu.i ? vu.p.A : vu.p.B; for (const p of this.passages) for (const q of p.voiles) if (B.racine === q.parent) q.visible = false; for (const p of this.passages) p.portes.forEach((g, j) => { if ((j ? p.B : p.A) === B && p === vu.p) g.visible = false; }); B.maj(t, cam, this.h); const s = Math.sign(cam.position.z - vu.p.z); r.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -s), s * vu.p.z)]; r.setRenderTarget(this.autre); r.clear(); r.render(B.scene, cam); r.clippingPlanes = []; vu.p.portes.forEach((g) => (g.visible = true)); vu.q.visible = true; }
     r.setRenderTarget(this.principal); r.clear(); r.render(L.scene, cam);
-    u.c.value = this.principal.texture; u.d.value = this.principal.depthTexture; u.inv.value.copy(cam.projectionMatrix).invert().premultiply(cam.matrixWorld); u.prec.value.multiplyMatrices(prec.projectionMatrix, prec.matrixWorldInverse); u.t.value = f * 0.37; for (const k of ['foyer', 'ouv', 'nuit', 'flash', 'expo', 'chaud']) u[k].value = S[k]; u.obt.value = 0.55;
+    u.c.value = this.principal.texture; u.d.value = this.principal.depthTexture; u.inv.value.copy(cam.projectionMatrix).invert().premultiply(cam.matrixWorld); u.prec.value.multiplyMatrices(prec.projectionMatrix, prec.matrixWorldInverse); u.t.value = f * 0.37; for (const k of ['foyer', 'ouv', 'nuit', 'flash', 'expo', 'chaud', 'peur', 'effroi']) u[k].value = S[k]; u.obt.value = 0.55;
     r.setRenderTarget(null); r.render(this.sq, this.co);
     const x = this.x; x.globalAlpha = 1; x.drawImage(r.domElement, 0, 0, this.W, this.H); this.sousTitre?.(x, t); return this.toile;
   }

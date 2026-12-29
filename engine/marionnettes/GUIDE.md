@@ -1,8 +1,9 @@
 # Style « marionnettes » : mode d'emploi
 
-Demandé puis validé par Nicolas le 24 décembre 2026 (« c'est excellent », pour toutes les vidéos) : marionnettes 2D découpées (« chibi cutout ») dans des décors 3D peints, pour raconter des histoires trouvées sur Reddit.
+Demandé puis validé par Nicolas le 24 décembre 2026 (« c'est excellent », pour toutes les vidéos) : marionnettes 2D découpées (« chibi cutout ») dans des décors 3D peints.
+**Depuis le 29 décembre 2026 (Nicolas) : des légendes qui font peur, avec une ambiance glaçante dans chaque vidéo.** La grammaire et la fabrication ci-dessous restent ; tout se tourne la nuit (voir « Épouvante »). Modèle : `episodes/2026-12-30-midi-visage/`.
 **On reprend un style, jamais les personnages ni les images d'un autre compte** : tous les personnages, décors et objets sont les nôtres. Aucun personnage connu, aucune personne réelle, aucun logo.
-Modèle complet, à lire en entier avant d'écrire : `episodes/2026-12-24-pilote-place-douze/` (`episode.json`, `fiches.js`, `scenes.js`).
+Modèle de la grammaire d'origine : `episodes/2026-12-24-pilote-place-douze/` (`episode.json`, `fiches.js`, `scenes.js`).
 
 ## La grammaire (relevée image par image sur la référence)
 - **Un plan-séquence** : la caméra ne coupe presque jamais. Elle glisse, fonce, s'arrête, repart. Une coupe franche au plus par minute (cachée dans un filé).
@@ -44,6 +45,32 @@ Varie peaux, âges et allures ; le « méchant » de l'histoire n'est jamais dé
 - Caméra : `cam(L, [t, [x, y, z], [vise], { coupe }], …)`. Repères : à la distance d, on voit 0,39 d en largeur et 0,69 d en hauteur ; gros plan d = 2,4 ; personnage en pied d = 4 ; deux personnages d = 5 ; voiture entière d = 10. Hauteur d'œil 1,55.
   Deux clés ne doivent jamais avoir le même instant (la fin d'un lieu et une `coupe`, par exemple) : décaler de 0,01 s.
 - `film.choc(t, force)` secoue la caméra. `film.sons.push(['porte', t])` : papier, tape, toc, voiture, treuil, ferraille, pas, pointe, photo, porte, fermer, joie ; coups graves `claque`, `tampon`, `pose` (5 au plus, 4 s d'écart).
+
+## Épouvante (toutes les vidéos)
+Modèle à lire en entier : `episodes/2026-12-30-midi-visage/` (`episode.json`, `fiches.js`, `decors.js`, `scenes.js`).
+
+### Lieux (`epouvante.js`)
+- `exterieurNuit(film, nom, { sol, brume })` : ciel chargé, brouillard, lumière froide. `pieceNoire(film, nom, { mur, sol })` : pièce presque noire, puis `interieur(L)`.
+- `lune(x, y, z, r)` · `brume(L, { z, y, h, a, v })` (2 ou 3 nappes à des profondeurs différentes) · `arbreMort(h, x, z, graine)` · `saule(…)` · `roseaux(x, z, …)` · `eau(L, w, d, x, z, { reflet })` · `flaque(x, z, r, couleur, a)`.
+- Lumières : `porterLanterne(L, x, y, z, { c, texte })` puis `g.userData.force = 0` pour l'éteindre · `vacille(t)` · `feuxFollets(L, [[x, y, z], …])`.
+- Présences : `silhouette(x, z, { h })` (la faire approcher avec la caméra, la faire disparaître en 0,1 s) · `yeux(x, y, z, { c })` (`userData.cligne(t)`) · `spectre(perso, { a, flotte, halo })`.
+- Les marionnettes ne reçoivent pas la lumière de la scène : pour les assombrir, `p.teinte = new THREE.Color(…)` et `nuit` dans `film.reglages` (voir la lanterne qui s'éteint du modèle).
+
+### Visages et costumes d'épouvante
+- Sur la fiche ou le perso : `sansVisage`, `efface` (0 à 1 : les traits s'effacent), `orbites` (yeux vides), `crane`, `bouche: 'gouffre'` (dans la pose), `sansJambes`, `manchesAmples`, `p.manche` (0 à 1 : la manche levée devant le visage). Vue de dos, mettre le bras devant le visage en `derriere: true`.
+- Tenues `kimono`, `linceul`, `cape` ; coiffures `rideau` (cheveux devant), `shimada`, `chonmage`, `bandeau`, `capuche`, `feutre`, `kasa` ; objets `lanterne`, `faux`, `bol`.
+
+### Image
+`film.reglages = (t, L) => ({ peur: 1, nuit, effroi, flash, ouv: 1, chaud: L.chaud || 0 })` : `peur` désature à froid, vignette et grain ; `effroi` (0 à 1,4) dédouble les couleurs sur un choc ; `flash` court (0,4) à l'apparition ; `film.choc(t)`.
+Pour un choc : la caméra s'approche lentement, `montee` à (choc − 1,55), puis `apparition` + `effroi` + `flash` + `choc`.
+
+### Son
+- `episode.json` : `"ambiance"` = `vent`, `marais`, `pluie`, `foret` ou `maison` (lit sonore, réverbération de crypte, voix égalisée pour les chuchotements, musique d'horreur).
+- `actes` : secondes ou mots (`"Tu"`, `"mot:2"`, `"visage-0.04"`), humeurs `glace` (défaut), `rampe` (ça monte), `fuite`, `effroi`, `silence`.
+- Bruitages `film.sons.push([nom, t, durée])` : `coeur`, `grincement`, `murmure`, `sanglot`, `glas`, `hurlement`, `goutte`, `chaine`, `frappe`, `souffle_froid`, `chouette`, `roue`, `pas_lents`, `montee` ; lourds : `apparition`, `violons` (5 coups lourds au plus, 4 s d'écart).
+
+### À vérifier
+Jamais d'écran noir : on doit toujours voir qui fait quoi (`controle.py` : clarté médiane entre 18 et 105). Jamais de gore. La première image bouge et intrigue ; la dernière frappe.
 
 ## Décors : toujours neufs
 **Chaque vidéo dessine ses propres lieux dans `episodes/<slug>/decors.js`** (règle de Nicolas, 24 décembre 2026). Modèle à lire : `episodes/essai-decor-neuf/decors.js` (studio sous les toits, quai de gare, laverie de nuit), planche : `node engine/marionnettes/rendu.mjs essai-decor-neuf --a=0.5,1.5,2.5`, avec un `mots.json` vide de 3 s. Ces trois lieux non plus ne se réutilisent pas.

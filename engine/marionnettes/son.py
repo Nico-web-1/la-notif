@@ -8,6 +8,8 @@ from scipy.signal import fftconvolve, lfilter, resample_poly
 ICI = pathlib.Path(__file__).resolve().parent; RACINE = ICI.parent.parent
 sys.path.insert(0, str(ICI.parent))
 from music import SR, add, hp, hz, impact, lp, secs
+sys.path.insert(0, str(ICI))
+import epouvante_son as peur
 rms = lambda x: np.sqrt(np.mean(np.square(x)) + 1e-12)
 fen = lambda t, a=.004, b=.05: np.clip(t / a, 0, 1) * np.clip((t[-1] - t) / b, 0, 1)
 
@@ -74,11 +76,24 @@ def vibre(rng, d=.8): t = secs(d); return lp(2 * ((158 * t) % 1) - 1, 900) * (np
 SONS = {"vibre": (vibre, .3), "papier": (papier, .5), "tape": (lambda r, d=None: impact(r, "bois") * .6 + 0, .32), "toc": (lambda r, d=None: impact(r, "bois"), .42), "voiture": (moteur, .24), "treuil": (treuil, .2), "ferraille": (lambda r, d=None: impact(r, "metal"), .34), "pas": (pas, .34), "pointe": (pointe, .24), "photo": (photo, .5), "porte": (porte, .8), "fermer": (lambda r, d=None: impact(r, "bois"), .4), "joie": (joie, .5)}
 GRAVES = {"claque": ("bois", .62), "tampon": ("sourd", .4), "pose": ("sourd", .42)}
 
+def instant(a, V):  # "actes" : seconde, mot ("Tokyo"), ou mot et rang ("pas:2") ; un préfixe + ou - décale ("Pas-0.3")
+    if not isinstance(a, str): return float(a)
+    net = lambda s: "".join(c for c in s.lower() if c.isalnum() or c in "'’")
+    import re
+    m = re.match(r"^(.*?)(?::(\d+))?([+-]\d+(?:\.\d+)?)?$", a); mot, rang, dec = m[1], int(m[2] or 1), float(m[3] or 0); k = 0
+    for w in V["mots"]:
+        if net(w["aff"]) == net(mot):
+            k += 1
+            if k == rang: return max(0.0, w["t0"] + dec)
+    raise SystemExit(f"actes : mot introuvable : {a}")
+
 def main():
     slug = sys.argv[1]; out = RACINE / "out" / slug; V = json.loads((out / "mots.json").read_text()); I = json.loads((out / "infos.json").read_text()); ep = json.loads((RACINE / "episodes" / slug / "episode.json").read_text())
     voix, sr = sf.read(out / "voix.wav"); voix = voix.mean(1) if voix.ndim > 1 else voix
     voix = resample_poly(voix, SR // np.gcd(SR, sr), sr // np.gcd(SR, sr)); voix = hp(voix, 75); n = int(V["duree"] * SR); voix = np.pad(voix, (0, max(0, n - len(voix))))[:n]; duree = n / SR
-    rng = np.random.default_rng(int(hashlib.md5(slug.encode()).hexdigest()[:8], 16)); m, bpm = composer(duree, [(float(a), b) for a, b in ep.get("actes", [[0, "malice"]])], slug)
+    rng = np.random.default_rng(int(hashlib.md5(slug.encode()).hexdigest()[:8], 16)); amb = ep.get("ambiance")
+    if amb: return epouvante(slug, out, V, I, ep, voix, duree, rng, amb)
+    m, bpm = composer(duree, [(instant(a, V), b) for a, b in ep.get("actes", [[0, "malice"]])], slug)
     env = np.sqrt(np.maximum(1e-9, np.convolve(voix[::48] ** 2, np.ones(200) / 200, "same"))); d = np.clip(env / np.percentile(env, 85), 0, 1); d = np.interp(np.arange(n) / 48, np.arange(len(d)), d)
     parle = d > .5; m *= rms(voix[parle]) / rms(m); t = np.arange(n) / SR; m *= (10 ** ((-8.5 - 6 * d) / 20) * np.clip(t / .05, 0, 1) * np.clip((duree - t) / .35, 0, 1))[:, None]
     b = np.zeros((n, 2)); ref = rms(voix[parle]) / .12; graves = []
@@ -91,5 +106,28 @@ def main():
         f, g = SONS[nom]; add(b, f(rng, s[2]) if len(s) > 2 else f(rng), t0, g, float(rng.uniform(-.25, .25)))
     mix = m + b * ref * .8; add(mix, voix, 0); g = 10 ** (-1 / 20) / np.abs(mix).max(); cible = .135 / rms(mix); g2 = min(cible, g * 1.8); mix = np.tanh(mix * g2 * 1.05) / 1.05 if g2 > g else mix * g2
     sf.write(out / "audio.wav", mix, SR); db = lambda x: 20 * np.log10(rms(x)); print(f"musique {bpm} à la minute, {db(m[parle]) - db(voix[parle]):.0f} dB sous la voix ; {len(I['sons'])} bruitages, {len(graves)} coups graves ; crête {20 * np.log10(np.abs(mix).max()):.1f} dB")
+
+def epouvante(slug, out, V, I, ep, voix, duree, rng, amb):  # légendes : nappes, lieu qui respire, voix proche, bruitages réverbérés
+    n = len(voix); h = hashlib.sha1(slug.encode()).digest(); ton = 50 + [0, -2, 1, -1, 2][h[4] % 5]
+    e = np.sqrt(np.maximum(1e-10, np.convolve(voix ** 2, np.ones(2400) / 2400, "same"))); haut = np.percentile(e, 92); parle = e > haut * .09
+    voix = voix * np.where(parle, np.clip((haut * .55 / e) ** .45, 1, 2.6), 1); voix = np.tanh(voix / (haut * 4)) * haut * 4  # les chuchotements restent audibles
+    ref = rms(voix[parle]); d = np.clip(np.convolve(parle.astype(float), np.ones(9600) / 9600, "same") * 1.6, 0, 1); t = np.arange(n) / SR
+    m = peur.musique(duree, [(instant(a, V), b) for a, b in ep.get("actes", [[0, "glace"]])], ton, rng); m *= ref / (rms(m[np.abs(m).sum(1) > 1e-4]) + 1e-9)
+    m *= (10 ** ((-7 - 7 * d) / 20) * np.clip((duree - t) / .35, 0, 1))[:, None]
+    fond = peur.lit(amb, duree, rng)[:n]; fond *= ref / rms(fond) * (10 ** ((-19 - 3 * d) / 20))[:, None]
+    b = np.zeros((n, 2)); graves = []
+    for L in I["etapes"][1:]: add(b, peur.souffle_froid(rng, .8 + .3 * rng.random()), L[0] - .5, .45, float(rng.uniform(-.5, .5)))
+    for s in I["sons"]:
+        nom, t0 = s[0], s[1]
+        if nom in GRAVES or nom in peur.GRAVES:
+            if len(graves) < 5 and all(abs(t0 - g) >= 4 for g in graves):
+                graves.append(t0)
+                if nom in peur.GRAVES: f, g = peur.GRAVES[nom]; add(b, f(rng), t0, g)
+                else: k, g = GRAVES[nom]; add(b, impact(rng, k), t0, g)
+            continue
+        f, g = peur.SONS[nom] if nom in peur.SONS else SONS[nom]; add(b, f(rng, s[2]) if len(s) > 2 else f(rng), t0, g, float(rng.uniform(-.25, .25)))
+    b = peur.salle(b, rng, .32); v = np.zeros((n, 2)); add(v, voix, 0); v = peur.salle(v, rng, .075, 1.3)
+    mix = m + fond + b * (ref / .12) * .8 + v; g = 10 ** (-1 / 20) / np.abs(mix).max(); cible = .125 / rms(mix); g2 = min(cible, g * 1.8); mix = np.tanh(mix * g2 * 1.05) / 1.05 if g2 > g else mix * g2
+    sf.write(out / "audio.wav", mix, SR); db = lambda x: 20 * np.log10(rms(x)); print(f"épouvante, ambiance {amb} ; {len(I['sons'])} bruitages, {len(graves)} coups lourds ; niveau {db(mix):.1f} dB, crête {20 * np.log10(np.abs(mix).max()):.1f} dB")
 
 if __name__ == "__main__": main()
