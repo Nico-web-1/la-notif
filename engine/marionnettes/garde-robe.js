@@ -99,4 +99,13 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
   Object.assign(OBJETS, {
     jumelles(T, o) { for (const s of [-1, 1]) T.forme(P(`M${s * 34 - 24},-22 h48 l5,44 h-58Z`), o.couleur || '#ffc23a', (c) => { volume(c, s * 34 - 30, -24, s * 34 + 30, 24, 1); }); T.trait((c) => { for (const s of [-1, 1]) { c.fillStyle = '#241a34'; c.beginPath(); c.arc(s * 34, 0, 18, 0, 7); c.fill(); c.strokeStyle = TR; c.lineWidth = 3.4; c.stroke(); c.fillStyle = '#9fe0f0'; c.beginPath(); c.arc(s * 34 - 5, -5, 6, 0, 7); c.fill(); } }); T.forme(P('M-10,-8 h20 v14 h-20Z'), '#8a5a1c', null, { ep: 3.4 }); },
   });
+  // ajouts du 29 décembre 2026 (soir) : chemise à stylo dans la poche, stylo tenu, loupe, assiette de petits-fours
+  Object.assign(HAUTS, {
+    chemisestylo(T, f, dos) { HAUTS.chemise(T, f, dos); if (dos) return; T.forme(P('M27,-338 h9 v30 h-9Z'), '#ffc91f', null, { ep: 3.2 }); T.forme(P('M27,-345 h9 v9 h-9Z'), '#e8202e', null, { ep: 3 }); T.forme(P('M18,-316 h27 v24 h-27Z'), clair(f.haut, 0.16), (c) => { c.setLineDash([4, 3]); c.strokeStyle = rgba('#ffffff', 0.7); c.lineWidth = 1.8; c.strokeRect(21, -312, 21, 17); }, { ep: 3 }); },
+  });
+  Object.assign(OBJETS, {
+    stylo(T, o) { T.forme(P('M-7,40 L0,62 L7,40Z'), '#fff3d0', null, { ep: 3.4 }); T.forme(P('M-9,-46 h18 v88 h-18Z'), o.couleur || '#ffc91f', (c) => { volume(c, -9, -46, 9, 42, 1); c.fillStyle = '#1c1a2c'; c.fillRect(-10, -14, 20, 14); }, { ep: 3.8 }); T.forme(P('M-9,-60 h18 v15 h-18Z'), '#e8202e', null, { ep: 3.6 }); T.forme(P('M8,-42 h7 v38 h-7Z'), '#fff3d0', null, { ep: 3 }); },
+    loupe(T, o) { T.forme(P('M-7,20 h14 v58 h-14Z'), '#8a2f3f', (c) => volume(c, -7, 20, 7, 78, 1), { ep: 3.8 }); T.forme(P('M0,-66 a44,44 0 1 1 -0.1,0Z'), '#ffc91f', (c) => { volume(c, -44, -66, 44, 22, 0.8); c.fillStyle = '#d8f4ff'; c.beginPath(); c.arc(0, -22, 34, 0, 7); c.fill(); c.strokeStyle = TR; c.lineWidth = 3.6; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.arc(0, -22, 24, 3.4, 4.6); c.stroke(); }); },
+    assiette(T, o) { for (const [x, k] of [[-24, '#ff7a5a'], [0, '#ffd23f'], [24, '#7ac74a']]) T.forme(P(`M${x - 11},-8 v-13 q11,-12 22,0 v13Z`), k, null, { ep: 3.2 }); T.forme(P('M-48,-8 H48 Q40,10 0,10 Q-40,10 -48,-8Z'), '#fffaf0', (c) => volume(c, -48, -8, 48, 10, 0.8), { ep: 3.8 }); },
+  });
 }

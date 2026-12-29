@@ -1,0 +1,63 @@
+{
+  "slug": "2026-12-29-soir-le-stylo",
+  "style": "marionnettes",
+  "histoire": {
+    "source": "Reddit, r/offmychest, auteure anonyme",
+    "lue_dans": "https://www.someecards.com/lifestyle/news/caught-boss-cheating-with-wifes-best-friend-updated-3x/",
+    "verifiee": false,
+    "invente": [
+      "prénom Zoé",
+      "apparence de tous les personnages",
+      "décors (sous-sol à boule à facettes, plan de ville, bureaux, toilettes au robinet géant, intérieur de la poche, immeuble en carton) et mots lus dans le décor"
+    ]
+  },
+  "title": "Elle ouvre la mauvaise porte : son patron, avec la meilleure amie de sa femme",
+  "caption": "Le patron, la meilleure amie de sa femme, et un stylo qui a tout enregistré. Toi, tu préviens l'épouse : oui, ou non ? 🖊️ Histoire racontée sur Reddit (r/offmychest), récit non vérifié, prénom inventé. #storytime #reddit #couple #trahison",
+  "sources": [
+    "https://www.someecards.com/lifestyle/news/caught-boss-cheating-with-wifes-best-friend-updated-3x/"
+  ],
+  "pause": 0.23,
+  "queue": 1.15,
+  "texte": [
+    "[intense] Tu ouvres la porte des toilettes… et tu tombes sur ton patron. Avec la meilleure amie de sa femme. Chez lui. En pleine fête du bureau.",
+    "[calm] Zoé s'enfuit à pied, puis rentre en VTC. Le pire ? L'autre femme travaille dans la même boîte qu'elle.",
+    "Lundi, avant l'ouverture, Zoé raconte tout aux RH. Réponse : zone grise. On le note… dans son dossier à elle.",
+    "À midi, le patron s'invite au déjeuner. On demande à Zoé où elle était passée, à la fête. Elle joue la comédie : « Aucun souvenir ! » Et elle le félicite… pour le buffet.",
+    "[tense] Mardi, la maîtresse la coince aux toilettes. Elle n'y croit pas. Si Zoé parle, sa carrière est finie : le patron, elle en fait ce qu'elle veut. Et sa femme les croira, eux.",
+    "[whispering] Sauf que… dans la poche de Zoé, il y a un stylo. [intense] Un stylo enregistreur. Allumé le matin, puis oublié. Il a tout pris.",
+    "[calm] Zoé quitte la boîte. La rumeur explose. Les RH veulent savoir ce qu'elle a. Un collègue avoue : lui aussi les avait vus. Et puis… un mail. De l'épouse.",
+    "Zoé craint le pire. Mais l'épouse s'excuse. Pour son mari… et sa meilleure amie. Ils se séparaient déjà. Là, elle divorce.",
+    "[serious] Et toi, tu préviens la femme de ton patron… ou tu te tais ?"
+  ],
+  "actes": [
+    [0, "tension"],
+    [1.5, "silence"],
+    [2.2, "course"],
+    [5.0, "malice"],
+    [5.7, "sourire"],
+    [7.4, "course"],
+    [9.6, "tension"],
+    [12.6, "malice"],
+    [17.3, "silence"],
+    [17.8, "malice"],
+    [19.4, "tension"],
+    [23.5, "malice"],
+    [25.5, "sourire"],
+    [27.3, "tension"],
+    [32.7, "malice"],
+    [34.5, "tension"],
+    [36.0, "silence"],
+    [38.8, "course"],
+    [42.0, "tension"],
+    [43.5, "sourire"],
+    [44.7, "course"],
+    [47.5, "malice"],
+    [49.7, "silence"],
+    [50.6, "tension"],
+    [53.1, "sourire"],
+    [56.0, "malice"],
+    [57.2, "silence"],
+    [57.7, "course"],
+    [58.5, "malice"]
+  ]
+}

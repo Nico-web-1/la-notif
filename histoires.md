@@ -8,13 +8,6 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 
 ## À faire
 
-### 10. Le stylo `[long]`
-- **Pitch** : à la fête du bureau, chez le patron, quelqu'un ouvre la mauvaise porte. Dedans : le patron et la meilleure amie de sa femme.
-- **Faits** : fête chez le patron pour un gros contrat. La personne qui raconte descend aux toilettes du sous-sol et tombe sur eux. Elle s'enfuit à pied, prend un VTC. Elle écrit aux RH, qui minimisent. Au déjeuner d'équipe, elle fait semblant de ne se souvenir de rien et complimente le repas. La maîtresse la coince aux toilettes : personne ne te croira, le patron fait ce que je veux. Sauf qu'elle a acheté un stylo enregistreur, oublié dans sa poche de chemise : tout est enregistré. La rumeur monte, les RH paniquent. Un collègue avoue les avoir surpris lui aussi. Et la femme du patron lui écrit : elle s'excuse pour son mari et sa meilleure amie, elle divorce.
-- **Deux camps** : tu préviens l'épouse, ou tu te tais ?
-- **À éviter** : l'alcool (dire « j'étais fatigué, je ne me souviens de rien »).
-- **Source** : r/offmychest, lue sur Someecards (20 février 2026) : https://www.someecards.com/lifestyle/news/caught-boss-cheating-with-wifes-best-friend-updated-3x/
-
 ### 11. La languette `[court]`
 - **Pitch** : devant plus de vingt personnes, il pose un genou à terre. Dans l'écrin, une languette de canette.
 - **Faits** : elle a 40 ans, lui 38, et il enchaîne les blagues lourdes ; elle lui a déjà dit d'arrêter. Anniversaire de monsieur, chez sa mère. Silence dans la pièce, il s'agenouille. Elle est coincée : dire oui par pression, ou être humiliée. Elle demande à voir la boîte. Il hésite, ouvre : une languette de canette. Elle vide son sac devant tout le monde et le quitte sur-le-champ. Une demi-heure de marche pour trouver un VTC, les cousins derrière elle. Elle explique ensuite pourquoi sur Facebook. La famille est partagée.
@@ -78,3 +71,4 @@ Réserve constituée le 24 décembre 2026 après la demande de Nicolas : « des 
 | 2026-12-28 midi | La nuit de noces en famille : chez les beaux-parents, avec ovation à la sortie et drap cousu dans la tapisserie | r/relationship_advice, auteur anonyme, mai 2020 (lue dans LADbible, Distractify et Bored Panda) | 2026-12-28-midi-nuit-de-noces |
 | 2026-12-28 soir | Le dossier « Amis » : en faisant ses cartes de remerciement, elle trouve l'autre femme dans l'ordinateur de son mari | r/CharlotteDobreYouTube, auteure anonyme (lue sur Someecards, 17 avril 2026, et Bored Panda) | 2026-12-28-soir-dossier-amis |
 | 2026-12-29 midi | L'enterrement du meilleur ami : sa femme avoue presque un an de liaison avec le mort et insiste pour qu'il y aille | r/AmITheJerk, u/nebulafizz, 30 novembre 2026 (lue dans le Daily Dot et Attack of the Fanboy) | 2026-12-29-midi-enterrement-ami |
+| 2026-12-29 soir | Le stylo : elle surprend son patron avec la meilleure amie de sa femme, et un stylo oublié dans sa poche enregistre tout | r/offmychest, auteure anonyme (lue sur Someecards, 20 février 2026) | 2026-12-29-soir-le-stylo |
