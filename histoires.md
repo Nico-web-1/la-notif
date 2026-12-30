@@ -89,5 +89,6 @@ Réserve constituée le 29 décembre 2026 après la demande de Nicolas : « des 
 ## Racontées
 | Date | Légende | Source | Dossier |
 |---|---|---|---|
+| 2026-12-30 (midi) | La femme sans visage (Mujina, Japon) | Lafcadio Hearn, Kwaidan, 1904 | episodes/2026-12-30-midi-visage |
 
 (Les histoires Reddit racontées avant le 29 décembre 2026 sont dans `histoires-reddit.md`.)
