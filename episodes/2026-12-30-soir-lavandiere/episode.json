@@ -1,0 +1,103 @@
+{
+ "slug": "2026-12-30-soir-lavandiere",
+ "style": "marionnettes",
+ "ambiance": "marais",
+ "histoire": {
+  "source": "Anatole Le Braz, La Légende de la mort, « Celle qui lavait la nuit » (conté par Créac'h, Plougastel-Daoulas, octobre 1890), domaine public",
+  "lue_dans": "https://www.breizh-info.com/2026/03/17/257761/la-legende-de-la-mort-anatole-le-braz-racontee-chaque-jour-sur-breizh-info-com-celle-qui-lavait-la-nuit/",
+  "verifiee": false,
+  "invente": [
+   "apparence des personnages",
+   "décors",
+   "lune, brume, silhouette et yeux au fond",
+   "la femme à la fenêtre après la question",
+   "textes vus à l'écran"
+  ]
+ },
+ "title": "La nuit, une inconnue te propose de t'aider. Surtout, ne dis pas oui.",
+ "caption": "Elle lave son linge au clair de lune, et quelqu'un lui propose un coup de main. Toi, tu aurais dit oui ? 🕯️ Légende bretonne « Celle qui lavait la nuit », d'après Anatole Le Braz (La Légende de la mort). #legende #horreur #paranormal #histoirequifaitpeur",
+ "sources": [
+  "https://www.breizh-info.com/2026/03/17/257761/la-legende-de-la-mort-anatole-le-braz-racontee-chaque-jour-sur-breizh-info-com-celle-qui-lavait-la-nuit/"
+ ],
+ "pause": 0.55,
+ "queue": 1.4,
+ "texte": [
+  "[whispering] La nuit, on frappe à ta porte. Une femme que tu ne connais pas rapporte ton linge. Surtout… n'ouvre pas.",
+  "[tense] Bretagne. Un samedi soir, Fanta lave à la rivière, sous la lune. Il faut que tout sèche avant la messe. Plic… plac… Son battoir résonne.",
+  "Une femme mince arrive. Sur sa tête, un paquet énorme, porté comme une plume. « Fanta, tu as le jour pour toi. Ne me prends pas la nuit. » Elle connaît son nom. Puis elle rit : elle plaisantait. Et elle propose de l'aider.",
+  "[whispering] Fanta dit oui. Elle n'a pas encore soupé. « Va manger. Je te rapporte ton linge. »",
+  "[tense] À la maison, son mari se redresse dans le lit. « Tu as accepté l'aide d'une femme de nuit ! » Vite. Range le foyer. Pends le trépied. Balaie. Mets le balai la tête en bas. Lave tes pieds, jette l'eau sur le seuil. Et couche-toi.",
+  "[intense] Toc. Toc. Toc. « Fanta, ouvre ! » Personne ne répond. Un grand vent se lève. [whispering] La femme appelle le trépied : qu'il lui ouvre. « Je suis pendu. » Le balai ? « J'ai la tête en bas. » L'eau ? « Il ne reste que des gouttes. » Le vent tombe. La voix s'éloigne… en grondant.",
+  "[serious] Et toi, la nuit, une inconnue propose de t'aider… tu dis oui ?"
+ ],
+ "actes": [
+  [
+   0,
+   "glace"
+  ],
+  [
+   "Une",
+   "rampe"
+  ],
+  [
+   "n'ouvre-0.04",
+   "effroi"
+  ],
+  [
+   "Bretagne",
+   "glace"
+  ],
+  [
+   "Une:2",
+   "rampe"
+  ],
+  [
+   "connaît",
+   "glace"
+  ],
+  [
+   "Va",
+   "rampe"
+  ],
+  [
+   "linge:2-0.06",
+   "effroi"
+  ],
+  [
+   "maison",
+   "rampe"
+  ],
+  [
+   "Vite",
+   "fuite"
+  ],
+  [
+   "couche-toi",
+   "silence"
+  ],
+  [
+   "ouvre-0.04",
+   "effroi"
+  ],
+  [
+   "Personne",
+   "silence"
+  ],
+  [
+   "vent",
+   "rampe"
+  ],
+  [
+   "vent:2",
+   "glace"
+  ],
+  [
+   "toi:2-0.2",
+   "glace"
+  ],
+  [
+   "inconnue",
+   "rampe"
+  ]
+ ]
+}

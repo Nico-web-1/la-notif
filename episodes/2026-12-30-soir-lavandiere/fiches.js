@@ -1,0 +1,5 @@
+// « Celle qui lavait la nuit » : Fanta = coiffe blanche et robe safran ; la femme de nuit = longue robe blême et cheveux noirs ; le mari = chemise rouge brique.
+export const FANTA = { femme: true, peau: '#e8c3a6', yeux: '#3a2416', cheveux: '#7a4424', coiffure: 'bretonne', age: 0.3, carrure: 0.96, hautType: 'robe', haut: '#d98a1f', ceinture: '#4a2a1a', bas: '#d98a1f', jupe: 'longue', chaussures: { type: 'ville', c: '#3a241a' } };
+export const LAVEUSE = { femme: true, peau: '#cfdbe4', yeux: '#dff6ff', cheveux: '#0d0b14', sourcils: '#1b1826', coiffure: 'long', levres: '#6d7790', age: 0.15, carrure: 0.86, hautType: 'linceul', haut: '#9fb6b4', bas: '#9fb6b4', chaussures: { type: 'ville', c: '#1b1c26' } };
+export const VOILEE = { ...LAVEUSE, coiffure: 'rideau' };
+export const MARI = { peau: '#d8a07c', yeux: '#2c1a10', cheveux: '#5a4a44', coiffure: 'ebouriffe', moustache: true, age: 0.55, machoire: 1.08, carrure: 1.08, hautType: 'chemise', haut: '#a8402c', bas: '#3a2c2c', chaussures: { type: 'ville', c: '#2a1c14' } };

@@ -22,12 +22,6 @@ Réserve constituée le 29 décembre 2026 après la demande de Nicolas : « des 
 - **Dernière question** : à minuit, quelqu'un frappe chez toi : tu ouvres ?
 - **Source** : Anatole Le Braz, La Légende de la mort, texte publié ici : https://armanel.e-monsite.com/pages/textes-integraux/l-ankou-et-le-forgeron.html
 
-### L3. Celle qui lavait la nuit `[long]` (ambiance : marais)
-- **Pitch** : elle lave son linge au clair de lune. Une inconnue propose de l'aider. Il ne fallait pas dire oui.
-- **Faits** : Bretagne. Un samedi soir, Fanta, journalière, lave à la rivière pour que le linge sèche avant la messe ; elle frappe fort avec son battoir. Une femme mince arrive, portant sans effort un lourd paquet de linge, lui reproche de prendre sa place la nuit, puis propose de l'aider. Elles lavent ensemble. Fanta dit qu'elle n'a pas soupé ; l'autre lui conseille de rentrer manger et promet de rapporter le linge. Son mari comprend : c'est une « femme de nuit ». Consignes : ranger l'âtre, suspendre le trépied, balayer, poser le balai la tête en bas, jeter l'eau de ses pieds sur le seuil, se coucher vite. Elle obéit. On frappe trois fois. Personne ne répond. Un grand vent se lève ; la femme appelle le trépied, le balai, puis l'eau pour qu'ils lui ouvrent : chacun refuse. Elle repart en maugréant.
-- **Dernière question** : la nuit, quelqu'un propose de t'aider : tu dis oui ?
-- **Source** : Anatole Le Braz, « Celle qui lavait la nuit » (conté à Plougastel-Daoulas en 1890) : https://www.breizh-info.com/2026/03/17/257761/la-legende-de-la-mort-anatole-le-braz-racontee-chaque-jour-sur-breizh-info-com-celle-qui-lavait-la-nuit/
-
 ### L4. L'auto-stoppeuse du virage `[court]` (ambiance : pluie)
 - **Pitch** : quatre amis prennent une femme en stop à minuit. Au virage, elle hurle. Puis la banquette est vide.
 - **Faits** : Palavas-les-Flots, 20 mai 1981, vers minuit. Quatre amis rentrent de la mer et prennent une auto-stoppeuse près du pont des Quatre-Canaux. Elle ne parle pas, monte à l'arrière. Soudain : « Attention au virage, attention au virage ! » Le conducteur ralentit et passe. Les deux passagers arrière hurlent : elle a disparu.
@@ -90,5 +84,6 @@ Réserve constituée le 29 décembre 2026 après la demande de Nicolas : « des 
 | Date | Légende | Source | Dossier |
 |---|---|---|---|
 | 2026-12-30 (midi) | La femme sans visage (Mujina, Japon) | Lafcadio Hearn, Kwaidan, 1904 | episodes/2026-12-30-midi-visage |
+| 2026-12-30 (soir) | Celle qui lavait la nuit (femme de nuit, Bretagne) | Anatole Le Braz, La Légende de la mort | episodes/2026-12-30-soir-lavandiere |
 
 (Les histoires Reddit racontées avant le 29 décembre 2026 sont dans `histoires-reddit.md`.)

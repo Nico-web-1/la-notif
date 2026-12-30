@@ -162,4 +162,15 @@ export default function garnir({ P, volume, plis, meches, brillant, halo, rgba, 
     faux(T) { T.forme(P('M-6,-170 h12 v250 h-12Z'), '#5a3a26', (c) => volume(c, -6, -170, 6, 80, 1), { ep: 3.8 }); T.forme(P('M-2,-168 Q-90,-196 -132,-124 Q-78,-156 -2,-140Z'), '#c9d6e6', (c) => volume(c, -132, -196, 0, -124, 0.8), { ep: 3.8 }); },
     bol(T) { T.forme(P('M-34,-8 H34 Q30,30 0,30 Q-30,30 -34,-8Z'), '#27466b', (c) => { volume(c, -36, -8, 36, 30, 1); c.fillStyle = '#e9e2d0'; c.fillRect(-36, -2, 72, 7); }); T.trait((c) => { c.strokeStyle = 'rgba(230,240,255,.55)'; c.lineWidth = 3; c.stroke(P('M-10,-16 q-8,-12 2,-22 q8,-10 0,-20 M12,-14 q8,-12 -2,-24')); }); },
   });
+  // ajouts du 30 décembre 2026 : lavandière (coiffe bretonne blanche, battoir, linge mouillé)
+  Object.assign(CHEVEUX, {
+    bretonne: {
+      face(T, f) { CHEVEUX.chignon.face(T, f); T.forme(P('M-86,-470 Q-96,-556 -52,-584 Q0,-606 52,-584 Q96,-556 86,-470 Q70,-522 0,-528 Q-70,-522 -86,-470Z'), '#f4f1e6', (c) => { volume(c, -96, -606, 96, -470, 0.8); plis(c, 'M-60,-560 Q0,-586 60,-560 M-30,-590 L-22,-532 M30,-590 L22,-532', 0.35); }, { ep: 3.8 }); for (const s of [-1, 1]) T.forme(P(`M${s * 80},-490 Q${s * 138},-500 ${s * 128},-440 Q${s * 104},-458 ${s * 82},-452Z`), '#f4f1e6', (c) => volume(c, -138, -500, 138, -440, 0.7), { ep: 3.4 }); },
+      dos(T, f) { CHEVEUX.chignon.dos(T, f); T.forme(P('M-86,-452 Q-100,-566 0,-600 Q100,-566 86,-452 Q0,-486 -86,-452Z'), '#f4f1e6', (c) => volume(c, -100, -600, 100, -450, 1), { ep: 3.8 }); },
+    },
+  });
+  Object.assign(OBJETS, {
+    battoir(T) { T.forme(P('M-7,-6 h14 v46 h-14Z'), '#8a5a34', (c) => volume(c, -7, -6, 7, 40, 1), { ep: 3.6 }); T.forme(P('M-22,36 H22 L19,104 Q0,112 -19,104Z'), '#b98550', (c) => volume(c, -22, 36, 22, 110, 1), { ep: 3.8 }); },
+    linge(T, o) { T.forme(P('M-40,-6 Q0,-20 40,-6 L48,58 Q30,48 20,72 Q4,56 -10,78 Q-24,56 -46,66Z'), o.couleur || '#e9eef2', (c) => { volume(c, -48, -20, 48, 78, 0.8); plis(c, 'M-20,-8 Q-28,30 -18,62 M10,-12 Q18,30 8,58', 0.45); }, { ep: 3.6 }); },
+  });
 }
